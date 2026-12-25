@@ -35,12 +35,9 @@
       height: 100%;
       touch-action: none;
     }
-    canvas.hide-cursor {
-      cursor: none;
-    }
-    canvas.bottle-cursor {
-      cursor: crosshair;
-    }
+    canvas.hide-cursor { cursor: none; }
+    canvas.bottle-cursor { cursor: crosshair; }
+
     #ui-overlay {
       position: absolute;
       inset: 0;
@@ -59,33 +56,29 @@
       width: 100%;
       flex-wrap: wrap;
     }
-    .hud-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .hud-controls {
+    .hud-left, .hud-controls {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      justify-content: flex-end;
     }
+    .hud-controls { justify-content: flex-end; }
+
     .mode-switch {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 3px;
       padding: 4px;
-      background: rgba(12, 16, 12, 0.76);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(12, 16, 12, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     }
     .mode-btn {
+      pointer-events: auto;
       border: 1px solid transparent;
       background: transparent;
       color: rgba(244, 244, 245, 0.72);
@@ -94,13 +87,11 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       white-space: nowrap;
       min-height: 32px;
     }
-    .mode-btn:active {
-      transform: scale(0.95);
-    }
+    .mode-btn:active { transform: scale(0.95); }
     .mode-btn.active {
       background: rgba(74, 222, 128, 0.24);
       border-color: rgba(134, 239, 172, 0.45);
@@ -114,10 +105,11 @@
       background: rgba(251, 191, 36, 0.24);
       border-color: rgba(253, 224, 71, 0.45);
     }
+
     .score-badge {
-      background: rgba(12, 16, 12, 0.74);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(12, 16, 12, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f4f4f5;
       padding: 7px 12px;
@@ -131,33 +123,16 @@
       min-height: 40px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
-    .score-item {
-      display: flex;
-      align-items: baseline;
-      gap: 5px;
-    }
-    .score-val {
-      color: #4ade80;
-      font-size: 16px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-    .score-val-sub {
-      color: #bbf7d0;
-      font-size: 14px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    .score-val-amber {
-      color: #fbbf24;
-      font-size: 16px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
+    .score-item { display: flex; align-items: baseline; gap: 5px; }
+    .score-val { color: #4ade80; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .score-val-sub { color: #bbf7d0; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .score-val-amber { color: #fbbf24; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
     .btn {
-      background: rgba(12, 16, 12, 0.74);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      pointer-events: auto;
+      background: rgba(12, 16, 12, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f4f4f5;
       padding: 7px 11px;
@@ -165,26 +140,17 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      pointer-events: auto;
       transition: transform 0.1s ease, background 0.12s ease, opacity 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
       white-space: nowrap;
       min-height: 36px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
     }
-    .btn:active {
-      transform: scale(0.94);
-      background: rgba(255, 255, 255, 0.18);
-    }
-    .btn-muted {
-      opacity: 0.56;
-    }
-    .btn-subtle {
-      opacity: 0.78;
-    }
+    .btn:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.18); }
+    .btn-muted { opacity: 0.55; }
+
     .hud-bottom {
       display: flex;
       justify-content: space-between;
@@ -193,59 +159,20 @@
       width: 100%;
     }
     .hint {
-      color: rgba(255, 255, 255, 0.74);
+      color: rgba(255, 255, 255, 0.78);
       font-size: 12px;
       font-weight: 500;
       text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
-      background: rgba(12, 16, 12, 0.45);
-      padding: 5px 11px;
+      background: rgba(12, 16, 12, 0.52);
+      padding: 6px 11px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    #file-input {
-      display: none;
-    }
-    #toast {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      background: rgba(12, 16, 12, 0.9);
-      border: 1px solid rgba(74, 222, 128, 0.4);
-      color: #f4f4f5;
-      padding: 7px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 30;
-      white-space: nowrap;
-    }
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
     @media (max-width: 560px) {
-      .mode-btn {
-        padding: 5px 9px;
-        font-size: 12px;
-      }
-      .score-badge {
-        padding: 6px 10px;
-        font-size: 12px;
-        gap: 8px;
-        min-height: 36px;
-      }
-      .btn {
-        padding: 6px 9px;
-        font-size: 11.5px;
-        min-height: 34px;
-      }
-      .hint {
-        font-size: 11px;
-      }
+      .mode-btn { padding: 5px 9px; font-size: 12px; }
+      .score-badge { padding: 6px 10px; font-size: 12px; gap: 8px; min-height: 36px; }
+      .btn { padding: 6px 9px; font-size: 11.5px; min-height: 34px; }
+      .hint { font-size: 11px; }
     }
   </style>
 </head>
@@ -253,9 +180,6 @@
 
 <div id="game-container">
   <canvas id="gameCanvas" class="hide-cursor"></canvas>
-
-  <div id="toast">Файлы загружены</div>
-  <input type="file" id="file-input" accept="image/*,audio/*" multiple>
 
   <div id="ui-overlay">
     <div class="hud-top">
@@ -272,7 +196,6 @@
         <button class="btn" id="insects-btn" type="button">Насекомые: вкл</button>
         <button class="btn" id="yard-btn" type="button">Двор: вкл</button>
         <button class="btn" id="sound-btn" type="button">Звук: вкл</button>
-        <button class="btn btn-subtle" id="files-btn" type="button" title="Загрузить свои PNG/JPG/MP3">Файлы</button>
       </div>
     </div>
 
@@ -287,46 +210,37 @@
 (() => {
   'use strict';
 
-  // ==========================================================================
-  // 1. TELEGRAM WEBAPP SDK & HAPTICS
-  // ==========================================================================
-  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  if (tg) {
-    try {
+  // --- 1. TELEGRAM SDK & HAPTICS ---
+  let tg = null;
+  try {
+    tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
       tg.ready();
       tg.expand();
       if (typeof tg.disableVerticalSwipes === 'function') tg.disableVerticalSwipes();
       if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#141614');
       if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#141614');
-    } catch (_) {}
-  }
+    }
+  } catch (_) {}
 
   let lastHapticAt = 0;
   function hapticImpact(style) {
     const now = performance.now();
-    if (now - lastHapticAt < 85) return;
+    if (now - lastHapticAt < 80) return;
     lastHapticAt = now;
-    if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === 'function') {
-      try { tg.HapticFeedback.impactOccurred(style || 'light'); } catch (_) {}
-    }
+    try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style || 'light'); } catch (_) {}
   }
   function hapticSelect() {
     const now = performance.now();
     if (now - lastHapticAt < 110) return;
     lastHapticAt = now;
-    if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.selectionChanged === 'function') {
-      try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
-    }
+    try { if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); } catch (_) {}
   }
   function hapticNotify(type) {
-    if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === 'function') {
-      try { tg.HapticFeedback.notificationOccurred(type || 'success'); } catch (_) {}
-    }
+    try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(type || 'success'); } catch (_) {}
   }
 
-  // ==========================================================================
-  // 2. DOM, КОНСТАНТЫ И КАЛИБРОВАННЫЕ ГРАНИЦЫ ТРАВЫ
-  // ==========================================================================
+  // --- 2. DOM, CONSTANTS & LAYOUT ---
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
   const scoreBadge = document.getElementById('score-badge');
@@ -335,65 +249,29 @@
   const insectsBtn = document.getElementById('insects-btn');
   const yardBtn = document.getElementById('yard-btn');
   const soundBtn = document.getElementById('sound-btn');
-  const filesBtn = document.getElementById('files-btn');
-  const fileInput = document.getElementById('file-input');
-  const toastEl = document.getElementById('toast');
   const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
 
   const VIRTUAL_H = 1080;
   const FIXED_STICK_ANGLE = -0.36;
-  const GRID_ROWS = 8;
-
-  // Жёстко заданные откалиброванные границы полосы травы (в долях высоты bg.jpg)
   const DIRT_TOP_FRAC = 0.763;
   const CURB_LEFT_FRAC = 0.944;
   const CURB_RIGHT_FRAC = 0.927;
-
-  // Границы бетонного забора ПО-2 (в виртуальных координатах)
   const FENCE_TOP_Y = 165;
   const FENCE_BOTTOM_Y = 768;
 
-  // Тряска экрана
-  const SHAKE_MAX_AMP = 1.8;
-  const SHAKE_DURATION = 0.042;
-  const SHAKE_COOLDOWN = 0.085;
-
-  // Лимиты голосов и громкости
-  const MAX_WHOOSH_VOICES = 2;
-  const MAX_TEAR_VOICES = 2;
-  const YARD_TARGET_GAIN = 0.90;
-  const YARD_MP3_GAIN = 0.52;
-  const INSECT_TARGET_GAIN = 0.78;
-  const GRASS_MP3_GAIN = 0.65;
-
   let viewW = 1920;
-  let dpr = 1;
-  let cssW = window.innerWidth;
-  let cssH = window.innerHeight;
-
-  let currentMode = 'nettle'; // 'nettle' | 'grass' | 'bottle'
+  let currentMode = 'nettle';
   let soundEnabled = true;
   let yardEnabled = true;
   let insectsEnabled = true;
 
-  const stats = {
-    hits: 0,
-    chunks: 0,
-    grassSeconds: 0,
-    grassTouches: 0,
-    bottlesSmashed: 0
-  };
-  let lastGrassSecDisplayed = -1;
-
-  // Геометрия фона (cover) для точного маппинга DIRT_TOP_FRAC / CURB_*_FRAC
+  const stats = { hits: 0, chunks: 0, grassTouches: 0, bottles: 0 };
   const bgRect = { dx: 0, dy: 0, dw: 1920, dh: 1080 };
+  let shakeTime = 0, shakeAmp = 0;
 
   function updateBgRect() {
     const img = assets.bg || assets.bgProc;
-    if (!img) {
-      bgRect.dx = 0; bgRect.dy = 0; bgRect.dw = viewW; bgRect.dh = VIRTUAL_H;
-      return;
-    }
+    if (!img) return;
     const iw = img.naturalWidth || img.width || 1920;
     const ih = img.naturalHeight || img.height || 1080;
     const imgRatio = iw / Math.max(1, ih);
@@ -411,16 +289,11 @@
     }
   }
 
-  function getDirtTopY() {
-    return bgRect.dy + bgRect.dh * DIRT_TOP_FRAC;
-  }
-
+  function getDirtTopY() { return bgRect.dy + bgRect.dh * DIRT_TOP_FRAC; }
   function getCurbBackY(x) {
     const u = Math.max(0, Math.min(1, (x - bgRect.dx) / Math.max(1, bgRect.dw)));
-    const frac = CURB_LEFT_FRAC + (CURB_RIGHT_FRAC - CURB_LEFT_FRAC) * u;
-    return bgRect.dy + bgRect.dh * frac;
+    return bgRect.dy + bgRect.dh * (CURB_LEFT_FRAC + (CURB_RIGHT_FRAC - CURB_LEFT_FRAC) * u);
   }
-
   function clipAboveCurb(c) {
     c.beginPath();
     c.moveTo(-40, -40);
@@ -431,1197 +304,301 @@
     c.clip();
   }
 
-  let toastTimer = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
-  }
-
   function updateScoreHUD() {
     if (currentMode === 'nettle') {
       scoreBadge.innerHTML =
         `<span class="score-item">Ударов: <span class="score-val">${stats.hits}</span></span>` +
         `<span class="score-item">Кусков: <span class="score-val-sub">${stats.chunks}</span></span>`;
     } else if (currentMode === 'grass') {
-      const sec = Math.floor(stats.grassSeconds);
-      lastGrassSecDisplayed = sec;
       scoreBadge.innerHTML =
-        `<span class="score-item">В траве: <span class="score-val">${sec} с</span></span>` +
-        `<span class="score-item">Касаний: <span class="score-val-sub">${stats.grassTouches}</span></span>`;
+        `<span class="score-item">Касаний: <span class="score-val">${stats.grassTouches}</span></span>`;
     } else {
       const totalShards = flyingShards.length + settledShards.length;
       scoreBadge.innerHTML =
-        `<span class="score-item">Разбито: <span class="score-val-amber">${stats.bottlesSmashed}</span></span>` +
+        `<span class="score-item">Бутылок: <span class="score-val-amber">${stats.bottles}</span></span>` +
         `<span class="score-item">Осколков: <span class="score-val-sub">${totalShards}</span></span>`;
     }
   }
 
-  // ==========================================================================
-  // 3. WEB AUDIO API (БУФЕРЫ, ДВОР, НАСЕКОМЫЕ, КРАПИВА, ТРАВА, БУТЫЛКИ)
-  // ==========================================================================
-  let audioCtx = null;
-  let limiter = null;
-  let sfxGain = null;
-  let yardGain = null;
-  let yardSynthGain = null;
-  let yardFileGain = null;
-  let insectGain = null;
+  // --- 3. WEB AUDIO API (SYNTHESIS + OPTIONAL MP3) ---
+  let audioCtx = null, sfxGain = null, yardGain = null, yardSynthGain = null, yardFileGain = null;
+  let grassLayerGain = null, grassSynthGain = null, grassFileGain = null, grassLp = null;
+  let whiteBuf = null, pinkBuf = null, brownBuf = null;
+  let smashFileBuf = null, yardStarted = false, audioFilesChecked = false, usingYardMp3 = false;
+  let lastWhooshAt = 0, lastTearAt = 0, lastClinkAt = 0;
 
-  // Буферы по 6 секунд с бесшовной склейкой
-  let whiteBuffer = null;
-  let pinkBuffer = null;
-  let brownBuffer = null;
-  let grassBuffer = null;
-  let textureGrassBuffer = null;
-  let leafBuffer = null;
-  let insectBuffer = null;
-
-  // Пользовательские mp3 (если лежат рядом)
-  let yardFileSource = null;
-  let usingRealYardFile = false;
-  let grassFileBuffer = null;
-  let smashFileBuffer = null;
-  let audioFilesChecked = false;
-
-  // Лимиты и тайминги SFX
-  let nextWhooshAllowedAt = 0;
-  let nextTearAllowedAt = 0;
-  let activeWhooshVoices = 0;
-  let activeTearVoices = 0;
-  let lastWhooshOffset = -10;
-  let lastTearOffset = -10;
-  let recentCutEnergy = 0;
-  let lastBounceClinkAt = 0;
-  let lastBladeFlickAt = 0;
-  let lastGrasshopperStartleAt = 0;
-
-  // Непрерывный слой шелеста травы
-  let grassRustleStarted = false;
-  let grassLayerGain = null;
-  let grassSynthGain = null;
-  let grassFileGain = null;
-  let grassFileSource = null;
-  let grassLpFilter = null;
-  let grassBpFilter = null;
-
-  let yardStarted = false;
-  let insectsStarted = false;
-
-  function createSeamlessBuffer(ac, raw, len, sr) {
-    const fadeLen = Math.min(Math.floor(sr * 0.45), Math.floor(len * 0.1));
-    const buf = ac.createBuffer(1, len, sr);
+  function makeNoiseBuffer(ac, seconds, type) {
+    const len = Math.floor(ac.sampleRate * seconds);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
     const out = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, last = 0;
     for (let i = 0; i < len; i++) {
-      if (i < fadeLen) {
-        const phase = (i / fadeLen) * Math.PI * 0.5;
-        const val = raw[i] * Math.sin(phase) + raw[len + i] * Math.cos(phase);
-        out[i] = Math.max(-1, Math.min(1, val));
+      const w = Math.random() * 2 - 1;
+      if (type === 'white') out[i] = w;
+      else if (type === 'pink') {
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        out[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + w * 0.18) * 1.4));
       } else {
-        out[i] = Math.max(-1, Math.min(1, raw[i]));
+        last = (last + 0.025 * w) / 1.025;
+        out[i] = Math.max(-1, Math.min(1, last * 3.2));
       }
     }
     return buf;
   }
 
-  function pickFreshOffset(bufDur, consumeSec, prevOff) {
-    const maxOff = Math.max(0.05, bufDur - consumeSec - 0.12);
-    const minSep = Math.min(1.1, maxOff * 0.38);
-    let chosen = Math.random() * maxOff;
-    for (let tries = 0; tries < 6; tries++) {
-      const cand = Math.random() * maxOff;
-      if (Math.abs(cand - prevOff) >= minSep) {
-        chosen = cand;
-        break;
-      }
-    }
-    return chosen;
-  }
-
   function ensureAudio() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      audioCtx = new AC();
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+        const lim = audioCtx.createDynamicsCompressor();
+        lim.threshold.value = -5;
+        lim.connect(audioCtx.destination);
 
-      limiter = audioCtx.createDynamicsCompressor();
-      limiter.threshold.value = -4;
-      limiter.knee.value = 6;
-      limiter.ratio.value = 4;
-      limiter.attack.value = 0.008;
-      limiter.release.value = 0.18;
-      limiter.connect(audioCtx.destination);
+        sfxGain = audioCtx.createGain();
+        sfxGain.gain.value = soundEnabled ? 0.85 : 0;
+        sfxGain.connect(lim);
 
-      sfxGain = audioCtx.createGain();
-      sfxGain.gain.value = soundEnabled ? 0.88 : 0;
-      sfxGain.connect(limiter);
+        yardGain = audioCtx.createGain();
+        yardGain.gain.value = (soundEnabled && yardEnabled) ? 0.82 : 0;
+        yardGain.connect(lim);
 
-      yardGain = audioCtx.createGain();
-      yardGain.gain.value = (soundEnabled && yardEnabled) ? YARD_TARGET_GAIN : 0;
-      yardGain.connect(limiter);
+        yardSynthGain = audioCtx.createGain();
+        yardSynthGain.gain.value = 1;
+        yardSynthGain.connect(yardGain);
 
-      yardSynthGain = audioCtx.createGain();
-      yardSynthGain.gain.value = 1.0;
-      yardSynthGain.connect(yardGain);
+        yardFileGain = audioCtx.createGain();
+        yardFileGain.gain.value = 0;
+        yardFileGain.connect(yardGain);
 
-      yardFileGain = audioCtx.createGain();
-      yardFileGain.gain.value = 0.0;
-      yardFileGain.connect(yardGain);
+        whiteBuf = makeNoiseBuffer(audioCtx, 3, 'white');
+        pinkBuf = makeNoiseBuffer(audioCtx, 4, 'pink');
+        brownBuf = makeNoiseBuffer(audioCtx, 4, 'brown');
 
-      insectGain = audioCtx.createGain();
-      insectGain.gain.value = (soundEnabled && insectsEnabled) ? INSECT_TARGET_GAIN : 0;
-      insectGain.connect(limiter);
+        // Grass continuous rustle layer
+        grassLayerGain = audioCtx.createGain();
+        grassLayerGain.gain.value = 0.0001;
+        grassLayerGain.connect(sfxGain);
+        grassSynthGain = audioCtx.createGain();
+        grassSynthGain.gain.value = 1;
+        grassSynthGain.connect(grassLayerGain);
+        grassFileGain = audioCtx.createGain();
+        grassFileGain.gain.value = 0;
+        grassFileGain.connect(grassLayerGain);
 
-      // Генерация 7 бесшовных 6-секундных шумовых буферов
-      const sr = audioCtx.sampleRate;
-      const len = Math.floor(sr * 6.0);
-      const fadePad = Math.min(Math.floor(sr * 0.45), Math.floor(len * 0.1));
-      const rawLen = len + fadePad;
-
-      const rawWhite = new Float32Array(rawLen);
-      for (let i = 0; i < rawLen; i++) rawWhite[i] = Math.random() * 2 - 1;
-
-      const rawPink = new Float32Array(rawLen);
-      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-      for (let i = 0; i < rawLen; i++) {
-        const w = rawWhite[i];
-        b0 = 0.99886 * b0 + w * 0.0555179;
-        b1 = 0.99332 * b1 + w * 0.0750759;
-        b2 = 0.96900 * b2 + w * 0.1538520;
-        b3 = 0.86650 * b3 + w * 0.3104856;
-        b4 = 0.55000 * b4 + w * 0.5329522;
-        b5 = -0.7616 * b5 - w * 0.0168980;
-        rawPink[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.14;
-        b6 = w * 0.115926;
+        const gSrc = audioCtx.createBufferSource();
+        gSrc.buffer = pinkBuf; gSrc.loop = true;
+        const gBp = audioCtx.createBiquadFilter();
+        gBp.type = 'bandpass'; gBp.frequency.value = 1100; gBp.Q.value = 0.7;
+        grassLp = audioCtx.createBiquadFilter();
+        grassLp.type = 'lowpass'; grassLp.frequency.value = 1600;
+        gSrc.connect(gBp); gBp.connect(grassLp); grassLp.connect(grassSynthGain);
+        gSrc.start(0);
       }
-
-      const rawBrown = new Float32Array(rawLen);
-      let lastOut = 0;
-      for (let i = 0; i < rawLen; i++) {
-        lastOut = (lastOut + 0.024 * rawWhite[i]) / 1.024;
-        rawBrown[i] = lastOut * 3.1;
+      if (audioCtx.state === 'suspended' && soundEnabled && !document.hidden) {
+        audioCtx.resume().catch(() => {});
       }
-
-      const rawLeaf = new Float32Array(rawLen);
-      const rawGrass = new Float32Array(rawLen);
-      const rawTexGrass = new Float32Array(rawLen);
-      const rawInsect = new Float32Array(rawLen);
-      for (let i = 0; i < rawLen; i++) {
-        rawLeaf[i] = rawPink[i] * 0.72 + rawWhite[i] * 0.22;
-        rawGrass[i] = rawPink[i] * 0.82 + rawBrown[i] * 0.24;
-        rawTexGrass[i] = rawPink[i] * 0.52 + rawWhite[i] * 0.14 * Math.sin(i * 0.017);
-        rawInsect[i] = rawWhite[i] * 0.45 + rawPink[i] * 0.35;
+      if (!yardStarted) startYardAmbience();
+      if (!audioFilesChecked) {
+        audioFilesChecked = true;
+        tryLoadAudio('yard', './yard.mp3');
+        tryLoadAudio('grass', './grass.mp3');
+        tryLoadAudio('smash', './smash.mp3');
       }
-
-      whiteBuffer = createSeamlessBuffer(audioCtx, rawWhite, len, sr);
-      pinkBuffer = createSeamlessBuffer(audioCtx, rawPink, len, sr);
-      brownBuffer = createSeamlessBuffer(audioCtx, rawBrown, len, sr);
-      leafBuffer = createSeamlessBuffer(audioCtx, rawLeaf, len, sr);
-      grassBuffer = createSeamlessBuffer(audioCtx, rawGrass, len, sr);
-      textureGrassBuffer = createSeamlessBuffer(audioCtx, rawTexGrass, len, sr);
-      insectBuffer = createSeamlessBuffer(audioCtx, rawInsect, len, sr);
-    }
-
-    if (audioCtx.state === 'suspended' && soundEnabled && !document.hidden) {
-      audioCtx.resume().catch(() => {});
-    }
-    if (!yardStarted) startYardAmbience();
-    if (!insectsStarted) startInsectAmbience();
-    if (!grassRustleStarted) startGrassRustleLayer();
-    if (!audioFilesChecked) {
-      audioFilesChecked = true;
-      tryLoadAudioFile('yard', './yard.mp3');
-      tryLoadAudioFile('grass', './grass.mp3');
-      tryLoadAudioFile('smash', './smash.mp3');
-    }
-    return audioCtx;
+      return audioCtx;
+    } catch (_) { return null; }
   }
 
   function updateMixGains() {
-    if (!audioCtx || !sfxGain || !yardGain || !insectGain) return;
-    const t = audioCtx.currentTime;
-    sfxGain.gain.setTargetAtTime(soundEnabled ? 0.88 : 0, t, 0.05);
-    yardGain.gain.setTargetAtTime((soundEnabled && yardEnabled) ? YARD_TARGET_GAIN : 0, t, 0.12);
-    insectGain.gain.setTargetAtTime((soundEnabled && insectsEnabled) ? INSECT_TARGET_GAIN : 0, t, 0.12);
-  }
-
-  function routeWithPan(ac, node, panVal, target) {
-    const dest = target || sfxGain;
-    if (typeof ac.createStereoPanner === 'function') {
-      const pan = ac.createStereoPanner();
-      pan.pan.value = Math.max(-0.88, Math.min(0.88, panVal || 0));
-      node.connect(pan);
-      pan.connect(dest);
-      return pan;
-    }
-    node.connect(dest);
-    return null;
-  }
-
-  function bindVoiceCleanup(sources, nodes, durationMs, onDone) {
-    let released = false;
-    const release = () => {
-      if (released) return;
-      released = true;
-      if (onDone) onDone();
-      for (let i = 0; i < nodes.length; i++) {
-        if (!nodes[i]) continue;
-        try { nodes[i].disconnect(); } catch (_) {}
-      }
-    };
-    if (sources[0]) sources[0].onended = release;
-    setTimeout(release, durationMs + 180);
-  }
-
-  function tryLoadAudioFile(kind, url) {
     if (!audioCtx) return;
-    fetch(url)
-      .then((res) => { if (!res.ok) throw new Error('missing'); return res.arrayBuffer(); })
-      .then((buf) => audioCtx.decodeAudioData(buf))
-      .then((decoded) => {
-        if (kind === 'yard') {
-          if (yardFileSource) {
-            try { yardFileSource.stop(); yardFileSource.disconnect(); } catch (_) {}
-          }
-          const src = audioCtx.createBufferSource();
-          src.buffer = decoded;
-          src.loop = true;
-          src.connect(yardFileGain);
-          src.start(0);
-          yardFileSource = src;
-          usingRealYardFile = true;
-          const t = audioCtx.currentTime;
-          yardSynthGain.gain.setTargetAtTime(0.0, t, 0.8);
-          yardFileGain.gain.setTargetAtTime(YARD_MP3_GAIN, t, 0.8);
-        } else if (kind === 'grass') {
-          grassFileBuffer = decoded;
-          if (grassFileSource) {
-            try { grassFileSource.stop(); grassFileSource.disconnect(); } catch (_) {}
-          }
-          if (grassFileGain) {
-            const src = audioCtx.createBufferSource();
-            src.buffer = decoded;
-            src.loop = true;
-            src.connect(grassFileGain);
-            src.start(0);
-            grassFileSource = src;
-            const t = audioCtx.currentTime;
-            grassSynthGain.gain.setTargetAtTime(0.0, t, 0.25);
-            grassFileGain.gain.setTargetAtTime(GRASS_MP3_GAIN, t, 0.25);
-          }
-        } else if (kind === 'smash') {
-          smashFileBuffer = decoded;
-        }
-      })
-      .catch(() => {});
-  }
-
-  // --- ЗВУКИ КРАПИВЫ: СВИСТ ПАЛКИ + РАЗРЫВ ПУЧКА ---
-  function playStickWhoosh(intensity, panVal) {
-    if (!soundEnabled) return;
-    const ac = ensureAudio();
-    if (!ac || !pinkBuffer || !brownBuffer || !leafBuffer) return;
-
-    const nowMs = performance.now();
-    if (nowMs < nextWhooshAllowedAt || activeWhooshVoices >= MAX_WHOOSH_VOICES) return;
-
-    const power = Math.min(1, Math.max(0.28, intensity));
-    nextWhooshAllowedAt = nowMs + Math.max(220, 360 - power * 120) + Math.random() * 45;
-    activeWhooshVoices++;
-
-    const t0 = ac.currentTime;
-    const dur = 0.34 + power * 0.24 + Math.random() * 0.08;
-    const peakT = t0 + dur * (0.28 + Math.random() * 0.09);
-    const tailPeakT = t0 + dur * (0.42 + Math.random() * 0.08);
-    const jit = 0.84 + Math.random() * 0.32;
-
-    const bodyRate = 0.82 + Math.random() * 0.34;
-    const airRate = 0.78 + Math.random() * 0.28;
-    const tailRate = 0.88 + Math.random() * 0.30;
-
-    const bodyOff = pickFreshOffset(pinkBuffer.duration, dur * bodyRate, lastWhooshOffset);
-    lastWhooshOffset = bodyOff;
-    const airOff = pickFreshOffset(brownBuffer.duration, dur * airRate, bodyOff);
-    const tailOff = pickFreshOffset(leafBuffer.duration, dur * tailRate, bodyOff);
-
-    const bodySrc = ac.createBufferSource();
-    bodySrc.buffer = pinkBuffer;
-    bodySrc.playbackRate.value = bodyRate;
-    const bodyFilter = ac.createBiquadFilter();
-    bodyFilter.type = 'bandpass';
-    bodyFilter.Q.value = 0.68 + power * 0.22;
-    bodyFilter.frequency.setValueAtTime((135 + power * 45) * jit, t0);
-    bodyFilter.frequency.exponentialRampToValueAtTime((460 + power * 360) * jit, peakT);
-    bodyFilter.frequency.exponentialRampToValueAtTime(98 * jit, t0 + dur);
-    const bodyGain = ac.createGain();
-    bodyGain.gain.setValueAtTime(0.0001, t0);
-    bodyGain.gain.linearRampToValueAtTime(0.62 * power, peakT);
-    bodyGain.gain.exponentialRampToValueAtTime(0.18 * power, t0 + dur * 0.65);
-    bodyGain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    bodySrc.connect(bodyFilter);
-    bodyFilter.connect(bodyGain);
-    const pan1 = routeWithPan(ac, bodyGain, panVal, sfxGain);
-
-    const airSrc = ac.createBufferSource();
-    airSrc.buffer = brownBuffer;
-    airSrc.playbackRate.value = airRate;
-    const airFilter = ac.createBiquadFilter();
-    airFilter.type = 'lowpass';
-    airFilter.Q.value = 0.55;
-    airFilter.frequency.setValueAtTime(185 * jit, t0);
-    airFilter.frequency.exponentialRampToValueAtTime(58, t0 + dur * 0.94);
-    const airGain = ac.createGain();
-    airGain.gain.setValueAtTime(0.0001, t0);
-    airGain.gain.linearRampToValueAtTime(0.46 * power, t0 + dur * 0.26);
-    airGain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * 0.96);
-    airSrc.connect(airFilter);
-    airFilter.connect(airGain);
-    const pan2 = routeWithPan(ac, airGain, panVal, sfxGain);
-
-    const tailSrc = ac.createBufferSource();
-    tailSrc.buffer = leafBuffer;
-    tailSrc.playbackRate.value = tailRate;
-    const tailLp = ac.createBiquadFilter();
-    tailLp.type = 'lowpass';
-    tailLp.frequency.setValueAtTime(1950 * jit, t0);
-    tailLp.frequency.exponentialRampToValueAtTime(520 * jit, t0 + dur);
-    const tailHp = ac.createBiquadFilter();
-    tailHp.type = 'highpass';
-    tailHp.frequency.value = 280;
-    const tailGain = ac.createGain();
-    tailGain.gain.setValueAtTime(0.0001, t0);
-    tailGain.gain.linearRampToValueAtTime(0.11 * power, tailPeakT);
-    tailGain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    tailSrc.connect(tailHp);
-    tailHp.connect(tailLp);
-    tailLp.connect(tailGain);
-    const pan3 = routeWithPan(ac, tailGain, panVal, sfxGain);
-
-    const stopAt = t0 + dur + 0.04;
-    bodySrc.start(t0, bodyOff); bodySrc.stop(stopAt);
-    airSrc.start(t0, airOff); airSrc.stop(stopAt);
-    tailSrc.start(t0, tailOff); tailSrc.stop(stopAt);
-
-    bindVoiceCleanup(
-      [bodySrc, airSrc, tailSrc],
-      [bodySrc, bodyFilter, bodyGain, pan1, airSrc, airFilter, airGain, pan2, tailSrc, tailHp, tailLp, tailGain, pan3],
-      dur * 1000,
-      () => { activeWhooshVoices = Math.max(0, activeWhooshVoices - 1); }
-    );
-  }
-
-  function playLeafTear(stemsHit, speedNorm, panVal) {
-    if (!soundEnabled) return;
-    const ac = ensureAudio();
-    if (!ac || !leafBuffer || !brownBuffer) return;
-
-    const nowMs = performance.now();
-    const combinedLoad = stemsHit + recentCutEnergy * 0.85;
-    const mass = Math.min(1, Math.max(0, (combinedLoad - 1.0) / 11.0));
-    if (nowMs < nextTearAllowedAt || activeTearVoices >= MAX_TEAR_VOICES) return;
-
-    nextTearAllowedAt = nowMs + 195 + mass * 125 + Math.random() * 85;
-    activeTearVoices++;
-
-    const t0 = ac.currentTime;
-    const power = Math.min(1, Math.max(0.25, speedNorm));
-    const dur = 0.22 + mass * 0.24 + Math.random() * 0.11;
-
-    const leafRate = Math.max(0.62, Math.min(1.25, (1.06 - mass * 0.26) + (Math.random() - 0.5) * 0.20));
-    const deepRate = Math.max(0.55, 0.88 - mass * 0.25 + (Math.random() - 0.5) * 0.12);
-
-    const leafOff = pickFreshOffset(leafBuffer.duration, dur * leafRate, lastTearOffset);
-    lastTearOffset = leafOff;
-    const deepOff = pickFreshOffset(brownBuffer.duration, dur * deepRate, leafOff);
-
-    const src = ac.createBufferSource();
-    src.buffer = leafBuffer;
-    src.playbackRate.value = leafRate;
-    const hp = ac.createBiquadFilter();
-    hp.type = 'highpass';
-    hp.frequency.value = Math.max(85, (320 - mass * 225) + (Math.random() - 0.5) * 45);
-    const bp = ac.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = Math.max(320, (1150 - mass * 760) + (Math.random() - 0.5) * 160);
-    bp.Q.value = 0.65;
-    const lp = ac.createBiquadFilter();
-    lp.type = 'lowpass';
-    const lpStart = Math.max(920, (3500 - mass * 2500) + (Math.random() - 0.5) * 320);
-    lp.frequency.setValueAtTime(lpStart, t0);
-    lp.frequency.exponentialRampToValueAtTime(Math.max(540, lpStart * 0.62), t0 + dur);
-
-    const leafVol = 0.17 + power * 0.10 + mass * 0.08;
-    const g = ac.createGain();
-    const tAttack = t0 + 0.014 + Math.random() * 0.008;
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(leafVol, tAttack);
-
-    const numRipples = 2 + Math.floor(Math.random() * 3);
-    const windowStart = tAttack + 0.018;
-    const windowEnd = t0 + dur * 0.84;
-    const span = Math.max(0.04, windowEnd - windowStart);
-    for (let r = 0; r < numRipples; r++) {
-      const segStart = windowStart + (span * r) / numRipples;
-      const segEnd = windowStart + (span * (r + 1)) / numRipples;
-      const tDip = segStart + (segEnd - segStart) * (0.28 + Math.random() * 0.18);
-      const tPeak = segStart + (segEnd - segStart) * (0.68 + Math.random() * 0.22);
-      const decayFactor = 1 - (r / (numRipples + 1)) * 0.42;
-      g.gain.linearRampToValueAtTime(leafVol * (0.28 + Math.random() * 0.24) * decayFactor, tDip);
-      g.gain.linearRampToValueAtTime(leafVol * (0.58 + Math.random() * 0.34) * decayFactor, tPeak);
-    }
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-
-    src.connect(hp); hp.connect(bp); bp.connect(lp); lp.connect(g);
-    const pan1 = routeWithPan(ac, g, panVal, sfxGain);
-
-    const deepSrc = ac.createBufferSource();
-    deepSrc.buffer = brownBuffer;
-    deepSrc.playbackRate.value = deepRate;
-    const deepLp = ac.createBiquadFilter();
-    deepLp.type = 'lowpass';
-    deepLp.frequency.setValueAtTime(180 + (1 - mass) * 140, t0);
-    deepLp.frequency.exponentialRampToValueAtTime(68 + (1 - mass) * 32, t0 + dur * 0.95);
-    const deepVol = 0.055 + mass * 0.44 + power * 0.04;
-    const deepGain = ac.createGain();
-    deepGain.gain.setValueAtTime(0.0001, t0);
-    deepGain.gain.linearRampToValueAtTime(deepVol, t0 + 0.022 + mass * 0.018);
-    deepGain.gain.exponentialRampToValueAtTime(deepVol * 0.38, t0 + dur * 0.56);
-    deepGain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    deepSrc.connect(deepLp); deepLp.connect(deepGain);
-    const pan2 = routeWithPan(ac, deepGain, panVal, sfxGain);
-
-    const stopAt = t0 + dur + 0.04;
-    src.start(t0, leafOff); src.stop(stopAt);
-    deepSrc.start(t0, deepOff); deepSrc.stop(stopAt);
-
-    bindVoiceCleanup(
-      [src, deepSrc],
-      [src, hp, bp, lp, g, pan1, deepSrc, deepLp, deepGain, pan2],
-      dur * 1000,
-      () => { activeTearVoices = Math.max(0, activeTearVoices - 1); }
-    );
-  }
-
-  // --- ЗВУКИ ТРАВЫ: НЕПРЕРЫВНЫЙ ТЁПЛЫЙ ШЕЛЕСТ + PAT / LIFT / FLICK ---
-  function startGrassRustleLayer() {
-    if (grassRustleStarted || !audioCtx || !grassBuffer || !textureGrassBuffer || !brownBuffer) return;
-    grassRustleStarted = true;
-    const ac = audioCtx;
-    const t0 = ac.currentTime;
-
-    grassLayerGain = ac.createGain();
-    grassLayerGain.gain.value = 0.0001;
-    grassLayerGain.connect(sfxGain);
-
-    grassSynthGain = ac.createGain();
-    grassSynthGain.gain.value = 1.0;
-    grassSynthGain.connect(grassLayerGain);
-
-    grassFileGain = ac.createGain();
-    grassFileGain.gain.value = 0.0;
-    grassFileGain.connect(grassLayerGain);
-
-    // 2 несинхронных слоя мягкого шелеста
-    grassLpFilter = ac.createBiquadFilter();
-    grassLpFilter.type = 'lowpass';
-    grassLpFilter.frequency.value = 1450;
-    grassLpFilter.Q.value = 0.65;
-
-    grassBpFilter = ac.createBiquadFilter();
-    grassBpFilter.type = 'bandpass';
-    grassBpFilter.frequency.value = 920;
-    grassBpFilter.Q.value = 0.7;
-
-    const gSrc1 = ac.createBufferSource();
-    gSrc1.buffer = grassBuffer;
-    gSrc1.loop = true;
-    gSrc1.playbackRate.value = 0.96;
-
-    const gSrc2 = ac.createBufferSource();
-    gSrc2.buffer = grassBuffer;
-    gSrc2.loop = true;
-    gSrc2.playbackRate.value = 0.71;
-    const gMix2 = ac.createGain();
-    gMix2.gain.value = 0.62;
-
-    // Волокнистая текстура травинок
-    const texSrc = ac.createBufferSource();
-    texSrc.buffer = textureGrassBuffer;
-    texSrc.loop = true;
-    texSrc.playbackRate.value = 1.08;
-    const texBp = ac.createBiquadFilter();
-    texBp.type = 'bandpass';
-    texBp.frequency.value = 2150;
-    texBp.Q.value = 1.1;
-    const texG = ac.createGain();
-    texG.gain.value = 0.24;
-
-    // Тёплое тело дерна
-    const turfSrc = ac.createBufferSource();
-    turfSrc.buffer = brownBuffer;
-    turfSrc.loop = true;
-    turfSrc.playbackRate.value = 0.85;
-    const turfLp = ac.createBiquadFilter();
-    turfLp.type = 'lowpass';
-    turfLp.frequency.value = 240;
-    const turfG = ac.createGain();
-    turfG.gain.value = 0.34;
-
-    gSrc1.connect(grassBpFilter);
-    gSrc2.connect(gMix2);
-    gMix2.connect(grassBpFilter);
-    grassBpFilter.connect(grassLpFilter);
-    grassLpFilter.connect(grassSynthGain);
-
-    texSrc.connect(texBp); texBp.connect(texG); texG.connect(grassSynthGain);
-    turfSrc.connect(turfLp); turfLp.connect(turfG); turfG.connect(grassSynthGain);
-
-    gSrc1.start(t0, 0.3);
-    gSrc2.start(t0, 2.9);
-    texSrc.start(t0, 1.4);
-    turfSrc.start(t0, 4.1);
-  }
-
-  function updateGrassRustleAudio(energy) {
-    if (!audioCtx || !grassLayerGain || !grassLpFilter || !grassBpFilter) return;
     const t = audioCtx.currentTime;
-    const clamped = Math.max(0, Math.min(1, energy));
-    const targetVol = (soundEnabled && currentMode === 'grass') ? (clamped * 0.42) : 0.0001;
-    grassLayerGain.gain.setTargetAtTime(Math.max(0.0001, targetVol), t, 0.07);
-    grassLpFilter.frequency.setTargetAtTime(1100 + clamped * 1650, t, 0.08);
-    grassBpFilter.frequency.setTargetAtTime(760 + clamped * 780, t, 0.08);
+    sfxGain.gain.setTargetAtTime(soundEnabled ? 0.85 : 0, t, 0.05);
+    yardGain.gain.setTargetAtTime((soundEnabled && yardEnabled) ? 0.82 : 0, t, 0.12);
   }
 
-  function playPalmPat(panVal) {
-    if (!soundEnabled) return;
-    const ac = ensureAudio();
-    if (!ac || !brownBuffer || !grassBuffer) return;
-    const t0 = ac.currentTime;
-    const src = ac.createBufferSource();
-    src.buffer = brownBuffer;
-    const lp = ac.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(280, t0);
-    lp.frequency.exponentialRampToValueAtTime(95, t0 + 0.14);
-    const g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.18, t0 + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
-    src.connect(lp); lp.connect(g);
-    const pan = routeWithPan(ac, g, panVal, sfxGain);
-    src.start(t0, Math.random() * 4.5);
-    src.stop(t0 + 0.18);
-    bindVoiceCleanup([src], [src, lp, g, pan], 200);
-  }
-
-  function playPalmLift(panVal) {
-    if (!soundEnabled) return;
-    const ac = ensureAudio();
-    if (!ac || !grassBuffer) return;
-    const t0 = ac.currentTime;
-    const src = ac.createBufferSource();
-    src.buffer = grassBuffer;
-    const bp = ac.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.setValueAtTime(900, t0);
-    bp.frequency.exponentialRampToValueAtTime(1850, t0 + 0.14);
-    bp.Q.value = 1.1;
-    const g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.09, t0 + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
-    src.connect(bp); bp.connect(g);
-    const pan = routeWithPan(ac, g, panVal, sfxGain);
-    src.start(t0, Math.random() * 4.5);
-    src.stop(t0 + 0.18);
-    bindVoiceCleanup([src], [src, bp, g, pan], 200);
-  }
-
-  function playBladeFlick(panVal) {
-    if (!soundEnabled) return;
-    const nowMs = performance.now();
-    if (nowMs - lastBladeFlickAt < 95) return;
-    lastBladeFlickAt = nowMs;
-    const ac = ensureAudio();
-    if (!ac || !textureGrassBuffer) return;
-    const t0 = ac.currentTime;
-    const src = ac.createBufferSource();
-    src.buffer = textureGrassBuffer;
-    const bp = ac.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = 2100 + Math.random() * 900;
-    bp.Q.value = 2.4;
-    const g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.07, t0 + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.075);
-    src.connect(bp); bp.connect(g);
-    const pan = routeWithPan(ac, g, panVal, sfxGain);
-    src.start(t0, Math.random() * 4.5);
-    src.stop(t0 + 0.09);
-    bindVoiceCleanup([src], [src, bp, g, pan], 120);
-  }
-
-  function playStartledGrasshopper(panVal) {
-    if (!soundEnabled || !insectsEnabled) return;
-    const nowMs = performance.now();
-    if (nowMs - lastGrasshopperStartleAt < 2600) return;
-    lastGrasshopperStartleAt = nowMs;
-    const ac = ensureAudio();
-    if (!ac) return;
-    const baseT = ac.currentTime;
-    const nodes = [];
-    const sources = [];
-    const bp = ac.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = 6200;
-    bp.Q.value = 3.0;
-    const pan = routeWithPan(ac, bp, panVal, sfxGain);
-    nodes.push(bp, pan);
-    for (let i = 0; i < 4; i++) {
-      const ts = baseT + i * 0.048;
-      const osc = ac.createOscillator();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(5900 + Math.random() * 700, ts);
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, ts);
-      g.gain.linearRampToValueAtTime(0.022, ts + 0.006);
-      g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.036);
-      osc.connect(g); g.connect(bp);
-      osc.start(ts); osc.stop(ts + 0.042);
-      sources.push(osc); nodes.push(osc, g);
-    }
-    bindVoiceCleanup([sources[sources.length - 1]], nodes, 280);
-  }
-
-  // --- ЗВУКИ БУТЫЛКИ: БРОСОК + ЯРКИЙ БОЙ СТЕКЛА + ОТСКОК ОСКОЛКОВ ---
-  function playBottleThrow(panVal) {
-    if (!soundEnabled) return;
-    const ac = ensureAudio();
-    if (!ac || !pinkBuffer) return;
-    const t0 = ac.currentTime;
-    const dur = 0.24;
-    const src = ac.createBufferSource();
-    src.buffer = pinkBuffer;
-    const bp = ac.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.Q.value = 1.5;
-    bp.frequency.setValueAtTime(250, t0);
-    bp.frequency.exponentialRampToValueAtTime(780, t0 + 0.11);
-    bp.frequency.exponentialRampToValueAtTime(190, t0 + dur);
-    const g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.22, t0 + 0.06);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    src.connect(bp); bp.connect(g);
-    const pan = routeWithPan(ac, g, panVal, sfxGain);
-    src.start(t0, Math.random() * 4.5);
-    src.stop(t0 + dur + 0.03);
-    bindVoiceCleanup([src], [src, bp, g, pan], dur * 1000);
-  }
-
-  function playGlassSmash(panVal) {
-    if (!soundEnabled) return;
-    const ac = ensureAudio();
-    if (!ac || !whiteBuffer || !pinkBuffer) return;
-
-    const t0 = ac.currentTime;
-
-    // Если загружен реальный smash.mp3
-    if (smashFileBuffer) {
-      const src = ac.createBufferSource();
-      src.buffer = smashFileBuffer;
-      src.playbackRate.value = 0.94 + Math.random() * 0.12;
-      const g = ac.createGain();
-      g.gain.value = 0.85;
-      src.connect(g);
-      const pan = routeWithPan(ac, g, panVal, sfxGain);
-      src.start(t0);
-      bindVoiceCleanup([src], [src, g, pan], smashFileBuffer.duration * 1000);
-      return;
-    }
-
-    const nodes = [];
-    const sources = [];
-
-    // 1. Сухой удар о бетон (dry concrete slap)
-    const slapOsc = ac.createOscillator();
-    slapOsc.type = 'triangle';
-    slapOsc.frequency.setValueAtTime(185 + Math.random() * 30, t0);
-    slapOsc.frequency.exponentialRampToValueAtTime(48, t0 + 0.075);
-    const slapG = ac.createGain();
-    slapG.gain.setValueAtTime(0.32, t0);
-    slapG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.085);
-    slapOsc.connect(slapG);
-    const pSlap = routeWithPan(ac, slapG, panVal, sfxGain);
-    slapOsc.start(t0); slapOsc.stop(t0 + 0.095);
-    sources.push(slapOsc); nodes.push(slapOsc, slapG, pSlap);
-
-    // 2. Резкий первичный треск стекла
-    const crackSrc = ac.createBufferSource();
-    crackSrc.buffer = whiteBuffer;
-    const crackHp = ac.createBiquadFilter();
-    crackHp.type = 'highpass';
-    crackHp.frequency.value = 3200;
-    const crackG = ac.createGain();
-    crackG.gain.setValueAtTime(0.46, t0);
-    crackG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.055);
-    crackSrc.connect(crackHp); crackHp.connect(crackG);
-    const pCrack = routeWithPan(ac, crackG, panVal, sfxGain);
-    crackSrc.start(t0, Math.random() * 4.5); crackSrc.stop(t0 + 0.07);
-    sources.push(crackSrc); nodes.push(crackSrc, crackHp, crackG, pCrack);
-
-    // 3. Широкий высокочастотный всплеск стеклянной пыли (2.5 - 13.5 kHz)
-    const dustSrc = ac.createBufferSource();
-    dustSrc.buffer = whiteBuffer;
-    const dustHp = ac.createBiquadFilter();
-    dustHp.type = 'highpass'; dustHp.frequency.value = 2500;
-    const dustLp = ac.createBiquadFilter();
-    dustLp.type = 'lowpass'; dustLp.frequency.value = 13500;
-    const dustG = ac.createGain();
-    dustG.gain.setValueAtTime(0.34, t0 + 0.006);
-    dustG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
-    dustSrc.connect(dustHp); dustHp.connect(dustLp); dustLp.connect(dustG);
-    const pDust = routeWithPan(ac, dustG, panVal, sfxGain);
-    dustSrc.start(t0, Math.random() * 4.5); dustSrc.stop(t0 + 0.30);
-    sources.push(dustSrc); nodes.push(dustSrc, dustHp, dustLp, dustG, pDust);
-
-    // 4. 5 узких резонансных слоёв хруста стекла (2.68 - 9.65 kHz)
-    const crunchFreqs = [2680, 4120, 5890, 7640, 9650];
-    crunchFreqs.forEach((f, idx) => {
-      const src = ac.createBufferSource();
-      src.buffer = whiteBuffer;
-      const bp = ac.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.value = f * (0.94 + Math.random() * 0.12);
-      bp.Q.value = 7.5 + idx * 1.4;
-      const g = ac.createGain();
-      const delay = 0.004 + idx * 0.009;
-      g.gain.setValueAtTime(0.0001, t0 + delay);
-      g.gain.linearRampToValueAtTime(0.14, t0 + delay + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + delay + 0.16 + Math.random() * 0.09);
-      src.connect(bp); bp.connect(g);
-      const p = routeWithPan(ac, g, panVal + (Math.random() - 0.5) * 0.25, sfxGain);
-      src.start(t0 + delay, Math.random() * 4.5);
-      src.stop(t0 + delay + 0.28);
-      sources.push(src); nodes.push(src, bp, g, p);
-    });
-
-    // 5. 7 негармонических мод толстого стекла (2.42 - 9.92 kHz)
-    const shellModes = [2420, 3310, 4480, 5710, 6980, 8450, 9920];
-    shellModes.forEach((f) => {
-      const osc = ac.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(f * (0.95 + Math.random() * 0.10), t0);
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.042, t0);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12 + Math.random() * 0.14);
-      osc.connect(g);
-      const p = routeWithPan(ac, g, panVal + (Math.random() - 0.5) * 0.3, sfxGain);
-      osc.start(t0); osc.stop(t0 + 0.28);
-      sources.push(osc); nodes.push(osc, g, p);
-    });
-
-    // 6. Двухволновый каскад звона осколков (20-30 звонов до 1.2с)
-    const tinkleCount = 22 + Math.floor(Math.random() * 8);
-    for (let i = 0; i < tinkleCount; i++) {
-      const wave2 = i > tinkleCount * 0.45;
-      const delay = wave2
-        ? (0.22 + Math.random() * 0.92)
-        : (0.03 + Math.random() * 0.26);
-      const freq = 3100 + Math.random() * 6400;
-      const osc = ac.createOscillator();
-      osc.type = Math.random() > 0.3 ? 'sine' : 'triangle';
-      osc.frequency.setValueAtTime(freq, t0 + delay);
-      osc.frequency.exponentialRampToValueAtTime(freq * 0.96, t0 + delay + 0.09);
-      const g = ac.createGain();
-      const vol = (wave2 ? 0.022 : 0.038) * (0.5 + Math.random() * 0.6);
-      g.gain.setValueAtTime(0.0001, t0 + delay);
-      g.gain.linearRampToValueAtTime(vol, t0 + delay + 0.003);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + delay + 0.055 + Math.random() * 0.075);
-      osc.connect(g);
-      const p = routeWithPan(ac, g, panVal + (Math.random() - 0.5) * 0.7, sfxGain);
-      osc.start(t0 + delay); osc.stop(t0 + delay + 0.15);
-      sources.push(osc); nodes.push(osc, g, p);
-    }
-
-    // 7. Двойное дворовое эхо от панельных домов
-    [0.19, 0.38].forEach((echoDelay, idx) => {
-      const eSrc = ac.createBufferSource();
-      eSrc.buffer = whiteBuffer;
-      const eBp = ac.createBiquadFilter();
-      eBp.type = 'bandpass';
-      eBp.frequency.value = idx === 0 ? 3400 : 2500;
-      eBp.Q.value = 1.1;
-      const eG = ac.createGain();
-      eG.gain.setValueAtTime(0.0001, t0 + echoDelay);
-      eG.gain.linearRampToValueAtTime(idx === 0 ? 0.065 : 0.032, t0 + echoDelay + 0.012);
-      eG.gain.exponentialRampToValueAtTime(0.0001, t0 + echoDelay + 0.18);
-      eSrc.connect(eBp); eBp.connect(eG);
-      const p = routeWithPan(ac, eG, -panVal * 0.6, sfxGain);
-      eSrc.start(t0 + echoDelay, Math.random() * 4.5);
-      eSrc.stop(t0 + echoDelay + 0.22);
-      sources.push(eSrc); nodes.push(eSrc, eBp, eG, p);
-    });
-
-    bindVoiceCleanup([sources[sources.length - 1]], nodes, 1350);
-  }
-
-  function playShardBounceClink(impactSpeed, panVal) {
-    if (!soundEnabled) return;
-    const nowMs = performance.now();
-    if (nowMs - lastBounceClinkAt < 26) return;
-    lastBounceClinkAt = nowMs;
-
-    const ac = ensureAudio();
-    if (!ac) return;
-    const t0 = ac.currentTime;
-    const osc = ac.createOscillator();
-    osc.type = 'sine';
-    const freq = 3600 + Math.random() * 5200;
-    osc.frequency.setValueAtTime(freq, t0);
-    const g = ac.createGain();
-    const vol = Math.min(0.055, Math.max(0.008, impactSpeed * 0.000085));
-    g.gain.setValueAtTime(vol, t0);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.06 + Math.random() * 0.05);
-    osc.connect(g);
-    const p = routeWithPan(ac, g, panVal, sfxGain);
-    osc.start(t0); osc.stop(t0 + 0.13);
-    bindVoiceCleanup([osc], [osc, g, p], 160);
-  }
-
-  // --- АТМОСФЕРА ДВОРА + ЛЕТНИЕ НАСЕКОМЫЕ ---
-  function canFireYardEvent() {
-    return Boolean(audioCtx && audioCtx.state === 'running' && soundEnabled && yardEnabled && !usingRealYardFile && !document.hidden);
-  }
-  function canFireInsectEvent() {
-    return Boolean(audioCtx && audioCtx.state === 'running' && soundEnabled && insectsEnabled && !document.hidden);
-  }
-
-  function scheduleEvent(checkFn, minSec, maxSec, fn, initialDelaySec) {
-    const delayMs = ((typeof initialDelaySec === 'number') ? initialDelaySec : (minSec + Math.random() * (maxSec - minSec))) * 1000;
-    setTimeout(() => {
-      if (checkFn()) { try { fn(); } catch (_) {} }
-      scheduleEvent(checkFn, minSec, maxSec, fn);
-    }, delayMs);
+  function tryLoadAudio(kind, url) {
+    if (!audioCtx) return;
+    fetch(url).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(b => audioCtx.decodeAudioData(b))
+      .then(decoded => {
+        if (kind === 'yard') {
+          const s = audioCtx.createBufferSource();
+          s.buffer = decoded; s.loop = true; s.connect(yardFileGain); s.start(0);
+          usingYardMp3 = true;
+          yardSynthGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.5);
+          yardFileGain.gain.setTargetAtTime(0.5, audioCtx.currentTime, 0.5);
+        } else if (kind === 'grass') {
+          const s = audioCtx.createBufferSource();
+          s.buffer = decoded; s.loop = true; s.connect(grassFileGain); s.start(0);
+          grassSynthGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.25);
+          grassFileGain.gain.setTargetAtTime(0.65, audioCtx.currentTime, 0.25);
+        } else if (kind === 'smash') {
+          smashFileBuf = decoded;
+        }
+      }).catch(() => {});
   }
 
   function startYardAmbience() {
-    if (yardStarted || !audioCtx || !brownBuffer || !pinkBuffer) return;
+    if (yardStarted || !audioCtx) return;
     yardStarted = true;
-    const ac = audioCtx;
-    const t0 = ac.currentTime;
+    const t0 = audioCtx.currentTime;
 
-    // 1. Далекий гул проспекта (2 слоя)
-    const roadLp = ac.createBiquadFilter();
-    roadLp.type = 'lowpass'; roadLp.frequency.value = 152;
-    const roadGain = ac.createGain(); roadGain.gain.value = 0.145;
-    const roadSrc1 = ac.createBufferSource(); roadSrc1.buffer = brownBuffer; roadSrc1.loop = true;
-    const roadSrc2 = ac.createBufferSource(); roadSrc2.buffer = brownBuffer; roadSrc2.loop = true; roadSrc2.playbackRate.value = 0.67;
-    const roadMix2 = ac.createGain(); roadMix2.gain.value = 0.58;
-    const roadLfo = ac.createOscillator(); roadLfo.frequency.value = 0.041;
-    const roadLfoG = ac.createGain(); roadLfoG.gain.value = 26;
-    roadLfo.connect(roadLfoG); roadLfoG.connect(roadLp.frequency);
-    roadSrc1.connect(roadLp); roadSrc2.connect(roadMix2); roadMix2.connect(roadLp);
-    roadLp.connect(roadGain); roadGain.connect(yardSynthGain);
-    roadSrc1.start(t0, 0.2); roadSrc2.start(t0, 2.7); roadLfo.start(t0);
+    // Distant road hum
+    const road = audioCtx.createBufferSource();
+    road.buffer = brownBuf; road.loop = true;
+    const rLp = audioCtx.createBiquadFilter(); rLp.type = 'lowpass'; rLp.frequency.value = 145;
+    const rG = audioCtx.createGain(); rG.gain.value = 0.14;
+    road.connect(rLp); rLp.connect(rG); rG.connect(yardSynthGain);
+    road.start(t0);
 
-    // 2. Ветерок в тополях (2 слоя)
-    const windBp = ac.createBiquadFilter();
-    windBp.type = 'bandpass'; windBp.frequency.value = 510; windBp.Q.value = 0.5;
-    const windGain = ac.createGain(); windGain.gain.value = 0.048;
-    const windSrc1 = ac.createBufferSource(); windSrc1.buffer = pinkBuffer; windSrc1.loop = true;
-    const windSrc2 = ac.createBufferSource(); windSrc2.buffer = pinkBuffer; windSrc2.loop = true; windSrc2.playbackRate.value = 0.73;
-    const windMix2 = ac.createGain(); windMix2.gain.value = 0.55;
-    const windLfo = ac.createOscillator(); windLfo.frequency.value = 0.083;
-    const windLfoG = ac.createGain(); windLfoG.gain.value = 135;
-    windLfo.connect(windLfoG); windLfoG.connect(windBp.frequency);
-    windSrc1.connect(windBp); windSrc2.connect(windMix2); windMix2.connect(windBp);
-    windBp.connect(windGain); windGain.connect(yardSynthGain);
-    windSrc1.start(t0 + 0.1, 0.9); windSrc2.start(t0 + 0.1, 3.6); windLfo.start(t0);
+    // Gentle breeze
+    const wind = audioCtx.createBufferSource();
+    wind.buffer = pinkBuf; wind.loop = true;
+    const wBp = audioCtx.createBiquadFilter(); wBp.type = 'bandpass'; wBp.frequency.value = 520; wBp.Q.value = 0.6;
+    const wG = audioCtx.createGain(); wG.gain.value = 0.045;
+    wind.connect(wBp); wBp.connect(wG); wG.connect(yardSynthGain);
+    wind.start(t0);
 
-    // 3. Приглушенный гул двора
-    const murmurSrc = ac.createBufferSource();
-    murmurSrc.buffer = pinkBuffer; murmurSrc.loop = true; murmurSrc.playbackRate.value = 0.79;
-    const mBp = ac.createBiquadFilter(); mBp.type = 'bandpass'; mBp.frequency.value = 470; mBp.Q.value = 1.3;
-    const mMix = ac.createGain(); mMix.gain.value = 0.02;
-    murmurSrc.connect(mBp); mBp.connect(mMix); mMix.connect(yardSynthGain);
-    murmurSrc.start(t0 + 0.2, 1.8);
-
-    scheduleEvent(canFireYardEvent, 2.8, 7.0, playSparrowBurst, 1.2);
-    scheduleEvent(canFireYardEvent, 11.0, 22.0, playPassingCar, 4.0);
-    scheduleEvent(canFireYardEvent, 14.0, 28.0, playPigeonCoo, 7.2);
-    scheduleEvent(canFireYardEvent, 18.0, 36.0, playDogBark, 11.5);
-    scheduleEvent(canFireYardEvent, 22.0, 44.0, playCrowCaw, 15.5);
-    scheduleEvent(canFireYardEvent, 26.0, 48.0, playSwingSqueak, 19.0);
-    scheduleEvent(canFireYardEvent, 30.0, 56.0, playCarpetBeater, 25.0);
-    scheduleEvent(canFireYardEvent, 13.0, 27.0, playDistantChatter, 8.5);
-  }
-
-  function startInsectAmbience() {
-    if (insectsStarted || !audioCtx || !insectBuffer) return;
-    insectsStarted = true;
-    const ac = audioCtx;
-    const t0 = ac.currentTime;
-
-    // Двойной дышащий высокочастотный фон стрекотания
-    const bedBp = ac.createBiquadFilter();
-    bedBp.type = 'bandpass'; bedBp.frequency.value = 5800; bedBp.Q.value = 2.4;
-    const bedGain = ac.createGain(); bedGain.gain.value = 0.014;
-    const bedLfo = ac.createOscillator(); bedLfo.frequency.value = 0.14;
-    const bedLfoG = ac.createGain(); bedLfoG.gain.value = 0.006;
-    bedLfo.connect(bedLfoG); bedLfoG.connect(bedGain.gain);
-
-    const s1 = ac.createBufferSource(); s1.buffer = insectBuffer; s1.loop = true;
-    const s2 = ac.createBufferSource(); s2.buffer = insectBuffer; s2.loop = true; s2.playbackRate.value = 0.77;
-    const mix2 = ac.createGain(); mix2.gain.value = 0.55;
-
-    s1.connect(bedBp); s2.connect(mix2); mix2.connect(bedBp);
-    bedBp.connect(bedGain); bedGain.connect(insectGain);
-    s1.start(t0, 0.4); s2.start(t0, 3.1); bedLfo.start(t0);
-
-    scheduleEvent(canFireInsectEvent, 2.4, 6.2, playGrasshopperChirp, 1.5);
-    scheduleEvent(canFireInsectEvent, 5.5, 13.0, playDistantCricket, 4.2);
-    scheduleEvent(canFireInsectEvent, 10.0, 24.0, playPassingBee, 8.0);
-  }
-
-  function playGrasshopperChirp() {
-    const ac = audioCtx;
-    const baseT = ac.currentTime;
-    const panVal = (Math.random() - 0.5) * 1.6;
-    const pulses = 3 + Math.floor(Math.random() * 4);
-    const nodes = [], sources = [];
-    const bp = ac.createBiquadFilter();
-    bp.type = 'bandpass'; bp.frequency.value = 6400 + Math.random() * 1400; bp.Q.value = 3.2;
-    const pan = routeWithPan(ac, bp, panVal, insectGain);
-    nodes.push(bp, pan);
-    for (let i = 0; i < pulses; i++) {
-      const ts = baseT + i * 0.055;
-      const src = ac.createBufferSource(); src.buffer = insectBuffer;
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, ts);
-      g.gain.linearRampToValueAtTime(0.032, ts + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.042);
-      src.connect(g); g.connect(bp);
-      src.start(ts, Math.random() * 4.5); src.stop(ts + 0.048);
-      sources.push(src); nodes.push(src, g);
+    // Occasional sparrow chirps
+    function scheduleSparrow() {
+      setTimeout(() => {
+        if (audioCtx && audioCtx.state === 'running' && soundEnabled && yardEnabled && !usingYardMp3 && !document.hidden) {
+          const baseT = audioCtx.currentTime;
+          const chirps = 2 + Math.floor(Math.random() * 3);
+          const fBase = 2800 + Math.random() * 1100;
+          for (let i = 0; i < chirps; i++) {
+            const ts = baseT + i * (0.12 + Math.random() * 0.1);
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(fBase, ts);
+            osc.frequency.exponentialRampToValueAtTime(fBase * 1.25, ts + 0.025);
+            osc.frequency.exponentialRampToValueAtTime(fBase * 0.82, ts + 0.07);
+            const g = audioCtx.createGain();
+            g.gain.setValueAtTime(0.0001, ts);
+            g.gain.linearRampToValueAtTime(0.018, ts + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.075);
+            osc.connect(g); g.connect(yardSynthGain);
+            osc.start(ts); osc.stop(ts + 0.085);
+          }
+        }
+        scheduleSparrow();
+      }, 3200 + Math.random() * 5500);
     }
-    bindVoiceCleanup([sources[sources.length - 1]], nodes, 450);
+    scheduleSparrow();
   }
 
-  function playDistantCricket() {
-    const ac = audioCtx;
-    const baseT = ac.currentTime;
-    const panVal = (Math.random() - 0.5) * 1.5;
-    const freq = 4200 + Math.random() * 550;
-    const nodes = [], sources = [];
-    for (let i = 0; i < 3; i++) {
-      const ts = baseT + i * 0.14;
-      const osc = ac.createOscillator();
-      osc.type = 'sine'; osc.frequency.value = freq;
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, ts);
-      g.gain.linearRampToValueAtTime(0.012, ts + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.085);
-      osc.connect(g);
-      const p = routeWithPan(ac, g, panVal, insectGain);
-      osc.start(ts); osc.stop(ts + 0.095);
-      sources.push(osc); nodes.push(osc, g, p);
-    }
-    bindVoiceCleanup([sources[sources.length - 1]], nodes, 550);
+  function playWhoosh(power) {
+    if (!soundEnabled) return;
+    const now = performance.now();
+    if (now - lastWhooshAt < 210) return;
+    lastWhooshAt = now;
+    const ac = ensureAudio(); if (!ac) return;
+    const t0 = ac.currentTime, dur = 0.28 + power * 0.18;
+    const src = ac.createBufferSource(); src.buffer = pinkBuf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.85;
+    bp.frequency.setValueAtTime(160, t0);
+    bp.frequency.exponentialRampToValueAtTime(480 + power * 320, t0 + dur * 0.35);
+    bp.frequency.exponentialRampToValueAtTime(110, t0 + dur);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.45 * power, t0 + dur * 0.3);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(bp); bp.connect(g); g.connect(sfxGain);
+    src.start(t0, Math.random() * 2.5); src.stop(t0 + dur + 0.02);
   }
 
-  function playPassingBee() {
-    const ac = audioCtx;
+  function playLeafTear(mass) {
+    if (!soundEnabled) return;
+    const now = performance.now();
+    if (now - lastTearAt < 140) return;
+    lastTearAt = now;
+    const ac = ensureAudio(); if (!ac) return;
+    const t0 = ac.currentTime, dur = 0.2 + mass * 0.16;
+    const src = ac.createBufferSource(); src.buffer = whiteBuf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(1400 - mass * 600, t0);
+    bp.Q.value = 0.9;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.24 + mass * 0.14, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(bp); bp.connect(g); g.connect(sfxGain);
+    src.start(t0, Math.random() * 2); src.stop(t0 + dur + 0.02);
+  }
+
+  function updateGrassAudio(energy) {
+    if (!audioCtx || !grassLayerGain) return;
+    const t = audioCtx.currentTime;
+    const e = Math.max(0, Math.min(1, energy));
+    const vol = (soundEnabled && currentMode === 'grass') ? e * 0.4 : 0.0001;
+    grassLayerGain.gain.setTargetAtTime(Math.max(0.0001, vol), t, 0.07);
+    grassLp.frequency.setTargetAtTime(1000 + e * 1600, t, 0.08);
+  }
+
+  function playBottleSmash() {
+    if (!soundEnabled) return;
+    const ac = ensureAudio(); if (!ac) return;
     const t0 = ac.currentTime;
-    const dur = 1.6 + Math.random() * 1.1;
-    const dir = Math.random() > 0.5 ? 1 : -1;
+    if (smashFileBuf) {
+      const s = ac.createBufferSource(); s.buffer = smashFileBuf;
+      s.playbackRate.value = 0.94 + Math.random() * 0.12;
+      const g = ac.createGain(); g.gain.value = 0.85;
+      s.connect(g); g.connect(sfxGain); s.start(t0);
+      return;
+    }
+    // Concrete thud
+    const osc = ac.createOscillator(); osc.type = 'triangle';
+    osc.frequency.setValueAtTime(190, t0);
+    osc.frequency.exponentialRampToValueAtTime(48, t0 + 0.08);
+    const og = ac.createGain();
+    og.gain.setValueAtTime(0.32, t0);
+    og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+    osc.connect(og); og.connect(sfxGain); osc.start(t0); osc.stop(t0 + 0.1);
+
+    // High-frequency glass burst
+    const n = ac.createBufferSource(); n.buffer = whiteBuf;
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2800;
+    const ng = ac.createGain();
+    ng.gain.setValueAtTime(0.45, t0);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
+    n.connect(hp); hp.connect(ng); ng.connect(sfxGain);
+    n.start(t0, Math.random() * 2); n.stop(t0 + 0.28);
+
+    // Sparkling glass tinkles
+    for (let i = 0; i < 16; i++) {
+      const d = 0.02 + Math.random() * 0.45;
+      const tOsc = ac.createOscillator();
+      tOsc.type = 'sine';
+      const f = 3200 + Math.random() * 5800;
+      tOsc.frequency.setValueAtTime(f, t0 + d);
+      tOsc.frequency.exponentialRampToValueAtTime(f * 0.96, t0 + d + 0.08);
+      const tg = ac.createGain();
+      tg.gain.setValueAtTime(0.0001, t0 + d);
+      tg.gain.linearRampToValueAtTime(0.032, t0 + d + 0.004);
+      tg.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.09);
+      tOsc.connect(tg); tg.connect(sfxGain);
+      tOsc.start(t0 + d); tOsc.stop(t0 + d + 0.1);
+    }
+  }
+
+  function playGlassClink(speed) {
+    if (!soundEnabled) return;
+    const now = performance.now();
+    if (now - lastClinkAt < 35) return;
+    lastClinkAt = now;
+    const ac = ensureAudio(); if (!ac) return;
+    const t0 = ac.currentTime;
     const osc = ac.createOscillator();
-    osc.type = 'sawtooth';
-    const baseF = 165 + Math.random() * 55;
-    osc.frequency.setValueAtTime(baseF * 1.08, t0);
-    osc.frequency.linearRampToValueAtTime(baseF * 0.92, t0 + dur);
-    const bp = ac.createBiquadFilter();
-    bp.type = 'bandpass'; bp.frequency.value = 340; bp.Q.value = 2.0;
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(3800 + Math.random() * 4800, t0);
     const g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.022, t0 + dur * 0.48);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    osc.connect(bp); bp.connect(g);
-    let pan = null;
-    if (typeof ac.createStereoPanner === 'function') {
-      pan = ac.createStereoPanner();
-      pan.pan.setValueAtTime(-0.85 * dir, t0);
-      pan.pan.linearRampToValueAtTime(0.85 * dir, t0 + dur);
-      g.connect(pan); pan.connect(insectGain);
-    } else {
-      g.connect(insectGain);
-    }
-    osc.start(t0); osc.stop(t0 + dur + 0.03);
-    bindVoiceCleanup([osc], [osc, bp, g, pan], dur * 1000);
-  }
-
-  function playPassingCar() {
-    const ac = audioCtx, t0 = ac.currentTime, dur = 3.8 + Math.random() * 2.4;
-    const dir = Math.random() > 0.5 ? 1 : -1, peakT = t0 + dur * 0.48;
-    const src = ac.createBufferSource(); src.buffer = brownBuffer; src.loop = true;
-    const lp = ac.createBiquadFilter(); lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(140, t0);
-    lp.frequency.exponentialRampToValueAtTime(320, peakT);
-    lp.frequency.exponentialRampToValueAtTime(115, t0 + dur);
-    const g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.105, peakT);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    src.connect(lp); lp.connect(g);
-    let pan = null;
-    if (typeof ac.createStereoPanner === 'function') {
-      pan = ac.createStereoPanner();
-      pan.pan.setValueAtTime(-0.82 * dir, t0);
-      pan.pan.linearRampToValueAtTime(0.82 * dir, t0 + dur);
-      g.connect(pan); pan.connect(yardSynthGain);
-    } else { g.connect(yardSynthGain); }
-    src.start(t0, Math.random() * 4.0); src.stop(t0 + dur + 0.05);
-    bindVoiceCleanup([src], [src, lp, g, pan], dur * 1000);
-  }
-
-  function playSparrowBurst() {
-    const ac = audioCtx, baseT = ac.currentTime, chirps = 2 + Math.floor(Math.random() * 4);
-    const panVal = (Math.random() - 0.5) * 1.6, basePitch = 2700 + Math.random() * 1400;
-    const nodes = [], sources = [];
-    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5400;
-    const pan = routeWithPan(ac, lp, panVal, yardSynthGain);
-    nodes.push(lp, pan);
-    for (let i = 0; i < chirps; i++) {
-      const ts = baseT + i * (0.11 + Math.random() * 0.14), dur = 0.06 + Math.random() * 0.04;
-      const osc = ac.createOscillator(); osc.type = 'sine';
-      const f0 = basePitch * (0.92 + Math.random() * 0.2);
-      osc.frequency.setValueAtTime(f0, ts);
-      osc.frequency.exponentialRampToValueAtTime(f0 * 1.25, ts + dur * 0.35);
-      osc.frequency.exponentialRampToValueAtTime(f0 * 0.82, ts + dur);
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, ts);
-      g.gain.linearRampToValueAtTime(0.022, ts + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, ts + dur);
-      osc.connect(g); g.connect(lp); osc.start(ts); osc.stop(ts + dur + 0.02);
-      sources.push(osc); nodes.push(osc, g);
-    }
-    bindVoiceCleanup([sources[sources.length - 1]], nodes, 900);
-  }
-
-  function playPigeonCoo() {
-    const ac = audioCtx, baseT = ac.currentTime, panVal = (Math.random() - 0.5) * 1.4;
-    const baseF = 240 + Math.random() * 45, nodes = [], sources = [];
-    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 650;
-    const pan = routeWithPan(ac, lp, panVal, yardSynthGain);
-    nodes.push(lp, pan);
-    [0, 0.28, 0.62].forEach((off, i) => {
-      const ts = baseT + off, d = i === 1 ? 0.26 : 0.17;
-      const osc = ac.createOscillator(); osc.type = 'sine';
-      osc.frequency.setValueAtTime(baseF * 0.96, ts);
-      osc.frequency.exponentialRampToValueAtTime(baseF * 1.09, ts + d * 0.45);
-      osc.frequency.exponentialRampToValueAtTime(baseF * 0.92, ts + d);
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, ts);
-      g.gain.linearRampToValueAtTime(0.024, ts + d * 0.25);
-      g.gain.exponentialRampToValueAtTime(0.0001, ts + d);
-      osc.connect(g); g.connect(lp); osc.start(ts); osc.stop(ts + d + 0.02);
-      sources.push(osc); nodes.push(osc, g);
-    });
-    bindVoiceCleanup([sources[sources.length - 1]], nodes, 950);
-  }
-
-  function playCrowCaw() {
-    const ac = audioCtx, baseT = ac.currentTime, panVal = (Math.random() - 0.5) * 1.6;
-    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 820; bp.Q.value = 1.6;
-    const pan = routeWithPan(ac, bp, panVal, yardSynthGain);
-    const osc = ac.createOscillator(); osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(590, baseT);
-    osc.frequency.exponentialRampToValueAtTime(470, baseT + 0.28);
-    const g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, baseT);
-    g.gain.linearRampToValueAtTime(0.018, baseT + 0.04);
-    g.gain.exponentialRampToValueAtTime(0.0001, baseT + 0.28);
-    osc.connect(g); g.connect(bp); osc.start(baseT); osc.stop(baseT + 0.3);
-    bindVoiceCleanup([osc], [osc, g, bp, pan], 350);
-  }
-
-  function playDogBark() {
-    const ac = audioCtx, baseT = ac.currentTime, panVal = (Math.random() - 0.5) * 1.5;
-    const pitch = 300 + Math.random() * 140, nodes = [], sources = [];
-    for (let i = 0; i < 2; i++) {
-      const ts = baseT + i * 0.42;
-      const osc = ac.createOscillator(); osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(pitch, ts);
-      osc.frequency.exponentialRampToValueAtTime(pitch * 0.48, ts + 0.16);
-      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 680;
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, ts);
-      g.gain.linearRampToValueAtTime(0.026, ts + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.16);
-      osc.connect(lp); lp.connect(g);
-      const p = routeWithPan(ac, g, panVal, yardSynthGain);
-      osc.start(ts); osc.stop(ts + 0.18);
-      sources.push(osc); nodes.push(osc, lp, g, p);
-    }
-    bindVoiceCleanup([sources[sources.length - 1]], nodes, 700);
-  }
-
-  function playCarpetBeater() {
-    const ac = audioCtx, baseT = ac.currentTime, panVal = (Math.random() - 0.5) * 1.4;
-    const nodes = [], sources = [];
-    for (let i = 0; i < 3; i++) {
-      const ts = baseT + i * 0.72;
-      const osc = ac.createOscillator(); osc.type = 'sine';
-      osc.frequency.setValueAtTime(122, ts);
-      osc.frequency.exponentialRampToValueAtTime(52, ts + 0.12);
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, ts);
-      g.gain.linearRampToValueAtTime(0.042, ts + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, ts + 0.14);
-      osc.connect(g);
-      const p = routeWithPan(ac, g, panVal, yardSynthGain);
-      osc.start(ts); osc.stop(ts + 0.16);
-      sources.push(osc); nodes.push(osc, g, p);
-    }
-    bindVoiceCleanup([sources[sources.length - 1]], nodes, 1800);
-  }
-
-  function playSwingSqueak() {
-    const ac = audioCtx, baseT = ac.currentTime, panVal = (Math.random() - 0.5) * 1.4;
-    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1520; bp.Q.value = 2.6;
-    const pan = routeWithPan(ac, bp, panVal, yardSynthGain);
-    const osc = ac.createOscillator(); osc.type = 'sine';
-    osc.frequency.setValueAtTime(1420, baseT);
-    osc.frequency.linearRampToValueAtTime(1700, baseT + 0.24);
-    const g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, baseT);
-    g.gain.linearRampToValueAtTime(0.007, baseT + 0.06);
-    g.gain.exponentialRampToValueAtTime(0.0001, baseT + 0.24);
-    osc.connect(g); g.connect(bp); osc.start(baseT); osc.stop(baseT + 0.26);
-    bindVoiceCleanup([osc], [osc, g, bp, pan], 320);
-  }
-
-  function playDistantChatter() {
-    const ac = audioCtx, baseT = ac.currentTime, panVal = (Math.random() - 0.5) * 1.4;
-    const nodes = [], sources = [];
-    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 980;
-    const pan = routeWithPan(ac, lp, panVal, yardSynthGain);
-    nodes.push(lp, pan);
-    for (let i = 0; i < 3; i++) {
-      const ts = baseT + i * 0.24, d = 0.15;
-      const src = ac.createBufferSource(); src.buffer = pinkBuffer;
-      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 380 + Math.random() * 240; bp.Q.value = 2.0;
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, ts);
-      g.gain.linearRampToValueAtTime(0.025, ts + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.0001, ts + d);
-      src.connect(bp); bp.connect(g); g.connect(lp);
-      src.start(ts, Math.random() * 4.5); src.stop(ts + d + 0.02);
-      sources.push(src); nodes.push(src, bp, g);
-    }
-    bindVoiceCleanup([sources[sources.length - 1]], nodes, 900);
+    g.gain.setValueAtTime(Math.min(0.05, Math.max(0.01, speed * 0.00008)), t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.075);
+    osc.connect(g); g.connect(sfxGain);
+    osc.start(t0); osc.stop(t0 + 0.085);
   }
 
   document.addEventListener('visibilitychange', () => {
@@ -1630,143 +607,66 @@
     else if (soundEnabled) audioCtx.resume().catch(() => {});
   });
 
-  // ==========================================================================
-  // 4. АССЕТЫ, processSprite() И ПРОЦЕДУРНЫЕ ЗАПАСНЫЕ СПРАЙТЫ
-  // ==========================================================================
+  // --- 4. ASSETS, processSprite() & PROCEDURAL FALLBACKS ---
   const assets = {
-    bg: null,
-    bgProc: null,
-    nettle1: null,
-    nettle2: null,
-    stick: null,
-    grass1: null,
-    grass2: null,
-    hand: null,
-    handBottle: null,
-    bottle: null
+    bg: null, bgProc: null,
+    nettle1: null, nettle2: null, stick: null,
+    grass1: null, grass2: null, hand: null,
+    bottle: null, handBottle: null,
+    cracks: [], shards: []
   };
-
-  function makeShadedCopy(srcCanvas, brightness) {
-    const c = document.createElement('canvas');
-    c.width = srcCanvas.width;
-    c.height = srcCanvas.height;
-    const g = c.getContext('2d');
-    g.filter = `brightness(${brightness})`;
-    g.drawImage(srcCanvas, 0, 0);
-    g.filter = 'none';
-    return c;
-  }
-
-  function buildOpacityGrid(c, gridCols) {
-    const ow = c.width, oh = c.height;
-    const od = c.getContext('2d').getImageData(0, 0, ow, oh).data;
-    const grid = Array.from({ length: gridCols }, () => new Uint8Array(GRID_ROWS));
-    for (let cx = 0; cx < gridCols; cx++) {
-      const xStart = Math.floor((cx / gridCols) * ow);
-      const xEnd = Math.max(xStart + 1, Math.floor(((cx + 1) / gridCols) * ow));
-      for (let ry = 0; ry < GRID_ROWS; ry++) {
-        const yStart = Math.floor((ry / GRID_ROWS) * oh);
-        const yEnd = Math.max(yStart + 1, Math.floor(((ry + 1) / GRID_ROWS) * oh));
-        let opaque = 0, total = 0;
-        const stepX = Math.max(1, Math.floor((xEnd - xStart) / 14));
-        const stepY = Math.max(1, Math.floor((yEnd - yStart) / 14));
-        for (let y = yStart; y < yEnd; y += stepY) {
-          for (let x = xStart; x < xEnd; x += stepX) {
-            total++;
-            if (od[(y * ow + x) * 4 + 3] > 50) opaque++;
-          }
-        }
-        if (total > 0 && opaque / total > 0.03) grid[cx][ry] = 1;
-      }
-    }
-    return grid;
-  }
 
   function processSprite(img, opts = {}) {
     const rawW = img.naturalWidth || img.width;
     const rawH = img.naturalHeight || img.height;
-    if (!rawW || !rawH) return { canvas: img, w: 1, h: 1, grid: null };
-
-    const maxDim = opts.maxDim || 900;
-    const scale = Math.min(1, maxDim / Math.max(rawW, rawH));
-    const w = Math.max(1, Math.round(rawW * scale));
-    const fullH = Math.max(1, Math.round(rawH * scale));
-    const cropBottom = opts.cropBottom || 0;
-    const h = Math.max(1, Math.round(fullH * (1 - cropBottom)));
-
+    if (!rawW || !rawH) return { canvas: img, w: 1, h: 1 };
+    const maxDim = opts.maxDim || 850;
+    const sc = Math.min(1, maxDim / Math.max(rawW, rawH));
+    const w = Math.max(1, Math.round(rawW * sc));
+    const h = Math.max(1, Math.round(rawH * sc * (1 - (opts.cropBottom || 0))));
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
-    const cctx = c.getContext('2d');
-    cctx.drawImage(img, 0, 0, rawW, Math.round(rawH * (1 - cropBottom)), 0, 0, w, h);
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0, rawW, Math.round(rawH * (1 - (opts.cropBottom || 0))), 0, 0, w, h);
 
-    let outCanvas = c;
+    let out = c;
     try {
-      const id = cctx.getImageData(0, 0, w, h);
-      const data = id.data;
-      const samples = [0, (w - 1) * 4, Math.floor(w / 2) * 4, (h - 1) * w * 4, ((h - 1) * w + (w - 1)) * 4];
-      let whiteCount = 0;
-      for (const idx of samples) {
-        if (data[idx + 3] > 235 && data[idx] > 228 && data[idx + 1] > 228 && data[idx + 2] > 228) whiteCount++;
+      const id = g.getImageData(0, 0, w, h);
+      const d = id.data;
+      const corners = [0, (w - 1) * 4, (h - 1) * w * 4, ((h - 1) * w + (w - 1)) * 4];
+      let whiteCorners = 0;
+      for (const idx of corners) {
+        if (d[idx + 3] > 235 && d[idx] > 228 && d[idx + 1] > 228 && d[idx + 2] > 228) whiteCorners++;
       }
-
-      if (whiteCount >= 3) {
-        const visited = new Uint8Array(w * h);
-        const queue = new Int32Array(w * h);
-        let qHead = 0, qTail = 0;
-        const minLum = opts.isSkin ? 234 : (opts.isGlass ? 228 : 222);
-        const maxSat = opts.isSkin ? 18 : 28;
-
-        const isNearWhite = (p) => {
-          const i = p * 4;
-          const r = data[i], g = data[i + 1], b = data[i + 2];
-          if (r < minLum || g < minLum || b < minLum) return false;
-          if (opts.isSkin && (r - b) > 12) return false;
-          return (Math.max(r, g, b) - Math.min(r, g, b)) < maxSat;
+      if (whiteCorners >= 3) {
+        const vis = new Uint8Array(w * h);
+        const q = new Int32Array(w * h);
+        let qh = 0, qt = 0;
+        const minL = opts.isSkin ? 234 : 224;
+        const maxS = opts.isSkin ? 18 : 28;
+        const isWhite = (p) => {
+          const i = p * 4, r = d[i], gr = d[i + 1], b = d[i + 2];
+          if (r < minL || gr < minL || b < minL) return false;
+          return (Math.max(r, gr, b) - Math.min(r, gr, b)) < maxS;
         };
-
         const push = (x, y) => {
           const p = y * w + x;
-          if (!visited[p] && isNearWhite(p)) {
-            visited[p] = 1;
-            queue[qTail++] = p;
-          }
+          if (!vis[p] && isWhite(p)) { vis[p] = 1; q[qt++] = p; }
         };
         for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
         for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
-
-        while (qHead < qTail) {
-          const p = queue[qHead++];
-          const x = p % w, y = (p - x) / w;
-          data[p * 4 + 3] = 0;
+        while (qh < qt) {
+          const p = q[qh++], x = p % w, y = (p - x) / w;
+          d[p * 4 + 3] = 0;
           if (x > 0) push(x - 1, y);
           if (x < w - 1) push(x + 1, y);
           if (y > 0) push(x, y - 1);
           if (y < h - 1) push(x, y + 1);
         }
-
-        // Мягкое снятие белой каймы
-        for (let y = 1; y < h - 1; y++) {
-          for (let x = 1; x < w - 1; x++) {
-            const p = y * w + x, i = p * 4;
-            if (data[i + 3] < 20) continue;
-            const adjEmpty =
-              data[(p - 1) * 4 + 3] === 0 || data[(p + 1) * 4 + 3] === 0 ||
-              data[(p - w) * 4 + 3] === 0 || data[(p + w) * 4 + 3] === 0;
-            if (adjEmpty && data[i] > 188 && data[i + 1] > 188 && data[i + 2] > 188) {
-              data[i + 3] = Math.round(data[i + 3] * 0.48);
-              if (!opts.isGlass && !opts.isSkin) {
-                data[i] = Math.round(data[i] * 0.72);
-                data[i + 1] = Math.round(data[i + 1] * 0.80);
-                data[i + 2] = Math.round(data[i + 2] * 0.70);
-              }
-            }
-          }
-        }
-        cctx.putImageData(id, 0, 0);
+        g.putImageData(id, 0, 0);
       }
-
-      // Trim прозрачных полей
-      const td = cctx.getImageData(0, 0, w, h).data;
+      // Trim transparent margins
+      const td = g.getImageData(0, 0, w, h).data;
       let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
@@ -1779,615 +679,424 @@
       }
       if (found && maxX > minX && maxY > minY) {
         const tw = maxX - minX + 1, th = maxY - minY + 1;
-        const tc = document.createElement('canvas');
-        tc.width = tw; tc.height = th;
+        const tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
         tc.getContext('2d').drawImage(c, minX, minY, tw, th, 0, 0, tw, th);
-        outCanvas = tc;
+        out = tc;
       }
-
-      const res = {
-        canvas: outCanvas,
-        w: outCanvas.width,
-        h: outCanvas.height,
-        grid: opts.gridCols ? buildOpacityGrid(outCanvas, opts.gridCols) : null
-      };
-      if (opts.makeShades) {
-        res.midDark = makeShadedCopy(outCanvas, 0.82);
-        res.dark = makeShadedCopy(outCanvas, 0.66);
-      }
-      return res;
-    } catch (_) {
-      return { canvas: outCanvas, w: outCanvas.width, h: outCanvas.height, grid: null };
-    }
+    } catch (_) {}
+    return { canvas: out, w: out.width, h: out.height };
   }
 
-  // --- Процедурные запасные спрайты (для мгновенного превью без сервера) ---
-  function createProceduralPO2Background() {
-    const bw = 1920, bh = 1080;
-    const c = document.createElement('canvas');
+  function makeProceduralBg() {
+    const bw = 1920, bh = 1080, c = document.createElement('canvas');
     c.width = bw; c.height = bh;
     const g = c.getContext('2d');
 
-    const sky = g.createLinearGradient(0, 0, 0, 210);
-    sky.addColorStop(0, '#c9d7e3');
-    sky.addColorStop(1, '#e6ecf0');
-    g.fillStyle = sky;
-    g.fillRect(0, 0, bw, 210);
-
-    const treeCols = ['#2d4923', '#3b5d2b', '#4a7133', '#243a1c'];
-    for (let x = -40; x < bw + 80; x += 52) {
-      const r = 54 + ((x * 19) % 44);
-      const y = 148 - ((x * 13) % 52);
-      g.fillStyle = treeCols[Math.abs(x) % treeCols.length];
-      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    // Sky & trees
+    const sky = g.createLinearGradient(0, 0, 0, 200);
+    sky.addColorStop(0, '#c6d5e2'); sky.addColorStop(1, '#e6ecee');
+    g.fillStyle = sky; g.fillRect(0, 0, bw, 200);
+    const tCols = ['#2c4822', '#3a5d2a', '#4a7033', '#23391b'];
+    for (let x = -40; x < bw + 80; x += 54) {
+      g.fillStyle = tCols[Math.abs(x) % tCols.length];
+      g.beginPath(); g.arc(x, 145 - ((x * 13) % 50), 54 + ((x * 19) % 42), 0, Math.PI * 2); g.fill();
     }
 
+    // PO-2 Fence
     const fTop = FENCE_TOP_Y, fBot = FENCE_BOTTOM_Y, fH = fBot - fTop;
     const fg = g.createLinearGradient(0, fTop, 0, fBot);
-    fg.addColorStop(0, '#b8b7af');
-    fg.addColorStop(0.55, '#9d9d96');
-    fg.addColorStop(1, '#7c7e76');
-    g.fillStyle = fg;
-    g.fillRect(0, fTop, bw, fH);
+    fg.addColorStop(0, '#b7b6ae'); fg.addColorStop(0.6, '#9c9c95'); fg.addColorStop(1, '#7c7e76');
+    g.fillStyle = fg; g.fillRect(0, fTop, bw, fH);
 
     const panelW = 540;
     for (let px = 60; px < bw + panelW; px += panelW) {
-      g.fillStyle = '#3b3d39';
-      g.fillRect(px - 5, fTop, 10, fH);
-      g.fillStyle = '#8b8b82';
-      g.fillRect(px - 64, fBot - 10, 128, 86);
-      g.fillStyle = '#62645c';
-      g.fillRect(px + 24, fBot - 10, 40, 86);
-
-      const fx = px + 22, fy = fTop + 26, fw = panelW - 44, fh = fH - 122;
-      g.strokeStyle = 'rgba(35,38,34,0.45)';
-      g.lineWidth = 4;
-      g.strokeRect(fx, fy, fw, fh);
-
-      const cols = 4, rows = 3, cw = fw / cols, ch = fh / rows;
-      for (let r = 0; r < rows; r++) {
-        for (let col = 0; col < cols; col++) {
-          const cx = fx + (col + 0.5) * cw, cy = fy + (r + 0.5) * ch;
-          const rx = cw * 0.44, ry = ch * 0.44;
-          g.fillStyle = '#bab9b1';
-          g.beginPath(); g.moveTo(cx, cy - ry); g.lineTo(cx, cy); g.lineTo(cx - rx, cy); g.closePath(); g.fill();
-          g.fillStyle = '#a4a49d';
-          g.beginPath(); g.moveTo(cx, cy - ry); g.lineTo(cx + rx, cy); g.lineTo(cx, cy); g.closePath(); g.fill();
-          g.fillStyle = '#878780';
-          g.beginPath(); g.moveTo(cx - rx, cy); g.lineTo(cx, cy); g.lineTo(cx, cy + ry); g.closePath(); g.fill();
-          g.fillStyle = '#70716b';
-          g.beginPath(); g.moveTo(cx + rx, cy); g.lineTo(cx, cy + ry); g.lineTo(cx, cy); g.closePath(); g.fill();
+      g.fillStyle = '#3b3d39'; g.fillRect(px - 5, fTop, 10, fH);
+      g.fillStyle = '#8b8b82'; g.fillRect(px - 62, fBot - 10, 124, 84);
+      g.fillStyle = '#62645c'; g.fillRect(px + 22, fBot - 10, 40, 84);
+      const fx = px + 22, fy = fTop + 26, fw = panelW - 44, fh = fH - 120;
+      g.strokeStyle = 'rgba(35,38,34,0.45)'; g.lineWidth = 4; g.strokeRect(fx, fy, fw, fh);
+      const cw = fw / 4, ch = fh / 3;
+      for (let r = 0; r < 3; r++) {
+        for (let col = 0; col < 4; col++) {
+          const cx = fx + (col + 0.5) * cw, cy = fy + (r + 0.5) * ch, rx = cw * 0.44, ry = ch * 0.44;
+          g.fillStyle = '#bab9b1'; g.beginPath(); g.moveTo(cx, cy - ry); g.lineTo(cx, cy); g.lineTo(cx - rx, cy); g.closePath(); g.fill();
+          g.fillStyle = '#a4a49d'; g.beginPath(); g.moveTo(cx, cy - ry); g.lineTo(cx + rx, cy); g.lineTo(cx, cy); g.closePath(); g.fill();
+          g.fillStyle = '#878780'; g.beginPath(); g.moveTo(cx - rx, cy); g.lineTo(cx, cy); g.lineTo(cx, cy + ry); g.closePath(); g.fill();
+          g.fillStyle = '#70716b'; g.beginPath(); g.moveTo(cx + rx, cy); g.lineTo(cx, cy + ry); g.lineTo(cx, cy); g.closePath(); g.fill();
         }
       }
     }
 
-    const moss = g.createLinearGradient(0, fBot - 85, 0, fBot);
-    moss.addColorStop(0, 'rgba(42,56,34,0)');
-    moss.addColorStop(1, 'rgba(34,48,26,0.52)');
-    g.fillStyle = moss;
-    g.fillRect(0, fBot - 85, bw, 85);
-
-    const curbYLeft = bh * CURB_LEFT_FRAC;
-    const curbYRight = bh * CURB_RIGHT_FRAC;
-
-    // Земля до бордюра
-    const dirt = g.createLinearGradient(0, fBot, 0, curbYLeft);
-    dirt.addColorStop(0, '#363b2a');
-    dirt.addColorStop(0.55, '#474336');
-    dirt.addColorStop(1, '#4f4a3d');
+    const curbL = bh * CURB_LEFT_FRAC, curbR = bh * CURB_RIGHT_FRAC;
+    const dirt = g.createLinearGradient(0, fBot, 0, curbL);
+    dirt.addColorStop(0, '#363b2a'); dirt.addColorStop(1, '#4f4a3d');
     g.fillStyle = dirt;
-    g.beginPath();
-    g.moveTo(0, fBot); g.lineTo(bw, fBot);
-    g.lineTo(bw, curbYRight); g.lineTo(0, curbYLeft);
-    g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(0, fBot); g.lineTo(bw, fBot); g.lineTo(bw, curbR); g.lineTo(0, curbL); g.closePath(); g.fill();
 
-    // Бетонный бордюр (с лёгким наклоном как на реальном фото)
+    // Concrete curb
     g.fillStyle = '#97948c';
-    g.beginPath();
-    g.moveTo(0, curbYLeft); g.lineTo(bw, curbYRight);
-    g.lineTo(bw, curbYRight + 56); g.lineTo(0, curbYLeft + 56);
-    g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(0, curbL); g.lineTo(bw, curbR); g.lineTo(bw, curbR + 54); g.lineTo(0, curbL + 54); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(0, curbL + 2); g.lineTo(bw, curbR + 2); g.stroke();
 
-    g.strokeStyle = 'rgba(255,255,255,0.25)';
-    g.lineWidth = 4;
-    g.beginPath(); g.moveTo(0, curbYLeft + 2); g.lineTo(bw, curbYRight + 2); g.stroke();
+    // Asphalt
+    g.fillStyle = '#4a4742';
+    g.beginPath(); g.moveTo(0, curbL + 54); g.lineTo(bw, curbR + 54); g.lineTo(bw, bh); g.lineTo(0, bh); g.closePath(); g.fill();
 
-    // Асфальт
-    g.fillStyle = '#4c4944';
-    g.beginPath();
-    g.moveTo(0, curbYLeft + 56); g.lineTo(bw, curbYRight + 56);
-    g.lineTo(bw, bh); g.lineTo(0, bh);
-    g.closePath(); g.fill();
-
-    for (let i = 0; i < 4200; i++) {
-      g.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.075)';
+    for (let i = 0; i < 3200; i++) {
+      g.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.07)';
       g.fillRect(Math.random() * bw, fTop + Math.random() * (bh - fTop), 3, 3);
     }
     return c;
   }
 
-  function drawSerratedLeaf(g, len, wid, col, vein) {
-    g.beginPath();
-    g.moveTo(0, 0);
-    g.quadraticCurveTo(len * 0.28, -wid * 0.95, len * 0.55, -wid * 0.62);
-    g.lineTo(len * 0.65, -wid * 0.85);
-    g.lineTo(len * 0.82, -wid * 0.4);
-    g.lineTo(len, 0);
-    g.lineTo(len * 0.82, wid * 0.4);
-    g.lineTo(len * 0.65, wid * 0.85);
-    g.lineTo(len * 0.55, wid * 0.62);
-    g.quadraticCurveTo(len * 0.28, wid * 0.95, 0, 0);
-    g.closePath();
-    g.fillStyle = col; g.fill();
-    g.strokeStyle = vein; g.lineWidth = 1.6;
-    g.beginPath(); g.moveTo(3, 0); g.lineTo(len * 0.86, 0); g.stroke();
-  }
-
-  function createProceduralNettle(isBush) {
-    const w = isBush ? 480 : 240, h = 580;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
+  function makeProceduralNettle(isBush) {
+    const w = isBush ? 440 : 220, h = 560, c = document.createElement('canvas');
+    c.width = w; c.height = h;
     const g = c.getContext('2d');
     const stems = isBush ? 5 : 1;
     for (let s = 0; s < stems; s++) {
-      const sx = isBush ? w * (0.24 + (s / (stems - 1)) * 0.52) : w * 0.5;
-      const topY = isBush ? 45 + Math.abs(s - 2) * 38 : 28;
-      const lean = isBush ? (s - 2) * 34 : 0;
-      g.strokeStyle = '#2d5222'; g.lineWidth = 6; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(sx, h - 8);
-      g.quadraticCurveTo(sx + lean * 0.4, (h + topY) * 0.5, sx + lean, topY);
-      g.stroke();
-      const pairs = isBush ? 6 : 7;
-      for (let p = 1; p <= pairs; p++) {
-        const t = p / (pairs + 0.5);
-        const py = h - 30 - t * (h - topY - 40);
-        const px = sx + lean * t, sc = 1.05 - t * 0.42;
-        const col = p % 2 ? '#2e6324' : '#3a782d', vein = '#6aa84f';
-        g.save(); g.translate(px, py); g.rotate(-2.45); drawSerratedLeaf(g, 92 * sc, 36 * sc, col, vein); g.restore();
-        g.save(); g.translate(px, py); g.rotate(-0.68); drawSerratedLeaf(g, 92 * sc, 36 * sc, col, vein); g.restore();
+      const sx = isBush ? w * (0.22 + (s / (stems - 1)) * 0.56) : w * 0.5;
+      const topY = isBush ? 45 + Math.abs(s - 2) * 34 : 28;
+      const lean = isBush ? (s - 2) * 30 : 0;
+      g.strokeStyle = '#2c5221'; g.lineWidth = 6; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(sx, h - 6); g.quadraticCurveTo(sx + lean * 0.4, (h + topY) * 0.5, sx + lean, topY); g.stroke();
+      for (let p = 1; p <= 6; p++) {
+        const t = p / 6.5, py = h - 30 - t * (h - topY - 40), px = sx + lean * t, sc = 1.05 - t * 0.42;
+        [-2.4, -0.72].forEach(ang => {
+          g.save(); g.translate(px, py); g.rotate(ang);
+          g.beginPath(); g.moveTo(0, 0);
+          g.quadraticCurveTo(32 * sc, -30 * sc, 85 * sc, 0);
+          g.quadraticCurveTo(32 * sc, 30 * sc, 0, 0);
+          g.fillStyle = p % 2 ? '#2e6324' : '#3d7b30'; g.fill();
+          g.strokeStyle = '#6aa84f'; g.lineWidth = 1.5;
+          g.beginPath(); g.moveTo(4, 0); g.lineTo(74 * sc, 0); g.stroke();
+          g.restore();
+        });
       }
     }
-    return { canvas: c, w, h, grid: buildOpacityGrid(c, isBush ? 7 : 3) };
+    return { canvas: c, w, h };
   }
 
-  function createProceduralStick() {
-    const w = 110, h = 560;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
+  function makeProceduralStick() {
+    const w = 90, h = 560, c = document.createElement('canvas');
+    c.width = w; c.height = h;
     const g = c.getContext('2d');
-    const grad = g.createLinearGradient(35, 0, 75, 0);
-    grad.addColorStop(0, '#4a321e'); grad.addColorStop(0.4, '#7d5939');
-    grad.addColorStop(0.8, '#5f4026'); grad.addColorStop(1, '#362213');
+    const grad = g.createLinearGradient(30, 0, 62, 0);
+    grad.addColorStop(0, '#4a3828'); grad.addColorStop(0.5, '#7c6248'); grad.addColorStop(1, '#3d2e20');
     g.fillStyle = grad;
     g.beginPath();
-    g.moveTo(46, 16); g.lineTo(62, 12); g.lineTo(66, 260);
-    g.lineTo(74, 548); g.lineTo(42, 548); g.lineTo(44, 270);
+    g.moveTo(36, 12); g.lineTo(54, 14); g.lineTo(58, 548); g.lineTo(32, 548);
     g.closePath(); g.fill();
-    g.beginPath(); g.moveTo(64, 180); g.lineTo(94, 152); g.lineTo(86, 144); g.lineTo(62, 168); g.fill();
-    return { canvas: c, w, h, grid: null };
+    // Small twig knots
+    g.strokeStyle = '#5c4632'; g.lineWidth = 6; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(52, 175); g.lineTo(76, 145); g.stroke();
+    g.beginPath(); g.moveTo(35, 320); g.lineTo(14, 295); g.stroke();
+    return { canvas: c, w, h };
   }
 
-  function createProceduralGrass(tall) {
-    const w = 360, h = tall ? 420 : 320;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
+  function makeProceduralGrass(tall) {
+    const w = 320, h = tall ? 380 : 280, c = document.createElement('canvas');
+    c.width = w; c.height = h;
     const g = c.getContext('2d');
-    const blades = tall ? 38 : 48;
+    const blades = tall ? 28 : 34;
     for (let i = 0; i < blades; i++) {
-      const bx = w * 0.24 + Math.random() * w * 0.52;
-      const bh = (tall ? 220 : 165) + Math.random() * (tall ? 175 : 135);
-      const lean = (bx - w * 0.5) * 1.15 + (Math.random() - 0.5) * 90;
-      g.strokeStyle = `hsl(${96 + Math.random() * 24}, ${44 + Math.random() * 18}%, ${24 + Math.random() * 18}%)`;
-      g.lineWidth = 4 + Math.random() * 4.5; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(bx, h - 4);
-      g.quadraticCurveTo(bx + lean * 0.4, h - bh * 0.55, bx + lean, h - bh);
+      const bx = w * 0.25 + (i / blades) * w * 0.5;
+      const spread = ((i / blades) - 0.5) * 190 + (Math.random() - 0.5) * 35;
+      const bh = h * (0.55 + Math.random() * 0.42);
+      g.strokeStyle = i % 3 === 0 ? '#2f5e24' : (i % 3 === 1 ? '#417a30' : '#58943c');
+      g.lineWidth = 4 + Math.random() * 3;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(bx, h - 4);
+      g.quadraticCurveTo(bx + spread * 0.45, h - bh * 0.55, bx + spread, h - bh);
       g.stroke();
-      if (tall && i % 5 === 0) {
-        g.fillStyle = '#6c8a47';
-        g.beginPath(); g.ellipse(bx + lean, h - bh, 7, 22, lean * 0.004, 0, Math.PI * 2); g.fill();
-      }
     }
-    return { canvas: c, w, h, grid: null, midDark: makeShadedCopy(c, 0.82), dark: makeShadedCopy(c, 0.66) };
+    return { canvas: c, w, h };
   }
 
-  function createProceduralBottle() {
-    const w = 180, h = 460;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
+  function makeProceduralBottle() {
+    const w = 130, h = 360, c = document.createElement('canvas');
+    c.width = w; c.height = h;
     const g = c.getContext('2d');
+    const grad = g.createLinearGradient(25, 0, 105, 0);
+    grad.addColorStop(0, '#0a3314'); grad.addColorStop(0.32, '#217834');
+    grad.addColorStop(0.62, '#135422'); grad.addColorStop(1, '#07240e');
+    g.fillStyle = grad;
     g.beginPath();
-    g.moveTo(72, 18); g.lineTo(108, 18); g.lineTo(112, 130);
-    g.quadraticCurveTo(154, 175, 154, 228); g.lineTo(154, 424);
-    g.quadraticCurveTo(154, 444, 130, 444); g.lineTo(50, 444);
-    g.quadraticCurveTo(26, 444, 26, 424); g.lineTo(26, 228);
-    g.quadraticCurveTo(26, 175, 68, 130); g.closePath();
-    const grad = g.createLinearGradient(26, 0, 154, 0);
-    grad.addColorStop(0, '#0a3a14'); grad.addColorStop(0.28, '#1a6b28');
-    grad.addColorStop(0.55, '#12541d'); grad.addColorStop(0.82, '#227c30');
-    grad.addColorStop(1, '#082c0f');
-    g.fillStyle = grad; g.fill();
-    g.strokeStyle = 'rgba(180, 245, 190, 0.55)'; g.lineWidth = 3; g.stroke();
-    g.fillStyle = 'rgba(255,255,255,0.28)'; g.fillRect(46, 220, 14, 195);
-    g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(126, 230, 8, 180);
-    return { canvas: c, w, h, grid: null };
+    g.moveTo(50, 16); g.lineTo(80, 16); g.lineTo(84, 115);
+    g.quadraticCurveTo(106, 145, 106, 180);
+    g.lineTo(106, 338); g.quadraticCurveTo(106, 352, 65, 352);
+    g.quadraticCurveTo(24, 352, 24, 338); g.lineTo(24, 180);
+    g.quadraticCurveTo(24, 145, 46, 115); g.closePath(); g.fill();
+    // Highlight
+    g.fillStyle = 'rgba(210, 255, 224, 0.38)';
+    g.fillRect(36, 175, 10, 148);
+    g.fillRect(54, 24, 6, 86);
+    return { canvas: c, w, h };
   }
 
-  function createProceduralHand(withBottle) {
-    const w = 280, h = 420;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
+  function makeProceduralHand(withBottle) {
+    const w = 260, h = 380, c = document.createElement('canvas');
+    c.width = w; c.height = h;
     const g = c.getContext('2d');
     if (withBottle && assets.bottle) {
       g.save();
-      g.translate(132, 195);
-      g.rotate(-0.18);
-      g.drawImage(assets.bottle.canvas, -60, -180, 120, 310);
+      g.translate(125, 155);
+      g.rotate(-0.12);
+      g.drawImage(assets.bottle.canvas, -52, -145, 104, 288);
       g.restore();
     }
-    const skin = g.createLinearGradient(60, 80, 220, 400);
-    skin.addColorStop(0, '#efc09e'); skin.addColorStop(1, '#cf946f');
-    g.fillStyle = skin;
-    g.strokeStyle = 'rgba(110, 65, 40, 0.45)'; g.lineWidth = 3;
-    g.beginPath(); g.roundRect(80, 195, 118, 132, 36); g.fill(); g.stroke();
-    g.beginPath(); g.roundRect(96, 295, 84, 122, 22); g.fill();
-
-    const fingers = withBottle
-      ? [
-          { x: 90, y: 185, fw: 28, fh: 68, rot: 0.45 },
-          { x: 118, y: 175, fw: 28, fh: 72, rot: 0.35 },
-          { x: 146, y: 180, fw: 26, fh: 68, rot: 0.25 },
-          { x: 185, y: 215, fw: 28, fh: 78, rot: -0.55 }
-        ]
-      : [
-          { x: 72, y: 130, fw: 24, fh: 88, rot: -0.18 },
-          { x: 102, y: 92, fw: 26, fh: 118, rot: -0.06 },
-          { x: 134, y: 82, fw: 26, fh: 126, rot: 0.04 },
-          { x: 164, y: 102, fw: 25, fh: 110, rot: 0.14 },
-          { x: 194, y: 190, fw: 26, fh: 82, rot: 0.58 }
-        ];
-    fingers.forEach((f) => {
-      g.save();
-      g.translate(f.x, f.y + f.fh * 0.5);
-      g.rotate(f.rot);
-      g.beginPath(); g.roundRect(-f.fw * 0.5, -f.fh * 0.5, f.fw, f.fh, 13);
+    g.fillStyle = '#ddb092';
+    g.strokeStyle = '#a87c60';
+    g.lineWidth = 3;
+    // Palm + wrist
+    g.beginPath();
+    g.roundRect(78, 170, 104, 130, 34);
+    g.fill(); g.stroke();
+    g.fillRect(92, 275, 78, 105);
+    // Fingers
+    const fx = [82, 106, 131, 156];
+    const fh = [78, 94, 90, 72];
+    for (let i = 0; i < 4; i++) {
+      g.beginPath();
+      g.roundRect(fx[i], 185 - fh[i], 21, fh[i] + 15, 10);
       g.fill(); g.stroke();
-      g.restore();
-    });
-    return { canvas: c, w, h, grid: null };
+    }
+    // Thumb
+    g.save();
+    g.translate(182, 220); g.rotate(0.55);
+    g.beginPath(); g.roundRect(-10, -52, 24, 68, 12); g.fill(); g.stroke();
+    g.restore();
+    return { canvas: c, w, h };
+  }
+
+  function makeProceduralCrack(v) {
+    const s = 220, c = document.createElement('canvas');
+    c.width = s; c.height = s;
+    const g = c.getContext('2d'), cx = s * 0.5, cy = s * 0.5;
+    const wg = g.createRadialGradient(cx, cy, 4, cx, cy, 62 + v * 6);
+    wg.addColorStop(0, 'rgba(242,240,232,0.75)');
+    wg.addColorStop(0.55, 'rgba(218,216,208,0.32)');
+    wg.addColorStop(1, 'rgba(218,216,208,0)');
+    g.fillStyle = wg; g.beginPath(); g.arc(cx, cy, 62 + v * 6, 0, Math.PI * 2); g.fill();
+
+    const rays = 5 + (v % 4);
+    g.strokeStyle = 'rgba(28,30,27,0.74)'; g.lineCap = 'round';
+    for (let i = 0; i < rays; i++) {
+      const ba = (i / rays) * Math.PI * 2 + v * 0.43;
+      let px = cx, py = cy;
+      g.lineWidth = 2.2 - (i % 2) * 0.6;
+      g.beginPath(); g.moveTo(px, py);
+      for (let st = 1; st <= 4; st++) {
+        const a = ba + Math.sin(v * 3 + i * 2 + st) * 0.35;
+        const len = 13 + ((v * 11 + i * 7 + st * 5) % 15);
+        px += Math.cos(a) * len; py += Math.sin(a) * len;
+        g.lineTo(px, py);
+      }
+      g.stroke();
+    }
+    g.fillStyle = 'rgba(42,44,39,0.85)';
+    g.beginPath();
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2, r = 9 + ((v * 7 + i * 5) % 10);
+      if (i === 0) g.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      else g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    }
+    g.closePath(); g.fill();
+    return { canvas: c, w: s, h: s };
+  }
+
+  function makeProceduralShard(v) {
+    const s = 92, c = document.createElement('canvas');
+    c.width = s; c.height = s;
+    const g = c.getContext('2d');
+    const shapes = [
+      [{ x: -32, y: 16 }, { x: -6, y: -34 }, { x: 30, y: 8 }, { x: 4, y: 28 }],
+      [{ x: -34, y: -6 }, { x: 10, y: -24 }, { x: 36, y: -4 }, { x: 12, y: 22 }, { x: -18, y: 18 }],
+      [{ x: -38, y: 10 }, { x: -4, y: -12 }, { x: 38, y: -12 }, { x: 6, y: 14 }],
+      [{ x: -24, y: -20 }, { x: 22, y: -24 }, { x: 28, y: 18 }, { x: -16, y: 26 }, { x: -30, y: 4 }],
+      [{ x: -28, y: 4 }, { x: 4, y: -30 }, { x: 28, y: -2 }, { x: -2, y: 30 }]
+    ];
+    const pts = shapes[v % shapes.length];
+    g.save(); g.translate(s * 0.5, s * 0.5);
+    g.beginPath(); g.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) g.lineTo(pts[i].x, pts[i].y);
+    g.closePath();
+    const grad = g.createLinearGradient(-32, -28, 32, 28);
+    grad.addColorStop(0, 'rgba(12,66,24,0.92)');
+    grad.addColorStop(0.45, 'rgba(38,138,58,0.82)');
+    grad.addColorStop(1, 'rgba(8,44,16,0.94)');
+    g.fillStyle = grad; g.fill();
+    g.strokeStyle = 'rgba(6,30,12,0.88)'; g.lineWidth = 2; g.stroke();
+    g.beginPath(); g.moveTo(pts[0].x, pts[0].y); g.lineTo(pts[1].x, pts[1].y);
+    g.strokeStyle = 'rgba(215,255,228,0.88)'; g.lineWidth = 2.4; g.stroke();
+    g.restore();
+    return { canvas: c, w: s, h: s };
   }
 
   function initProceduralFallbacks() {
-    assets.bgProc = createProceduralPO2Background();
-    assets.nettle1 = createProceduralNettle(true);
-    assets.nettle2 = createProceduralNettle(false);
-    assets.stick = createProceduralStick();
-    assets.grass1 = createProceduralGrass(false);
-    assets.grass2 = createProceduralGrass(true);
-    assets.bottle = createProceduralBottle();
-    assets.hand = createProceduralHand(false);
-    assets.handBottle = createProceduralHand(true);
+    assets.bgProc = makeProceduralBg();
+    assets.nettle1 = makeProceduralNettle(true);
+    assets.nettle2 = makeProceduralNettle(false);
+    assets.stick = makeProceduralStick();
+    assets.grass1 = makeProceduralGrass(false);
+    assets.grass2 = makeProceduralGrass(true);
+    assets.bottle = makeProceduralBottle();
+    assets.hand = makeProceduralHand(false);
+    assets.handBottle = makeProceduralHand(true);
+    assets.cracks = [0, 1, 2, 3, 4].map(makeProceduralCrack);
+    assets.shards = [0, 1, 2, 3, 4].map(makeProceduralShard);
   }
 
-  function finalizeLoadedImage(key, img) {
-    if (key === 'bg') {
-      assets.bg = img;
-      updateBgRect();
-      initGrassClumps();
-    } else if (key === 'nettle1') {
-      assets.nettle1 = processSprite(img, { cropBottom: 0.11, maxDim: 920, gridCols: 7 });
-      initNettlePlants();
-    } else if (key === 'nettle2') {
-      assets.nettle2 = processSprite(img, { cropBottom: 0.0, maxDim: 900, gridCols: 3 });
-      initNettlePlants();
-    } else if (key === 'stick') {
-      assets.stick = processSprite(img, { maxDim: 860 });
-    } else if (key === 'grass1') {
-      assets.grass1 = processSprite(img, { maxDim: 760, makeShades: true });
-      initGrassClumps();
-    } else if (key === 'grass2') {
-      assets.grass2 = processSprite(img, { maxDim: 780, makeShades: true });
-      initGrassClumps();
-    } else if (key === 'hand') {
-      assets.hand = processSprite(img, { maxDim: 760, isSkin: true });
-    } else if (key === 'handBottle') {
-      assets.handBottle = processSprite(img, { maxDim: 820, isSkin: true });
-    } else if (key === 'bottle') {
-      assets.bottle = processSprite(img, { maxDim: 760, isGlass: true });
-    }
-  }
-
-  function tryLoadImage(key, src) {
+  function loadImg(src, onLoad, fallbackSrc) {
     const img = new Image();
-    img.onload = () => { if (img.naturalWidth > 0) finalizeLoadedImage(key, img); };
-    img.onerror = () => {};
+    img.onload = () => { if (img.naturalWidth > 0) onLoad(img); };
+    img.onerror = () => { if (fallbackSrc) loadImg(fallbackSrc, onLoad); };
     img.src = src;
   }
 
-  function handleUserFiles(files) {
-    let loadedAny = false;
-    for (const file of files) {
-      const name = file.name.toLowerCase();
-      const url = URL.createObjectURL(file);
-      if (file.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a)$/.test(name)) {
-        ensureAudio();
-        if (name.includes('grass')) tryLoadAudioFile('grass', url);
-        else if (name.includes('smash') || name.includes('bottle')) tryLoadAudioFile('smash', url);
-        else tryLoadAudioFile('yard', url);
-        loadedAny = true;
-        continue;
-      }
-      let key = null;
-      if (name.includes('hand_bottle') || name.includes('handbottle')) key = 'handBottle';
-      else if (name.includes('bg') || name.includes('fence') || name.includes('zabor')) key = 'bg';
-      else if (name.includes('nettle1') || name.includes('bush')) key = 'nettle1';
-      else if (name.includes('nettle2') || name.includes('stem')) key = 'nettle2';
-      else if (name.includes('stick') || name.includes('palka')) key = 'stick';
-      else if (name.includes('grass1')) key = 'grass1';
-      else if (name.includes('grass2')) key = 'grass2';
-      else if (name.includes('hand')) key = 'hand';
-      else if (name.includes('bottle')) key = 'bottle';
-      if (key) { tryLoadImage(key, url); loadedAny = true; }
-    }
-    if (loadedAny) showToast('Файлы подключены');
-  }
-
-  filesBtn.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
-  fileInput.addEventListener('change', (e) => handleUserFiles(e.target.files));
-  window.addEventListener('dragover', (e) => e.preventDefault());
-  window.addEventListener('drop', (e) => { e.preventDefault(); handleUserFiles(e.dataTransfer.files); });
-
-  // ==========================================================================
-  // 5. РЕЖИМ 1: КРАПИВА И ПАЛКА
-  // ==========================================================================
-  let plants = [];
-  let cutPieces = [];
-  let leafParticles = [];
-  let swingTrail = [];
-  let shakeTime = 0;
-  let shakeAmp = 0;
-  let shakeCooldown = 0;
-
-  const stick = {
-    x: 960, y: 620, prevX: 960, prevY: 620,
-    length: 460, down: false, visible: false, idleFade: 0
-  };
-
-  function makeTeeth(count = 3) {
-    return Array.from({ length: count }, () => (Math.random() - 0.5) * 44);
-  }
-
-  function makeIrregularShardPoly(w, h, slant = 0) {
-    const hw = w * 0.5, hh = h * 0.5, pts = [];
-    const slantY = slant * hh;
-    for (let i = 0; i <= 3; i++) {
-      const f = i / 3;
-      const x = -hw + w * f + (i > 0 && i < 3 ? (Math.random() - 0.5) * w * 0.14 : 0);
-      const y = -hh + (f - 0.5) * slantY + (Math.random() - 0.5) * h * 0.36;
-      pts.push({ x, y });
-    }
-    pts.push({ x: hw + (Math.random() - 0.2) * w * 0.24, y: (Math.random() - 0.5) * h * 0.28 });
-    for (let i = 3; i >= 0; i--) {
-      const f = i / 3;
-      const x = -hw + w * f + (i > 0 && i < 3 ? (Math.random() - 0.5) * w * 0.14 : 0);
-      const y = hh + (f - 0.5) * slantY + (Math.random() - 0.5) * h * 0.36;
-      pts.push({ x, y });
-    }
-    pts.push({ x: -hw - (Math.random() - 0.2) * w * 0.24, y: (Math.random() - 0.5) * h * 0.28 });
-    return pts;
-  }
+  // --- 5. MODE 1: NETTLE & STICK ---
+  let plants = [], cutPieces = [], leafParticles = [], swingTrail = [];
+  const stick = { x: 960, y: 620, prevX: 960, prevY: 620, length: 450, down: false, visible: false, idleFade: 0 };
 
   class NettlePlant {
-    constructor(x, y, fullHeight, type) {
-      this.x = x; this.y = y; this.type = type;
-      this.asset = type === 'bush' ? assets.nettle1 : assets.nettle2;
-      this.img = this.asset.canvas;
-      const ratio = this.asset.w / Math.max(1, this.asset.h);
+    constructor(x, y, fullHeight, isBush) {
+      this.x = x; this.y = y;
+      this.asset = isBush ? assets.nettle1 : assets.nettle2;
       this.fullHeight = fullHeight;
-      this.drawW = fullHeight * ratio;
+      this.drawW = fullHeight * (this.asset.w / Math.max(1, this.asset.h));
       this.flip = Math.random() > 0.5 ? 1 : -1;
-      this.numCols = type === 'bush' ? 7 : 3;
+      this.numCols = isBush ? 6 : 3;
       this.cols = Array.from({ length: this.numCols }, () => ({
-        h: fullHeight, minH: 26 + Math.random() * 20,
-        delay: 0, rate: 330 + Math.random() * 230, cooldown: 0,
-        teeth: makeTeeth(3), edgeNotch: (Math.random() - 0.5) * 26
+        h: fullHeight, minH: 30 + Math.random() * 20, delay: 0,
+        rate: 310 + Math.random() * 200, cooldown: 0,
+        teeth: [Math.random() * 26 - 13, Math.random() * 26 - 13, Math.random() * 26 - 13]
       }));
-      this.swayPhase = Math.random() * Math.PI * 2;
-      this.swayFreq = 0.9 + Math.random() * 0.7;
-      this.hitBend = 0; this.hitBendVel = 0;
+      this.phase = Math.random() * Math.PI * 2;
+      this.bend = 0; this.bendVel = 0;
     }
-
-    hasOpaqueInRange(screenCol, fTop, fBot) {
-      const grid = this.asset.grid;
-      if (!grid) return true;
-      const imgCol = this.flip === 1 ? screenCol : (this.numCols - 1 - screenCol);
-      const colData = grid[imgCol];
-      if (!colData) return true;
-      const r0 = Math.max(0, Math.min(GRID_ROWS - 1, Math.floor(fTop * GRID_ROWS)));
-      const r1 = Math.max(r0, Math.min(GRID_ROWS - 1, Math.floor(fBot * GRID_ROWS)));
-      for (let r = r0; r <= r1; r++) if (colData[r]) return true;
-      return false;
-    }
-
     update(dt) {
-      this.hitBendVel += (-115 * this.hitBend - 8.2 * this.hitBendVel) * dt;
-      this.hitBend += this.hitBendVel * dt;
-      for (let i = 0; i < this.numCols; i++) {
-        const col = this.cols[i];
+      this.bendVel += (-110 * this.bend - 8 * this.bendVel) * dt;
+      this.bend += this.bendVel * dt;
+      for (const col of this.cols) {
         if (col.cooldown > 0) col.cooldown -= dt;
         if (col.h < this.fullHeight) {
           if (col.delay > 0) col.delay -= dt;
-          else {
-            const boost = col.h < this.fullHeight * 0.4 ? 1.25 : 1.0;
-            col.h = Math.min(this.fullHeight, col.h + col.rate * boost * dt);
-          }
+          else col.h = Math.min(this.fullHeight, col.h + col.rate * dt);
         }
       }
     }
-
-    isAnyCut() {
-      for (let i = 0; i < this.numCols; i++) if (this.cols[i].h < this.fullHeight - 6) return true;
-      return false;
-    }
-
     draw(c, time) {
-      const angle = Math.sin(time * this.swayFreq + this.swayPhase) * 0.025 + this.hitBend;
+      const ang = Math.sin(time * 1.2 + this.phase) * 0.025 + this.bend;
       const hw = this.drawW * 0.5, colW = this.drawW / this.numCols;
       c.save();
       c.translate(this.x, this.y);
-      c.rotate(angle);
-      if (this.isAnyCut()) {
+      c.rotate(ang);
+      const anyCut = this.cols.some(col => col.h < this.fullHeight - 6);
+      if (anyCut) {
         c.beginPath();
-        c.moveTo(-hw - 10, 14);
-        const firstCut = this.cols[0].h < this.fullHeight - 6;
-        c.lineTo(-hw - 10, firstCut ? -this.cols[0].h + this.cols[0].teeth[0] * 0.4 : -this.fullHeight - 16);
-        for (let ci = 0; ci < this.numCols; ci++) {
-          const col = this.cols[ci], x0 = -hw + ci * colW;
-          const isCut = col.h < this.fullHeight - 6;
-          const cutStr = isCut ? Math.min(1, (this.fullHeight - col.h) / 50) : 0;
-          if (ci > 0) {
-            const prev = this.cols[ci - 1];
-            if (Math.abs(prev.h - col.h) > 45) c.lineTo(x0 + col.edgeNotch * cutStr * 0.45, -((prev.h + col.h) * 0.5));
-          }
-          if (!isCut) {
-            c.lineTo(x0 + colW * 0.5, -this.fullHeight - 16);
-            c.lineTo(x0 + colW, -this.fullHeight - 16);
+        c.moveTo(-hw - 8, 12);
+        c.lineTo(-hw - 8, -this.cols[0].h);
+        for (let i = 0; i < this.numCols; i++) {
+          const col = this.cols[i], x0 = -hw + i * colW;
+          if (col.h >= this.fullHeight - 6) {
+            c.lineTo(x0 + colW, -this.fullHeight - 12);
           } else {
-            c.lineTo(x0 + colW * 0.14, -col.h + col.teeth[0] * cutStr);
-            c.lineTo(x0 + colW * 0.50, -col.h + col.teeth[1] * cutStr);
-            c.lineTo(x0 + colW * 0.86, -col.h + col.teeth[2] * cutStr);
+            c.lineTo(x0 + colW * 0.2, -col.h + col.teeth[0]);
+            c.lineTo(x0 + colW * 0.55, -col.h + col.teeth[1]);
+            c.lineTo(x0 + colW * 0.9, -col.h + col.teeth[2]);
           }
         }
-        c.lineTo(hw + 10, 14);
+        c.lineTo(hw + 8, 12);
         c.closePath();
         c.clip();
       }
-      c.save();
       c.scale(this.flip, 1);
-      c.drawImage(this.img, -hw, -this.fullHeight, this.drawW, this.fullHeight);
-      c.restore();
+      c.drawImage(this.asset.canvas, -hw, -this.fullHeight, this.drawW, this.fullHeight);
       c.restore();
     }
-
     sliceAt(x1, y1, x2, y2, vx, vy, speed) {
       const hw = this.drawW * 0.5, colW = this.drawW / this.numCols;
-      const minX = Math.min(x1, x2) - colW * 0.72, maxX = Math.max(x1, x2) + colW * 0.72;
-      if (this.x + hw < minX || this.x - hw > maxX) return null;
-
+      const minX = Math.min(x1, x2) - colW * 0.7, maxX = Math.max(x1, x2) + colW * 0.7;
+      if (this.x + hw < minX || this.x - hw > maxX) return 0;
       const dx = x2 - x1, dy = y2 - y1;
-      const slashSlant = Math.max(-0.85, Math.min(0.85, dy / (Math.abs(dx) + 80)));
-      let hitYAvg = 0, hitCount = 0;
-
-      for (let ci = 0; ci < this.numCols; ci++) {
-        const col = this.cols[ci];
-        if (col.cooldown > 0 || col.h <= col.minH + 8) continue;
-        const cx = this.x - hw + (ci + 0.5) * colW;
+      let hits = 0;
+      for (let i = 0; i < this.numCols; i++) {
+        const col = this.cols[i];
+        if (col.cooldown > 0 || col.h <= col.minH + 10) continue;
+        const cx = this.x - hw + (i + 0.5) * colW;
         if (cx < minX || cx > maxX) continue;
-        const intersectY = Math.abs(dx) < 1 ? (y1 + y2) * 0.5 : y1 + Math.max(0, Math.min(1, (cx - x1) / dx)) * dy;
-        const standingTopY = this.y - col.h, lowestCutY = this.y - col.minH;
-        if (intersectY < standingTopY - 26 || intersectY > lowestCutY + 14) continue;
-
-        const clampedCutY = Math.max(standingTopY + 26, Math.min(lowestCutY, intersectY + (Math.random() - 0.5) * 32));
-        const newH = this.y - clampedCutY, removedH = col.h - newH;
-        if (removedH < 20) continue;
-
-        const oldTopFrac = 1 - col.h / this.fullHeight, newCutFrac = 1 - newH / this.fullHeight;
-        if (!this.hasOpaqueInRange(ci, oldTopFrac, newCutFrac)) continue;
-
-        col.h = newH; col.cooldown = 0.085; col.delay = 0.24 + Math.random() * 0.38;
-        col.teeth = makeTeeth(3); col.edgeNotch = (Math.random() - 0.5) * 28;
-
-        const rows = removedH > 260 ? 3 : (removedH > 105 ? 2 : 1);
-        const fxScreen = (ci + 0.5) / this.numCols;
-        for (let r = 0; r < rows; r++) {
-          const fT = oldTopFrac + (newCutFrac - oldTopFrac) * (r / rows);
-          const fB = oldTopFrac + (newCutFrac - oldTopFrac) * ((r + 1) / rows);
-          if (!this.hasOpaqueInRange(ci, fT, fB)) continue;
-          spawnCutPiece(this.img, this.x, this.y, this.drawW, this.fullHeight, this.flip, fxScreen,
-            colW * (1.18 + Math.random() * 0.35), (fB - fT) * this.fullHeight * (1.15 + Math.random() * 0.28),
-            (fT + fB) * 0.5, vx, vy, slashSlant, true);
-        }
-        hitYAvg += clampedCutY; hitCount++;
+        const iy = Math.abs(dx) < 1 ? (y1 + y2) * 0.5 : y1 + Math.max(0, Math.min(1, (cx - x1) / dx)) * dy;
+        const topY = this.y - col.h, lowY = this.y - col.minH;
+        if (iy < topY - 24 || iy > lowY + 14) continue;
+        const cutY = Math.max(topY + 24, Math.min(lowY, iy + (Math.random() - 0.5) * 26));
+        const newH = this.y - cutY, removed = col.h - newH;
+        if (removed < 20) continue;
+        const cyImg = 1 - (newH + removed * 0.5) / this.fullHeight;
+        col.h = newH; col.cooldown = 0.09; col.delay = 0.35 + Math.random() * 0.4;
+        spawnCutPiece(this.asset.canvas, cx, cutY - removed * 0.5, this.drawW, this.fullHeight, this.flip,
+          (i + 0.5) / this.numCols, cyImg, colW * 1.25, Math.min(200, removed * 1.15), vx, vy, true);
+        hits++;
       }
-
-      if (hitCount > 0) {
-        this.hitBendVel += Math.sign(vx || (Math.random() - 0.5)) * (4.2 + Math.min(5.5, speed * 0.002));
-        spawnLeafBurst(this.x + (Math.random() - 0.5) * hw * 0.5, hitYAvg / hitCount, vx, vy, 8 + hitCount * 4);
+      if (hits > 0) {
+        this.bendVel += Math.sign(vx || 1) * (4 + Math.min(5, speed * 0.002));
+        spawnLeafBurst(this.x, this.y - this.fullHeight * 0.5, vx, vy, 7 + hits * 3);
         stats.hits++;
         updateScoreHUD();
-        return { hits: hitCount, x: this.x };
       }
-      return null;
+      return hits;
     }
   }
 
-  function spawnCutPiece(img, baseX, baseY, drawW, drawH, flip, fxScreen, pieceW, pieceH, cyImg, stickVx, stickVy, slant, canSplit, directWorldPos) {
-    const px = directWorldPos ? directWorldPos.x : baseX + (fxScreen - 0.5) * drawW;
-    const py = directWorldPos ? directWorldPos.y : baseY + (cyImg - 1.0) * drawH;
-    const cxImg = directWorldPos ? directWorldPos.cxImg : (flip === 1 ? fxScreen : 1 - fxScreen);
-    const vx = stickVx * (0.26 + Math.random() * 0.24) + (Math.random() - 0.5) * 460;
-    const vy = stickVy * 0.14 - 170 - Math.random() * 290;
-
+  function spawnCutPiece(img, x, y, drawW, drawH, flip, fx, cyImg, pw, ph, svx, svy, canSplit) {
+    const hw = pw * 0.5, hh = ph * 0.5;
+    const poly = [
+      { x: -hw, y: -hh + Math.random() * 12 }, { x: 0, y: -hh - Math.random() * 10 },
+      { x: hw, y: -hh + Math.random() * 12 }, { x: hw + Math.random() * 10, y: 0 },
+      { x: hw, y: hh - Math.random() * 12 }, { x: 0, y: hh + Math.random() * 10 },
+      { x: -hw, y: hh - Math.random() * 12 }, { x: -hw - Math.random() * 10, y: 0 }
+    ];
     cutPieces.push({
-      img, x: px, y: py, vx, vy, drawW, drawH, pieceW, pieceH, cxImg, cyImg, flip,
-      angle: directWorldPos ? directWorldPos.angle : (Math.random() - 0.5) * 0.45,
-      vAngle: (vx >= 0 ? 1 : -1) * (3.0 + Math.random() * 7.0),
-      age: 0, life: 1.05 + Math.random() * 0.75,
-      canSplit: canSplit && Math.max(pieceW, pieceH) > 64,
-      poly: makeIrregularShardPoly(pieceW, pieceH, slant)
+      img, x, y, drawW, drawH, flip, cxImg: flip === 1 ? fx : 1 - fx, cyImg, pw, ph, poly,
+      vx: svx * 0.28 + (Math.random() - 0.5) * 420,
+      vy: svy * 0.14 - 160 - Math.random() * 240,
+      angle: (Math.random() - 0.5) * 0.5, vAngle: (Math.random() > 0.5 ? 1 : -1) * (4 + Math.random() * 6),
+      age: 0, life: 1.1 + Math.random() * 0.6, canSplit: canSplit && Math.max(pw, ph) > 65
     });
     stats.chunks++;
     updateScoreHUD();
-    if (cutPieces.length > 105) cutPieces.shift();
+    if (cutPieces.length > 90) cutPieces.shift();
   }
 
-  function splitFlyingPiece(idx, stickVx, stickVy) {
-    const p = cutPieces[idx];
-    if (!p || !p.canSplit || p.age < 0.08) return false;
-    cutPieces.splice(idx, 1);
-    const cos = Math.cos(p.angle), sin = Math.sin(p.angle);
-    if (p.pieceW > p.pieceH) {
-      const dx = p.pieceW * 0.25, newW = p.pieceW * 0.62;
-      spawnCutPiece(p.img, 0, 0, p.drawW, p.drawH, p.flip, 0, newW, p.pieceH * 0.96, p.cyImg, stickVx - 170, stickVy - 130, 0.3, true,
-        { x: p.x - dx * cos, y: p.y - dx * sin, cxImg: p.cxImg - (dx / p.drawW) * p.flip, angle: p.angle });
-      spawnCutPiece(p.img, 0, 0, p.drawW, p.drawH, p.flip, 0, newW, p.pieceH * 0.96, p.cyImg, stickVx + 170, stickVy - 160, -0.3, true,
-        { x: p.x + dx * cos, y: p.y + dx * sin, cxImg: p.cxImg + (dx / p.drawW) * p.flip, angle: p.angle });
-    } else {
-      const dy = p.pieceH * 0.25, newH = p.pieceH * 0.62;
-      spawnCutPiece(p.img, 0, 0, p.drawW, p.drawH, p.flip, 0, p.pieceW * 0.96, newH, p.cyImg - dy / p.drawH, stickVx + 150, stickVy - 190, 0.35, true,
-        { x: p.x + dy * sin, y: p.y - dy * cos, cxImg: p.cxImg, angle: p.angle });
-      spawnCutPiece(p.img, 0, 0, p.drawW, p.drawH, p.flip, 0, p.pieceW * 0.96, newH, p.cyImg + dy / p.drawH, stickVx - 150, stickVy + 50, -0.35, true,
-        { x: p.x - dy * sin, y: p.y + dy * cos, cxImg: p.cxImg, angle: p.angle });
-    }
-    spawnLeafBurst(p.x, p.y, stickVx, stickVy, 6);
-    return true;
-  }
-
-  function spawnLeafBurst(x, y, stickVx, stickVy, count) {
-    const palette = ['#21451f', '#2f612b', '#3f7c36', '#53943f', '#73ab50', '#96b365'];
+  function spawnLeafBurst(x, y, svx, svy, count) {
+    const pal = ['#21451f', '#2f612b', '#417f37', '#599b44', '#7ab355'];
     for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2, spd = 110 + Math.random() * 440;
+      const a = Math.random() * Math.PI * 2, spd = 100 + Math.random() * 380;
       leafParticles.push({
-        x: x + (Math.random() - 0.5) * 55, y: y + (Math.random() - 0.5) * 35,
-        vx: stickVx * 0.22 + Math.cos(a) * spd, vy: stickVy * 0.1 + Math.sin(a) * spd - 140,
-        w: 6 + Math.random() * 14, h: 4 + Math.random() * 8,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        angle: Math.random() * Math.PI * 2, vAngle: (Math.random() - 0.5) * 14,
-        gravity: 780 + Math.random() * 400, life: 0.55 + Math.random() * 0.6,
-        isDrop: Math.random() < 0.24
+        x: x + (Math.random() - 0.5) * 50, y: y + (Math.random() - 0.5) * 40,
+        vx: svx * 0.2 + Math.cos(a) * spd, vy: svy * 0.1 + Math.sin(a) * spd - 120,
+        size: 5 + Math.random() * 10, color: pal[Math.floor(Math.random() * pal.length)],
+        angle: Math.random() * Math.PI * 2, vAngle: (Math.random() - 0.5) * 12,
+        life: 0.55 + Math.random() * 0.5
       });
     }
-    if (leafParticles.length > 220) leafParticles.splice(0, leafParticles.length - 220);
+    if (leafParticles.length > 180) leafParticles.splice(0, leafParticles.length - 180);
   }
 
   function initNettlePlants() {
-    plants = []; cutPieces = []; leafParticles = []; recentCutEnergy = 0;
-    const density = Math.max(0.58, viewW / 1920);
-    const backCount = Math.round(22 * density);
-    const midCount = Math.round(16 * density);
-    const frontCount = Math.round(10 * density);
-    for (let i = 0; i < backCount; i++) {
-      plants.push(new NettlePlant((i + 0.5) * (viewW / backCount) + (Math.random() - 0.5) * 85, 965 + Math.random() * 25, 470 + Math.random() * 185, Math.random() > 0.3 ? 'stem' : 'bush'));
-    }
-    for (let i = 0; i < midCount; i++) {
-      plants.push(new NettlePlant((i + 0.5) * (viewW / midCount) + (Math.random() - 0.5) * 95, 1020 + Math.random() * 35, 540 + Math.random() * 215, Math.random() > 0.45 ? 'bush' : 'stem'));
-    }
-    for (let i = 0; i < frontCount; i++) {
-      plants.push(new NettlePlant((i + 0.5) * (viewW / frontCount) + (Math.random() - 0.5) * 110, 1090 + Math.random() * 20, 580 + Math.random() * 220, 'bush'));
+    plants = []; cutPieces = []; leafParticles = [];
+    const d = Math.max(0.55, viewW / 1920);
+    const layers = [
+      { n: Math.round(18 * d), y: 970, hMin: 460, hMax: 630, bush: 0.3 },
+      { n: Math.round(14 * d), y: 1025, hMin: 520, hMax: 720, bush: 0.55 },
+      { n: Math.round(9 * d), y: 1085, hMin: 560, hMax: 760, bush: 0.9 }
+    ];
+    for (const L of layers) {
+      for (let i = 0; i < L.n; i++) {
+        const x = (i + 0.5) * (viewW / L.n) + (Math.random() - 0.5) * 85;
+        plants.push(new NettlePlant(x, L.y + Math.random() * 20, L.hMin + Math.random() * (L.hMax - L.hMin), Math.random() < L.bush));
+      }
     }
     plants.sort((a, b) => a.y - b.y);
   }
@@ -2395,843 +1104,348 @@
   function processStickSwing(x1, y1, x2, y2, dt) {
     const vx = (x2 - x1) / Math.max(dt, 0.008), vy = (y2 - y1) / Math.max(dt, 0.008);
     const speed = Math.hypot(vx, vy);
-    const panVal = (x2 / Math.max(1, viewW)) * 2 - 1;
+    if (speed > 720) swingTrail.push({ x1, y1, x2, y2, life: 0.14, maxLife: 0.14, w: Math.min(18, 5 + speed * 0.003) });
+    if (speed > 640) playWhoosh(Math.min(1, speed / 2600));
+    if (speed < 200) return;
 
-    if (speed > 760) swingTrail.push({ x1, y1, x2, y2, life: 0.14, maxLife: 0.14, w: Math.min(20, 5 + speed * 0.003) });
-    if (speed > 650) playStickWhoosh(Math.min(1, speed / 2800), panVal);
-    if (speed < 220) return;
+    let totalHits = 0;
+    for (const pl of plants) totalHits += pl.sliceAt(x1, y1, x2, y2, vx, vy, speed);
 
-    let stemsHit = 0, hitXWeighted = 0;
-    for (let i = 0; i < plants.length; i++) {
-      const res = plants[i].sliceAt(x1, y1, x2, y2, vx, vy, speed);
-      if (res) { stemsHit += res.hits; hitXWeighted += res.x * res.hits; }
-    }
+    // Mid-air split
     for (let i = cutPieces.length - 1; i >= 0; i--) {
       const p = cutPieces[i];
       if (!p.canSplit || p.age < 0.08) continue;
-      const dx = x2 - x1, dy = y2 - y1, lenSq = dx * dx + dy * dy;
-      const t = lenSq > 0 ? Math.max(0, Math.min(1, ((p.x - x1) * dx + (p.y - y1) * dy) / lenSq)) : 0;
-      if (Math.hypot(p.x - (x1 + t * dx), p.y - (y1 + t * dy)) < Math.max(p.pieceW, p.pieceH) * 0.5) {
-        if (splitFlyingPiece(i, vx, vy)) { stemsHit += 0.7; hitXWeighted += p.x * 0.7; }
+      if (Math.hypot(p.x - x2, p.y - y2) < Math.max(p.pw, p.ph) * 0.55) {
+        cutPieces.splice(i, 1);
+        spawnCutPiece(p.img, p.x - 16, p.y, p.drawW, p.drawH, p.flip, p.cxImg, p.cyImg, p.pw * 0.65, p.ph * 0.65, vx - 140, vy - 120, false);
+        spawnCutPiece(p.img, p.x + 16, p.y, p.drawW, p.drawH, p.flip, p.cxImg, p.cyImg, p.pw * 0.65, p.ph * 0.65, vx + 140, vy - 140, false);
+        totalHits++;
       }
     }
-
-    if (stemsHit > 0) {
-      const hitPan = ((hitXWeighted / stemsHit) / Math.max(1, viewW)) * 2 - 1;
-      recentCutEnergy = Math.min(26, recentCutEnergy + stemsHit);
-      playLeafTear(stemsHit, Math.min(1, speed / 2200), hitPan);
-      if (SHAKE_MAX_AMP > 0 && shakeCooldown <= 0) {
-        shakeTime = SHAKE_DURATION; shakeCooldown = SHAKE_COOLDOWN;
-        shakeAmp = Math.min(SHAKE_MAX_AMP, 0.45 + speed * 0.00038);
-      }
-      hapticImpact(stemsHit + recentCutEnergy > 7 ? 'medium' : 'light');
+    if (totalHits > 0) {
+      playLeafTear(Math.min(1, totalHits / 6));
+      shakeTime = 0.04; shakeAmp = 1.6;
+      hapticImpact(totalHits > 3 ? 'medium' : 'light');
     }
   }
 
-  // ==========================================================================
-  // 6. РЕЖИМ 2: ТРАВА И ЛАДОНЬ (4 СЛОЯ, СТРОГО ВЫШЕ БОРДЮРА)
-  // ==========================================================================
-  let grassClumps = [];
-  let grassMotes = [];
-  let grassRustleEnergy = 0;
-
-  const handState = {
-    x: 960, y: 840, targetX: 960, targetY: 840,
-    vx: 0, vy: 0, down: false, visible: false, idleFade: 0, pressOffset: 0
-  };
+  // --- 6. MODE 2: GRASS & HAND ---
+  let grassClumps = [], grassMotes = [], grassRustle = 0, lastGrassTouchAt = 0;
+  const hand = { x: 960, y: 840, tx: 960, ty: 840, vx: 0, vy: 0, tilt: 0, press: 0, down: false, visible: false, fade: 0 };
 
   class GrassClump {
-    constructor(x, y, h, asset, shade) {
-      this.x = x; this.y = y; this.h = h;
-      this.asset = asset;
-      this.img = shade === 'dark' ? (asset.dark || asset.canvas) : (shade === 'mid' ? (asset.midDark || asset.canvas) : asset.canvas);
+    constructor(x, y, h, asset) {
+      this.x = x; this.y = y; this.h = h; this.asset = asset;
       this.w = h * (asset.w / Math.max(1, asset.h));
       this.flip = Math.random() > 0.5 ? 1 : -1;
       this.shear = 0; this.shearVel = 0;
       this.press = 0; this.pressVel = 0;
       this.phase = Math.random() * Math.PI * 2;
-      this.freq = 0.85 + Math.random() * 0.65;
     }
-
     update(dt) {
       this.shearVel += (-48 * this.shear - 5.8 * this.shearVel) * dt;
-      this.shear = Math.max(-0.68, Math.min(0.68, this.shear + this.shearVel * dt));
+      this.shear = Math.max(-0.65, Math.min(0.65, this.shear + this.shearVel * dt));
       this.pressVel += (-55 * this.press - 7.5 * this.pressVel) * dt;
       this.press = Math.max(0, Math.min(0.24, this.press + this.pressVel * dt));
     }
-
     draw(c, time) {
-      const wind = Math.sin(time * this.freq + this.phase) * 0.042;
-      const sh = wind + this.shear;
-      const sy = 1 - this.press;
+      const sh = Math.sin(time * 1.1 + this.phase) * 0.04 + this.shear;
       c.save();
       c.translate(this.x, this.y);
-      c.transform(1, 0, sh, sy, 0, 0);
+      c.transform(1, 0, sh, 1 - this.press, 0, 0);
       c.scale(this.flip, 1);
-      c.drawImage(this.img, -this.w * 0.5, -this.h, this.w, this.h);
+      c.drawImage(this.asset.canvas, -this.w * 0.5, -this.h, this.w, this.h);
       c.restore();
     }
   }
 
   function initGrassClumps() {
     grassClumps = [];
-    const density = Math.max(0.55, viewW / 1920);
-    const dirtTop = getDirtTopY();
-
-    // 4 слоя: ~144 пучка при 1920w (38, 38, 36, 32)
+    const d = Math.max(0.55, viewW / 1920), dirtTop = getDirtTopY();
+    const GRASS_SCALE = 1.15;
     const layers = [
-      { count: Math.round(38 * density), frac: 0.10, hMin: 215, hMax: 295, tallChance: 0.72, shade: 'dark' },
-      { count: Math.round(38 * density), frac: 0.38, hMin: 200, hMax: 275, tallChance: 0.52, shade: 'mid' },
-      { count: Math.round(36 * density), frac: 0.66, hMin: 185, hMax: 255, tallChance: 0.30, shade: 'mid' },
-      { count: Math.round(32 * density), frac: 0.90, hMin: 160, hMax: 225, tallChance: 0.14, shade: 'light' }
+      { n: Math.round(34 * d), frac: 0.14, hMin: Math.round(210 * GRASS_SCALE), hMax: Math.round(290 * GRASS_SCALE), tall: 0.7 },
+      { n: Math.round(34 * d), frac: 0.50, hMin: Math.round(190 * GRASS_SCALE), hMax: Math.round(265 * GRASS_SCALE), tall: 0.4 },
+      { n: Math.round(30 * d), frac: 0.86, hMin: Math.round(160 * GRASS_SCALE), hMax: Math.round(225 * GRASS_SCALE), tall: 0.15 }
     ];
-
-    layers.forEach((L) => {
-      for (let i = 0; i < L.count; i++) {
-        const x = (i + 0.5) * (viewW / L.count) + (Math.random() - 0.5) * 48;
+    for (const L of layers) {
+      for (let i = 0; i < L.n; i++) {
+        const x = (i + 0.5) * (viewW / L.n) + (Math.random() - 0.5) * 45;
         const curbY = getCurbBackY(x);
-        const y = dirtTop + (curbY - dirtTop) * (L.frac + (Math.random() - 0.5) * 0.10);
-        const clampedY = Math.min(curbY - 3, Math.max(dirtTop + 4, y));
-        const asset = Math.random() < L.tallChance ? assets.grass2 : assets.grass1;
-        const h = L.hMin + Math.random() * (L.hMax - L.hMin);
-        grassClumps.push(new GrassClump(x, clampedY, h, asset, L.shade));
+        const y = Math.min(curbY - 3, Math.max(dirtTop + 4, dirtTop + (curbY - dirtTop) * (L.frac + (Math.random() - 0.5) * 0.12)));
+        const a = Math.random() < L.tall ? assets.grass2 : assets.grass1;
+        grassClumps.push(new GrassClump(x, y, L.hMin + Math.random() * (L.hMax - L.hMin), a));
       }
-    });
+    }
     grassClumps.sort((a, b) => a.y - b.y);
   }
 
-  function interactGrass(x, y, vx, vy, speed, dt) {
+  function interactGrass(x, y, vx, speed) {
     let touched = 0;
-    const radius = 148;
+    const touchRadius = 165;
     for (let i = 0; i < grassClumps.length; i++) {
       const cl = grassClumps[i];
-      const topY = cl.y - cl.h * 0.52;
-      const dist = Math.hypot(x - cl.x, y - topY);
-      if (dist < radius) {
-        const f = 1 - dist / radius;
-        const away = (cl.x >= x ? 1 : -1) * 0.9;
-        const velPush = Math.max(-3.5, Math.min(3.5, vx * 0.0022));
-        cl.shearVel += (away + velPush) * f * 5.2;
-        cl.pressVel += f * 1.45;
+      const dist = Math.hypot(x - cl.x, y - (cl.y - cl.h * 0.5));
+      if (dist < touchRadius) {
+        const f = 1 - dist / touchRadius;
+        const imp = ((cl.x >= x ? 0.9 : -0.9) + Math.max(-3.2, Math.min(3.2, vx * 0.002))) * f * 5;
+        cl.shearVel += imp;
+        cl.pressVel += f * 1.4;
+        if (i > 0) grassClumps[i - 1].shearVel += imp * 0.28;
+        if (i + 1 < grassClumps.length) grassClumps[i + 1].shearVel += imp * 0.28;
         touched++;
       }
     }
-
     if (touched > 0) {
-      stats.grassSeconds += dt;
-      if (Math.floor(stats.grassSeconds) !== lastGrassSecDisplayed) updateScoreHUD();
-
-      const speedNorm = Math.min(1, speed / 1500);
-      grassRustleEnergy = Math.min(1, Math.max(grassRustleEnergy, 0.22 + speedNorm * 0.78));
-
-      const panVal = (x / Math.max(1, viewW)) * 2 - 1;
+      const now = performance.now();
+      if (now - lastGrassTouchAt > 260) {
+        lastGrassTouchAt = now;
+        stats.grassTouches++;
+        updateScoreHUD();
+      }
+      grassRustle = Math.min(1, Math.max(grassRustle, 0.25 + Math.min(0.75, speed / 1500)));
       if (speed > 180) hapticSelect();
-      if (speed > 420 && Math.random() < 0.25) playBladeFlick(panVal);
-      if (speed > 950 && touched >= 5) playStartledGrasshopper(panVal);
-
-      if (speed > 160 && Math.random() < 0.45) {
+      if (speed > 140 && Math.random() < 0.45) {
         grassMotes.push({
-          x: x + (Math.random() - 0.5) * 90,
-          y: y + (Math.random() - 0.5) * 50,
-          vx: vx * 0.14 + (Math.random() - 0.5) * 90,
-          vy: -35 - Math.random() * 85,
-          r: 2 + Math.random() * 3,
-          color: Math.random() > 0.4 ? 'rgba(240, 248, 200, 0.78)' : 'rgba(180, 235, 195, 0.7)',
-          life: 0.9 + Math.random() * 0.9
+          x: x + (Math.random() - 0.5) * 80, y: y + (Math.random() - 0.5) * 40,
+          vx: vx * 0.12 + (Math.random() - 0.5) * 80, vy: -35 - Math.random() * 80,
+          r: 2 + Math.random() * 3, life: 0.9 + Math.random() * 0.8
         });
-        if (grassMotes.length > 110) grassMotes.shift();
+        if (grassMotes.length > 90) grassMotes.shift();
       }
     }
   }
 
-  function updateGrassAndHand(dt) {
-    for (let i = 0; i < grassClumps.length; i++) grassClumps[i].update(dt);
-
-    if (currentMode === 'grass') {
-      handState.x += (handState.targetX - handState.x) * Math.min(1, dt * 22);
-      handState.y += (handState.targetY - handState.y) * Math.min(1, dt * 22);
-      const targetPress = handState.down ? 12 : 0;
-      handState.pressOffset += (targetPress - handState.pressOffset) * Math.min(1, dt * 16);
-
-      if (handState.down) {
-        const speed = Math.hypot(handState.vx, handState.vy);
-        interactGrass(handState.x, handState.y, handState.vx, handState.vy, speed, dt);
-      }
-      handState.vx *= 0.85;
-      handState.vy *= 0.85;
-      grassRustleEnergy *= Math.exp(-dt / 0.16);
-      updateGrassRustleAudio(grassRustleEnergy);
-    } else {
-      grassRustleEnergy = 0;
-      updateGrassRustleAudio(0);
-    }
-
-    for (let i = grassMotes.length - 1; i >= 0; i--) {
-      const m = grassMotes[i];
-      m.life -= dt;
-      m.x += m.vx * dt; m.y += m.vy * dt;
-      m.vy += 22 * dt; m.vx *= 0.98;
-      if (m.life <= 0) grassMotes.splice(i, 1);
-    }
-  }
-
-  function drawGrassLayer(c, time) {
-    c.save();
-    clipAboveCurb(c);
-
-    for (let i = 0; i < grassClumps.length; i++) grassClumps[i].draw(c, time);
-
-    // Мягкая тень ладони на траве (в режиме Трава)
-    if (currentMode === 'grass' && handState.visible) {
-      const sr = handState.down ? 120 : 95;
-      const sg = c.createRadialGradient(handState.x, handState.y + 18, 10, handState.x, handState.y + 18, sr);
-      sg.addColorStop(0, `rgba(10, 18, 8, ${handState.down ? 0.34 : 0.16})`);
-      sg.addColorStop(1, 'rgba(10, 18, 8, 0)');
-      c.fillStyle = sg;
-      c.beginPath(); c.arc(handState.x, handState.y + 18, sr, 0, Math.PI * 2); c.fill();
-    }
-
-    for (let i = 0; i < grassMotes.length; i++) {
-      const m = grassMotes[i];
-      c.save();
-      c.globalAlpha = Math.min(1, m.life);
-      c.fillStyle = m.color;
-      c.beginPath(); c.arc(m.x, m.y, m.r, 0, Math.PI * 2); c.fill();
-      c.restore();
-    }
-    c.restore();
-
-    // Ладонь рисуется поверх клипа бордюра, без вращения
-    if (currentMode === 'grass' && assets.hand && handState.visible) {
-      if (!handState.down) handState.idleFade = Math.max(0.28, handState.idleFade - 0.015);
-      const hA = assets.hand;
-      const drawH = 340;
-      const drawW = drawH * (hA.w / Math.max(1, hA.h));
-      c.save();
-      c.globalAlpha = Math.min(1, handState.idleFade);
-      c.translate(handState.x, handState.y + handState.pressOffset);
-      c.shadowColor = 'rgba(0,0,0,0.42)';
-      c.shadowBlur = 16;
-      c.shadowOffsetY = 10;
-      c.drawImage(hA.canvas, -drawW * 0.48, -drawH * 0.25, drawW, drawH);
-      c.restore();
-    }
-  }
-
-  // ==========================================================================
-  // 7. РЕЖИМ 3: БУТЫЛКИ ОБ ЗАБОР (РЕАЛИСТИЧНЫЕ СЛЕДЫ И ОСКОЛКИ)
-  // ==========================================================================
-  let fenceMarks = [];
-  let flyingBottles = [];
-  let flyingShards = [];
-  let settledShards = [];
-  let dustClouds = [];
-
-  const MAX_FENCE_MARKS = 45;
-  const MAX_SETTLED_SHARDS = 320;
-
-  // Рука с бутылкой внизу справа/по центру
-  const bottleHand = {
-    aimOffsetX: 0,
-    targetAimX: 0,
-    state: 'ready', // 'ready' | 'recoil' | 'reloading'
-    timer: 0
-  };
+  // --- 7. MODE 3: BOTTLES, 5 CRACKS & 5 SHARDS ---
+  let fenceMarks = [], flyingBottles = [], flyingShards = [], settledShards = [], dustClouds = [];
+  const bottleHand = { aimX: 0, targetAimX: 0, state: 'ready', timer: 0 };
   let bottleSwipeStart = null;
 
-  function createFenceMark(x, y) {
-    const iy = Math.max(FENCE_TOP_Y + 18, Math.min(FENCE_BOTTOM_Y - 12, y));
-
-    // 4-7 ломаных радиальных трещин
-    const cracks = [];
-    const crackCount = 4 + Math.floor(Math.random() * 4);
-    for (let i = 0; i < crackCount; i++) {
-      const baseAng = (i / crackCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.65;
-      const pts = [{ x: 0, y: 0 }];
-      let cx = 0, cy = 0;
-      const segs = 2 + Math.floor(Math.random() * 3);
-      for (let s = 0; s < segs; s++) {
-        const len = 10 + Math.random() * 18;
-        const ang = baseAng + (Math.random() - 0.5) * 0.5;
-        cx += Math.cos(ang) * len;
-        cy += Math.sin(ang) * len;
-        pts.push({ x: cx, y: cy });
-      }
-      cracks.push(pts);
-    }
-
-    // Неровный кратер скола
-    const crater = [];
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      const r = 5 + Math.random() * 6.5;
-      crater.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
-    }
-
-    // 5-10 крошечных застрявших зелёных искорок стекла
-    const specks = [];
-    const speckCount = 5 + Math.floor(Math.random() * 6);
-    for (let i = 0; i < speckCount; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const d = 10 + Math.random() * 36;
-      specks.push({
-        x: Math.cos(a) * d, y: Math.sin(a) * d,
-        r: 1.4 + Math.random() * 2.2,
-        phase: Math.random() * 100
-      });
-    }
-
-    // Мокрые брызги вокруг удара
-    const splashes = [];
-    const splashCount = 10 + Math.floor(Math.random() * 8);
-    for (let i = 0; i < splashCount; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const d = 14 + Math.random() * 52;
-      splashes.push({
-        x: Math.cos(a) * d, y: Math.sin(a) * d,
-        rx: 2.5 + Math.random() * 5.5, ry: 2 + Math.random() * 4.5, rot: a
-      });
-    }
-
-    // 2-4 медленно стекающих подтёка
-    const drips = [];
-    const dripCount = 2 + Math.floor(Math.random() * 3);
-    for (let i = 0; i < dripCount; i++) {
-      drips.push({
-        ox: (Math.random() - 0.5) * 30,
-        oy: 6 + Math.random() * 12,
-        len: 4,
-        maxLen: Math.min(FENCE_BOTTOM_Y - iy - 8, 55 + Math.random() * 145),
-        speed: 18 + Math.random() * 28,
-        w: 2.0 + Math.random() * 2.2
-      });
-    }
-
-    fenceMarks.push({ x, y: iy, crater, cracks, specks, splashes, drips, scuffR: 26 + Math.random() * 12 });
-    if (fenceMarks.length > MAX_FENCE_MARKS) fenceMarks.shift();
-  }
-
-  function launchBottle(targetX, targetY) {
-    const cx = Math.max(40, Math.min(viewW - 40, targetX));
-    const cy = Math.max(FENCE_TOP_Y + 24, Math.min(FENCE_BOTTOM_Y - 16, targetY));
-    const startX = viewW * 0.62 + bottleHand.aimOffsetX;
-    const startY = VIRTUAL_H - 120;
-
+  function launchBottle(tx, ty) {
+    const cx = Math.max(40, Math.min(viewW - 40, tx));
+    const cy = Math.max(FENCE_TOP_Y + 24, Math.min(FENCE_BOTTOM_Y - 16, ty));
     flyingBottles.push({
-      startX, startY, targetX: cx, targetY: cy,
-      t: 0, duration: 0.34 + Math.random() * 0.07,
-      rot: -0.2, vRot: (Math.random() > 0.5 ? 1 : -1) * (13 + Math.random() * 6),
-      arcH: 135 + Math.random() * 65
+      sx: viewW * 0.64 + bottleHand.aimX, sy: VIRTUAL_H - 120, tx: cx, ty: cy,
+      t: 0, dur: 0.34 + Math.random() * 0.06, rot: -0.2, vRot: (Math.random() > 0.5 ? 1 : -1) * 15, arcH: 150
     });
-
-    bottleHand.state = 'recoil';
-    bottleHand.timer = 0;
-    playBottleThrow((cx / Math.max(1, viewW)) * 2 - 1);
+    bottleHand.state = 'recoil'; bottleHand.timer = 0;
+    playWhoosh(0.55);
     hapticImpact('light');
   }
 
-  function makeShardShape(kind) {
-    const pts = [];
-    if (kind === 'sliver') {
-      const len = 18 + Math.random() * 22, wid = 4 + Math.random() * 5;
-      pts.push({ x: -len * 0.5, y: 0 }, { x: -len * 0.1, y: -wid }, { x: len * 0.55, y: -wid * 0.2 }, { x: len * 0.15, y: wid * 0.8 });
-    } else if (kind === 'base') {
-      const r = 13 + Math.random() * 11;
-      for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
-        const rad = r * (0.65 + Math.random() * 0.5);
-        pts.push({ x: Math.cos(a) * rad, y: Math.sin(a) * rad });
-      }
-    } else if (kind === 'dust') {
-      const r = 3.5 + Math.random() * 3.5;
-      for (let i = 0; i < 3; i++) {
-        const a = (i / 3) * Math.PI * 2 + Math.random() * 0.5;
-        pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
-      }
-    } else {
-      // curved bottle-wall polygon
-      const r = 11 + Math.random() * 13;
-      const n = 4 + Math.floor(Math.random() * 2);
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
-        const rad = r * (0.5 + Math.random() * 0.72);
-        pts.push({ x: Math.cos(a) * rad, y: Math.sin(a) * rad });
-      }
-    }
-    return pts;
-  }
-
   function smashBottleAt(x, y) {
-    stats.bottlesSmashed++;
-    const panVal = (x / Math.max(1, viewW)) * 2 - 1;
-    playGlassSmash(panVal);
+    stats.bottles++;
+    playBottleSmash();
     hapticImpact('heavy');
+    shakeTime = 0.085; shakeAmp = 3.5;
 
-    shakeTime = 0.085;
-    shakeAmp = 3.6;
-    createFenceMark(x, y);
+    // Impact mark mixing from 5 crack variants + wet splash + 2-4 slow drips
+    const iy = Math.max(FENCE_TOP_Y + 18, Math.min(FENCE_BOTTOM_Y - 12, y));
+    const drips = Array.from({ length: 2 + Math.floor(Math.random() * 3) }, () => ({
+      ox: (Math.random() - 0.5) * 28, oy: 6 + Math.random() * 10, len: 4,
+      maxLen: Math.min(FENCE_BOTTOM_Y - iy - 8, 55 + Math.random() * 135),
+      speed: 18 + Math.random() * 24, w: 2 + Math.random() * 2
+    }));
+    fenceMarks.push({
+      x, y: iy,
+      crackIdx: Math.floor(Math.random() * 5),
+      rot: Math.random() * Math.PI * 2,
+      scale: 0.75 + Math.random() * 0.60,
+      flip: Math.random() > 0.5 ? 1 : -1,
+      drips
+    });
+    if (fenceMarks.length > 45) fenceMarks.shift();
 
-    // Пыль бетона
-    for (let i = 0; i < 14; i++) {
-      const a = Math.random() * Math.PI * 2, spd = 50 + Math.random() * 175;
-      dustClouds.push({
-        x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 45,
-        r: 7 + Math.random() * 12, life: 0.45 + Math.random() * 0.4
-      });
+    for (let i = 0; i < 12; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 50 + Math.random() * 160;
+      dustClouds.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, r: 7 + Math.random() * 10, life: 0.45 + Math.random() * 0.35 });
     }
 
-    // 32-44 реалистичных осколка
-    const count = 32 + Math.floor(Math.random() * 13);
+    // 30-38 spinning shards mixing from 5 shard variants
+    const count = 30 + Math.floor(Math.random() * 9);
     const dirtTop = getDirtTopY();
     for (let i = 0; i < count; i++) {
-      const kind = i < 9 ? 'sliver' : (i < 16 ? 'base' : (i >= count - 9 ? 'dust' : 'wall'));
-      const ang = Math.random() * Math.PI * 2;
-      const spd = 110 + Math.random() * 480;
-      const sx = x + (Math.random() - 0.5) * 26;
+      const ang = Math.random() * Math.PI * 2, spd = 110 + Math.random() * 460;
+      const sx = x + (Math.random() - 0.5) * 24;
       const curbY = getCurbBackY(sx);
-      const floorY = dirtTop + 18 + Math.random() * (VIRTUAL_H - dirtTop - 32);
-
+      const floorY = Math.min(VIRTUAL_H - 18, Math.max(curbY - 115, dirtTop + 20 + Math.random() * (VIRTUAL_H - dirtTop - 36)));
       flyingShards.push({
-        x: sx, y: y + (Math.random() - 0.5) * 26,
-        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 155 - Math.random() * 185,
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 20,
-        tumble: Math.random() * Math.PI * 2,
-        vTumble: 6 + Math.random() * 11,
-        kind, pts: makeShardShape(kind),
-        floorY: Math.min(VIRTUAL_H - 18, Math.max(curbY - 120, floorY)),
-        bounces: 0,
-        glintPhase: Math.random() * 100
+        x: sx, y: y + (Math.random() - 0.5) * 24,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 155 - Math.random() * 175,
+        rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 20,
+        tumble: Math.random() * Math.PI * 2, vTumble: 7 + Math.random() * 10,
+        shardIdx: Math.floor(Math.random() * 5),
+        size: 18 + Math.random() * 24,
+        floorY, bounces: 0, glintPhase: Math.random() * 100
       });
     }
     updateScoreHUD();
   }
 
-  function updateBottleScene(dt) {
-    // Стекание подтёков на заборе
-    for (let i = 0; i < fenceMarks.length; i++) {
-      const m = fenceMarks[i];
-      for (let j = 0; j < m.drips.length; j++) {
-        const d = m.drips[j];
-        if (d.len < d.maxLen) {
-          d.len = Math.min(d.maxLen, d.len + d.speed * dt);
-          d.speed *= 0.994;
-        }
-      }
-    }
-
-    // Анимация руки с бутылкой
-    bottleHand.aimOffsetX += (bottleHand.targetAimX - bottleHand.aimOffsetX) * Math.min(1, dt * 10);
-    if (bottleHand.state === 'recoil') {
-      bottleHand.timer += dt;
-      if (bottleHand.timer > 0.24) { bottleHand.state = 'reloading'; bottleHand.timer = 0; }
-    } else if (bottleHand.state === 'reloading') {
-      bottleHand.timer += dt;
-      if (bottleHand.timer > 0.28) { bottleHand.state = 'ready'; bottleHand.timer = 0; }
-    }
-
-    // Летящие бутылки
-    for (let i = flyingBottles.length - 1; i >= 0; i--) {
-      const b = flyingBottles[i];
-      b.t += dt / b.duration;
-      b.rot += b.vRot * dt;
-      if (b.t >= 1) {
-        smashBottleAt(b.targetX, b.targetY);
-        flyingBottles.splice(i, 1);
-      }
-    }
-
-    // Пыль
-    for (let i = dustClouds.length - 1; i >= 0; i--) {
-      const p = dustClouds[i];
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      p.vx *= 0.92; p.vy *= 0.92;
-      p.r += dt * 26; p.life -= dt;
-      if (p.life <= 0) dustClouds.splice(i, 1);
-    }
-
-    // Осколки
-    let countChanged = false;
-    for (let i = flyingShards.length - 1; i >= 0; i--) {
-      const sh = flyingShards[i];
-      sh.vy += 1520 * dt;
-      sh.vx *= 0.992;
-      sh.x += sh.vx * dt; sh.y += sh.vy * dt;
-      sh.rot += sh.vRot * dt;
-      sh.tumble += sh.vTumble * dt;
-
-      if (sh.y >= sh.floorY) {
-        sh.y = sh.floorY;
-        const imp = Math.abs(sh.vy);
-        if (imp > 130 && sh.bounces < 2) {
-          sh.vy = -imp * (0.25 + Math.random() * 0.16);
-          sh.vx *= 0.56; sh.vRot *= 0.5; sh.bounces++;
-          if (sh.kind !== 'dust') playShardBounceClink(imp, (sh.x / Math.max(1, viewW)) * 2 - 1);
-        } else {
-          if (sh.kind !== 'dust') {
-            settledShards.push(sh);
-            if (settledShards.length > MAX_SETTLED_SHARDS) settledShards.shift();
-          }
-          flyingShards.splice(i, 1);
-          countChanged = true;
-        }
-      } else if (sh.x < -80 || sh.x > viewW + 80) {
-        flyingShards.splice(i, 1);
-        countChanged = true;
-      }
-    }
-    if (countChanged && currentMode === 'bottle') updateScoreHUD();
-  }
-
-  function drawFenceMarks(c, time) {
-    for (let i = 0; i < fenceMarks.length; i++) {
-      const m = fenceMarks[i];
-      c.save();
-      c.translate(m.x, m.y);
-
-      // 1. Влажное пятно и брызги
-      const sg = c.createRadialGradient(0, 0, 4, 0, 0, m.scuffR * 1.9);
-      sg.addColorStop(0, 'rgba(18, 26, 16, 0.44)');
-      sg.addColorStop(0.55, 'rgba(22, 30, 20, 0.22)');
-      sg.addColorStop(1, 'rgba(22, 30, 20, 0)');
-      c.fillStyle = sg;
-      c.beginPath(); c.arc(0, 0, m.scuffR * 1.9, 0, Math.PI * 2); c.fill();
-
-      c.fillStyle = 'rgba(20, 28, 18, 0.26)';
-      for (let s = 0; s < m.splashes.length; s++) {
-        const sp = m.splashes[s];
-        c.beginPath(); c.ellipse(sp.x, sp.y, sp.rx, sp.ry, sp.rot, 0, Math.PI * 2); c.fill();
-      }
-
-      // Стекающие вертикальные подтёки
-      for (let d = 0; d < m.drips.length; d++) {
-        const dr = m.drips[d];
-        const dg = c.createLinearGradient(dr.ox, dr.oy, dr.ox, dr.oy + dr.len);
-        dg.addColorStop(0, 'rgba(20, 28, 18, 0.34)');
-        dg.addColorStop(1, 'rgba(20, 28, 18, 0.08)');
-        c.strokeStyle = dg;
-        c.lineWidth = dr.w;
-        c.lineCap = 'round';
-        c.beginPath(); c.moveTo(dr.ox, dr.oy); c.lineTo(dr.ox, dr.oy + dr.len); c.stroke();
-      }
-
-      // 2. Белая меловая потёртость от стекла
-      const wg = c.createRadialGradient(0, 0, 2, 0, 0, m.scuffR);
-      wg.addColorStop(0, 'rgba(242, 240, 232, 0.82)');
-      wg.addColorStop(0.5, 'rgba(222, 220, 212, 0.38)');
-      wg.addColorStop(1, 'rgba(220, 218, 210, 0)');
-      c.fillStyle = wg;
-      c.beginPath(); c.arc(0, 0, m.scuffR, 0, Math.PI * 2); c.fill();
-
-      // 3. Радиальные трещины
-      c.strokeStyle = 'rgba(38, 40, 36, 0.62)';
-      c.lineWidth = 1.4;
-      for (let k = 0; k < m.cracks.length; k++) {
-        const pts = m.cracks[k];
-        c.beginPath(); c.moveTo(pts[0].x, pts[0].y);
-        for (let p = 1; p < pts.length; p++) c.lineTo(pts[p].x, pts[p].y);
-        c.stroke();
-      }
-
-      // 4. Тёмный кратер скола
-      c.fillStyle = 'rgba(42, 44, 40, 0.78)';
-      c.beginPath(); c.moveTo(m.crater[0].x, m.crater[0].y);
-      for (let p = 1; p < m.crater.length; p++) c.lineTo(m.crater[p].x, m.crater[p].y);
-      c.closePath(); c.fill();
-
-      // 5. Микроискорки зелёного стекла
-      for (let s = 0; s < m.specks.length; s++) {
-        const sp = m.specks[s];
-        const gl = Math.pow(Math.max(0, Math.sin(time * 2.1 + sp.phase)), 12);
-        c.fillStyle = gl > 0.35 ? '#e8fff0' : 'rgba(62, 168, 86, 0.85)';
-        c.beginPath(); c.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); c.fill();
-      }
-
-      c.restore();
-    }
-  }
-
-  function drawGlassShard(c, sh, isSettled, time) {
-    const scaleY = isSettled ? 0.56 : Math.max(0.24, Math.abs(Math.cos(sh.tumble)));
-    const glint = Math.pow(Math.max(0, Math.sin(sh.rot * 2 + sh.glintPhase + (isSettled ? time * 1.4 : 0))), isSettled ? 18 : 6);
-
+  function drawShard(c, sh, settled, time) {
+    const sp = assets.shards[sh.shardIdx] || assets.shards[0];
+    if (!sp) return;
+    const sy = settled ? 0.56 : Math.max(0.24, Math.abs(Math.cos(sh.tumble)));
+    const glint = Math.pow(Math.max(0, Math.sin(sh.rot * 2 + sh.glintPhase + (settled ? time * 1.4 : 0))), settled ? 18 : 6);
     c.save();
     c.translate(sh.x, sh.y);
-
-    // Контактная тень под осевшими осколками
-    if (isSettled) {
-      c.fillStyle = 'rgba(10, 14, 10, 0.32)';
-      c.beginPath(); c.ellipse(2, 4, 11, 4, 0, 0, Math.PI * 2); c.fill();
+    if (settled) {
+      c.fillStyle = 'rgba(10,14,10,0.32)';
+      c.beginPath(); c.ellipse(2, 4, 10, 4, 0, 0, Math.PI * 2); c.fill();
     }
-
     c.rotate(sh.rot);
-    c.scale(1, scaleY);
-
-    c.beginPath();
-    c.moveTo(sh.pts[0].x, sh.pts[0].y);
-    for (let i = 1; i < sh.pts.length; i++) c.lineTo(sh.pts[i].x, sh.pts[i].y);
-    c.closePath();
-
-    // Внутренний градиент толщины стекла
-    const grad = c.createLinearGradient(-14, -10, 14, 10);
-    if (sh.kind === 'base') {
-      grad.addColorStop(0, 'rgba(10, 56, 22, 0.92)');
-      grad.addColorStop(0.55, 'rgba(26, 106, 44, 0.86)');
-      grad.addColorStop(1, 'rgba(8, 38, 16, 0.94)');
-    } else if (sh.kind === 'dust') {
-      grad.addColorStop(0, 'rgba(220, 255, 232, 0.9)');
-      grad.addColorStop(1, 'rgba(130, 215, 155, 0.78)');
-    } else {
-      grad.addColorStop(0, 'rgba(18, 88, 36, 0.84)');
-      grad.addColorStop(0.5, 'rgba(42, 145, 66, 0.72)');
-      grad.addColorStop(1, 'rgba(12, 62, 24, 0.88)');
-    }
-    c.fillStyle = grad;
-    c.fill();
-
-    // Тёмный преломляющий край
-    c.strokeStyle = 'rgba(6, 30, 12, 0.85)';
-    c.lineWidth = 1.4;
-    c.stroke();
-
-    // Яркая бело-мятная бликующая грань
-    c.beginPath();
-    c.moveTo(sh.pts[0].x, sh.pts[0].y);
-    c.lineTo(sh.pts[1].x, sh.pts[1].y);
-    c.strokeStyle = glint > 0.3 ? '#ffffff' : 'rgba(195, 252, 215, 0.82)';
-    c.lineWidth = glint > 0.3 ? 2.4 : 1.3;
-    c.stroke();
-
-    if (glint > 0.25) {
-      c.fillStyle = `rgba(240, 255, 246, ${glint * 0.75})`;
-      c.fill();
+    c.scale(1, sy);
+    const aspect = sp.w / Math.max(1, sp.h);
+    const dw = aspect >= 1 ? sh.size : sh.size * aspect;
+    const dh = aspect >= 1 ? sh.size / aspect : sh.size;
+    c.drawImage(sp.canvas, -dw * 0.5, -dh * 0.5, dw, dh);
+    if (glint > 0.32) {
+      c.globalCompositeOperation = 'lighter';
+      c.fillStyle = `rgba(230,255,240,${glint * 0.65})`;
+      c.beginPath(); c.ellipse(0, 0, dw * 0.35, dh * 0.2, 0.3, 0, Math.PI * 2); c.fill();
     }
     c.restore();
   }
 
-  function drawBottleScene(c, time) {
-    // 1. Следы на заборе
-    drawFenceMarks(c, time);
-
-    // 2. Осевшие осколки
-    for (let i = 0; i < settledShards.length; i++) drawGlassShard(c, settledShards[i], true, time);
-
-    // 3. Летящие осколки
-    for (let i = 0; i < flyingShards.length; i++) drawGlassShard(c, flyingShards[i], false, time);
-
-    // 4. Облака пыли
-    for (let i = 0; i < dustClouds.length; i++) {
-      const p = dustClouds[i];
-      c.fillStyle = `rgba(225, 222, 212, ${Math.max(0, p.life * 0.7)})`;
-      c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+  // --- 8. AMBIENT INSECTS ---
+  const insects = [];
+  function initInsects() {
+    insects.length = 0;
+    for (let i = 0; i < 6; i++) {
+      insects.push({
+        butterfly: i < 2, x: Math.random() * viewW, y: 260 + Math.random() * 540,
+        vx: (Math.random() - 0.5) * 80, vy: (Math.random() - 0.5) * 40,
+        phase: Math.random() * Math.PI * 2, color: i === 0 ? '#f6e7a8' : '#e8c47a',
+        size: i < 2 ? 10 : 2.5
+      });
     }
+  }
 
-    // 5. Летящие бутылки
-    if (assets.bottle) {
-      const bA = assets.bottle;
-      for (let i = 0; i < flyingBottles.length; i++) {
-        const b = flyingBottles[i];
-        const x = b.startX + (b.targetX - b.startX) * b.t;
-        const y = b.startY + (b.targetY - b.startY) * b.t - Math.sin(b.t * Math.PI) * b.arcH;
-        const sc = 1.0 - b.t * 0.56;
-        const bh = 310 * sc;
-        const bw = bh * (bA.w / Math.max(1, bA.h));
-        c.save();
-        c.translate(x, y);
-        c.rotate(b.rot);
-        c.drawImage(bA.canvas, -bw * 0.5, -bh * 0.5, bw, bh);
-        c.restore();
+  function updateDrawInsects(c, dt, time) {
+    if (!insectsEnabled) return;
+    for (const ins of insects) {
+      ins.vx += (Math.random() - 0.5) * (ins.butterfly ? 140 : 300) * dt;
+      ins.vy += (Math.random() - 0.5) * (ins.butterfly ? 100 : 220) * dt;
+      const spd = Math.hypot(ins.vx, ins.vy), maxS = ins.butterfly ? 85 : 140;
+      if (spd > maxS) { ins.vx = (ins.vx / spd) * maxS; ins.vy = (ins.vy / spd) * maxS; }
+      ins.x += ins.vx * dt; ins.y += ins.vy * dt + Math.sin(time * 5 + ins.phase) * 0.5;
+      if (ins.x < -25) ins.x = viewW + 20; if (ins.x > viewW + 25) ins.x = -20;
+      if (ins.y < 140) { ins.y = 140; ins.vy = Math.abs(ins.vy); }
+      if (ins.y > VIRTUAL_H - 130) { ins.y = VIRTUAL_H - 130; ins.vy = -Math.abs(ins.vy); }
+      c.save(); c.translate(ins.x, ins.y);
+      if (ins.butterfly) {
+        const flap = Math.abs(Math.sin(time * 13 + ins.phase));
+        c.fillStyle = ins.color; c.globalAlpha = 0.88;
+        c.beginPath(); c.ellipse(-ins.size * 0.45, -2, ins.size * 0.65 * flap, ins.size * 0.52, -0.35, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(ins.size * 0.45, -2, ins.size * 0.65 * flap, ins.size * 0.52, 0.35, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#3b3228'; c.fillRect(-1, -ins.size * 0.45, 2, ins.size * 0.9);
+      } else {
+        c.fillStyle = 'rgba(28,30,24,0.62)';
+        c.beginPath(); c.arc(0, 0, ins.size, 0, Math.PI * 2); c.fill();
       }
-    }
-
-    // 6. Рука с бутылкой (или пустая рука при отдаче/перезарядке)
-    let holdAsset = assets.handBottle;
-    let yOffset = Math.sin(time * 2.0) * 6;
-    if (bottleHand.state === 'recoil') {
-      holdAsset = assets.hand;
-      const p = Math.min(1, bottleHand.timer / 0.24);
-      yOffset = -35 * Math.sin(p * Math.PI) + p * 210;
-    } else if (bottleHand.state === 'reloading') {
-      holdAsset = assets.handBottle;
-      const p = Math.min(1, bottleHand.timer / 0.28);
-      yOffset = (1 - p) * 260;
-    }
-
-    if (holdAsset) {
-      const drawH = 420;
-      const drawW = drawH * (holdAsset.w / Math.max(1, holdAsset.h));
-      const hx = viewW * 0.62 + bottleHand.aimOffsetX;
-      const hy = VIRTUAL_H - 125 + yOffset;
-      c.save();
-      c.translate(hx, hy);
-      c.shadowColor = 'rgba(0,0,0,0.45)';
-      c.shadowBlur = 18;
-      c.shadowOffsetY = 10;
-      c.drawImage(holdAsset.canvas, -drawW * 0.5, -drawH * 0.52, drawW, drawH);
       c.restore();
     }
   }
 
-  // ==========================================================================
-  // 8. ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ, КНОПКИ И ВВОД
-  // ==========================================================================
+  // --- 9. UI EVENTS & POINTER INPUT ---
   function setMode(mode) {
     currentMode = mode;
-    modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+    modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
     canvas.classList.toggle('hide-cursor', mode !== 'bottle');
     canvas.classList.toggle('bottle-cursor', mode === 'bottle');
-
     if (mode === 'nettle') {
       actionBtn.textContent = 'Отрастить всё';
       hintText.textContent = 'Зажми и води палкой';
     } else if (mode === 'grass') {
       actionBtn.textContent = 'Сбросить';
-      hintText.textContent = 'Зажми и гладь траву';
+      hintText.textContent = 'Проведи рукой по траве';
     } else {
-      actionBtn.textContent = 'Убрать осколки';
-      hintText.textContent = 'Тапни или швырни в забор';
+      actionBtn.textContent = 'Убрать следы';
+      hintText.textContent = 'Тапни по забору или свайпни вверх';
     }
     updateScoreHUD();
     hapticSelect();
   }
 
-  modeBtns.forEach((b) => {
-    b.addEventListener('click', (e) => {
-      e.stopPropagation();
-      ensureAudio();
-      setMode(b.dataset.mode);
-    });
-  });
-
-  actionBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    ensureAudio();
-    if (currentMode === 'nettle') {
-      initNettlePlants();
-    } else if (currentMode === 'grass') {
-      stats.grassSeconds = 0;
-      stats.grassTouches = 0;
-      grassMotes = [];
-      initGrassClumps();
-      updateScoreHUD();
-    } else {
-      fenceMarks = [];
-      flyingBottles = [];
-      flyingShards = [];
-      settledShards = [];
-      dustClouds = [];
-      updateScoreHUD();
-    }
+  modeBtns.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); ensureAudio(); setMode(b.dataset.mode); }));
+  actionBtn.addEventListener('click', e => {
+    e.stopPropagation(); ensureAudio();
+    if (currentMode === 'nettle') initNettlePlants();
+    else if (currentMode === 'grass') { stats.grassTouches = 0; grassMotes = []; initGrassClumps(); updateScoreHUD(); }
+    else { fenceMarks = []; flyingBottles = []; flyingShards = []; settledShards = []; dustClouds = []; updateScoreHUD(); }
     hapticNotify('success');
   });
-
-  insectsBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    insectsEnabled = !insectsEnabled;
+  insectsBtn.addEventListener('click', e => {
+    e.stopPropagation(); insectsEnabled = !insectsEnabled;
     insectsBtn.textContent = insectsEnabled ? 'Насекомые: вкл' : 'Насекомые: выкл';
     insectsBtn.classList.toggle('btn-muted', !insectsEnabled);
-    if (insectsEnabled) ensureAudio();
-    updateMixGains();
   });
-
-  yardBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    yardEnabled = !yardEnabled;
+  yardBtn.addEventListener('click', e => {
+    e.stopPropagation(); yardEnabled = !yardEnabled;
     yardBtn.textContent = yardEnabled ? 'Двор: вкл' : 'Двор: выкл';
     yardBtn.classList.toggle('btn-muted', !yardEnabled);
     if (yardEnabled) ensureAudio();
     updateMixGains();
   });
-
-  soundBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    soundEnabled = !soundEnabled;
+  soundBtn.addEventListener('click', e => {
+    e.stopPropagation(); soundEnabled = !soundEnabled;
     soundBtn.textContent = soundEnabled ? 'Звук: вкл' : 'Звук: выкл';
     soundBtn.classList.toggle('btn-muted', !soundEnabled);
     if (soundEnabled) ensureAudio();
     updateMixGains();
   });
 
-  function clientToVirtual(clientX, clientY) {
-    const rect = canvas.getBoundingClientRect();
-    return {
-      x: ((clientX - rect.left) / rect.width) * viewW,
-      y: ((clientY - rect.top) / rect.height) * VIRTUAL_H
-    };
+  function clientToVirtual(cx, cy) {
+    const r = canvas.getBoundingClientRect();
+    return { x: ((cx - r.left) / r.width) * viewW, y: ((cy - r.top) / r.height) * VIRTUAL_H };
   }
 
   let lastMoveTs = performance.now();
-
-  canvas.addEventListener('pointerdown', (e) => {
+  canvas.addEventListener('pointerdown', e => {
     ensureAudio();
-    canvas.setPointerCapture(e.pointerId);
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     const pt = clientToVirtual(e.clientX, e.clientY);
     lastMoveTs = performance.now();
-
     if (currentMode === 'nettle') {
       stick.down = true; stick.visible = true; stick.idleFade = 1;
-      stick.prevX = pt.x - 65; stick.prevY = pt.y + 30;
-      stick.x = pt.x; stick.y = pt.y;
-      processStickSwing(stick.prevX, stick.prevY, stick.x + 55, stick.y - 24, 0.045);
+      stick.prevX = pt.x - 60; stick.prevY = pt.y + 28; stick.x = pt.x; stick.y = pt.y;
+      processStickSwing(stick.prevX, stick.prevY, stick.x + 50, stick.y - 22, 0.045);
     } else if (currentMode === 'grass') {
-      handState.down = true; handState.visible = true; handState.idleFade = 1;
-      handState.x = pt.x; handState.y = pt.y;
-      handState.targetX = pt.x; handState.targetY = pt.y;
-      stats.grassTouches++;
-      updateScoreHUD();
-      playPalmPat((pt.x / Math.max(1, viewW)) * 2 - 1);
-      interactGrass(pt.x, pt.y, 0, 0, 260, 0.016);
+      hand.down = true; hand.visible = true; hand.fade = 1;
+      hand.x = hand.tx = pt.x; hand.y = hand.ty = pt.y;
+      interactGrass(pt.x, pt.y, 0, 260);
     } else {
       bottleSwipeStart = { x: pt.x, y: pt.y };
       bottleHand.targetAimX = Math.max(-180, Math.min(180, (pt.x - viewW * 0.5) * 0.28));
     }
   });
 
-  canvas.addEventListener('pointermove', (e) => {
+  canvas.addEventListener('pointermove', e => {
     const pt = clientToVirtual(e.clientX, e.clientY);
-    const isMouse = e.pointerType === 'mouse';
-    const now = performance.now();
-    const dt = Math.max(0.008, (now - lastMoveTs) * 0.001);
+    const now = performance.now(), dt = Math.max(0.008, (now - lastMoveTs) * 0.001);
     lastMoveTs = now;
-
     if (currentMode === 'nettle') {
       if (!stick.down) {
-        if (isMouse) {
-          stick.visible = true; stick.idleFade = 1;
-          stick.x = pt.x; stick.y = pt.y; stick.prevX = pt.x; stick.prevY = pt.y;
-        }
+        if (e.pointerType === 'mouse') { stick.visible = true; stick.idleFade = 1; stick.x = stick.prevX = pt.x; stick.y = stick.prevY = pt.y; }
         return;
       }
-      stick.prevX = stick.x; stick.prevY = stick.y;
-      stick.x = pt.x; stick.y = pt.y;
+      stick.prevX = stick.x; stick.prevY = stick.y; stick.x = pt.x; stick.y = pt.y;
       stick.visible = true; stick.idleFade = 1;
-      if (Math.hypot(stick.x - stick.prevX, stick.y - stick.prevY) > 3) {
-        processStickSwing(stick.prevX, stick.prevY, stick.x, stick.y, dt);
-      }
+      if (Math.hypot(stick.x - stick.prevX, stick.y - stick.prevY) > 3) processStickSwing(stick.prevX, stick.prevY, stick.x, stick.y, dt);
     } else if (currentMode === 'grass') {
-      if (!handState.down) {
-        if (isMouse) {
-          handState.visible = true; handState.idleFade = 1;
-          handState.targetX = pt.x; handState.targetY = pt.y;
-        }
+      if (!hand.down) {
+        if (e.pointerType === 'mouse') { hand.visible = true; hand.fade = 1; hand.tx = pt.x; hand.ty = pt.y; }
         return;
       }
-      handState.vx = (pt.x - handState.targetX) / dt;
-      handState.vy = (pt.y - handState.targetY) / dt;
-      handState.targetX = pt.x; handState.targetY = pt.y;
-      handState.visible = true; handState.idleFade = 1;
+      hand.vx = (pt.x - hand.tx) / dt; hand.vy = (pt.y - hand.ty) / dt;
+      hand.tx = pt.x; hand.ty = pt.y; hand.visible = true; hand.fade = 1;
     } else {
       bottleHand.targetAimX = Math.max(-180, Math.min(180, (pt.x - viewW * 0.5) * 0.28));
     }
   });
 
   function onPointerUp(e) {
-    if (currentMode === 'grass' && handState.down) {
-      playPalmLift((handState.x / Math.max(1, viewW)) * 2 - 1);
-    }
-    stick.down = false;
-    handState.down = false;
-
+    stick.down = false; hand.down = false;
     if (currentMode === 'bottle' && bottleSwipeStart) {
       const pt = clientToVirtual(e.clientX, e.clientY);
       const dx = pt.x - bottleSwipeStart.x, dy = pt.y - bottleSwipeStart.y;
@@ -3243,172 +1457,241 @@
       bottleSwipeStart = null;
     }
   }
-
   canvas.addEventListener('pointerup', onPointerUp);
-  canvas.addEventListener('pointercancel', () => {
-    stick.down = false; handState.down = false; bottleSwipeStart = null;
-  });
+  canvas.addEventListener('pointercancel', () => { stick.down = false; hand.down = false; bottleSwipeStart = null; });
 
-  // ==========================================================================
-  // 9. РЕСАЙЗ И ГЛАВНЫЙ ЦИКЛ РЕНДЕРА
-  // ==========================================================================
+  // --- 10. RESIZE & MAIN RENDER LOOP ---
   function resize() {
-    cssW = window.innerWidth;
-    cssH = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
-
-    const newViewW = VIRTUAL_H * (cssW / Math.max(1, cssH));
-    const widthChanged = Math.abs(newViewW - viewW) > 120;
-    viewW = newViewW;
-    stick.length = Math.max(410, Math.min(500, viewW * 0.42 + 210));
+    const cw = window.innerWidth, ch = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    const newW = VIRTUAL_H * (cw / Math.max(1, ch));
+    const changed = Math.abs(newW - viewW) > 120;
+    viewW = newW;
+    stick.length = Math.max(400, Math.min(500, viewW * 0.42 + 200));
     updateBgRect();
-
-    if (plants.length === 0 || widthChanged) {
+    if (plants.length === 0 || changed) {
       initNettlePlants();
       initGrassClumps();
+      initInsects();
     }
   }
   window.addEventListener('resize', resize);
 
   let lastFrame = performance.now();
-
   function render(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) * 0.001));
     lastFrame = now;
     const t = now * 0.001;
 
-    if (recentCutEnergy > 0) {
-      recentCutEnergy *= Math.exp(-dt / 0.45);
-      if (recentCutEnergy < 0.05) recentCutEnergy = 0;
-    }
-
     ctx.save();
     const scale = canvas.height / VIRTUAL_H;
     ctx.scale(scale, scale);
 
-    if (shakeCooldown > 0) shakeCooldown -= dt;
     if (shakeTime > 0) {
       shakeTime = Math.max(0, shakeTime - dt);
-      const amp = shakeAmp * (shakeTime / Math.max(0.01, SHAKE_DURATION));
+      const amp = shakeAmp * (shakeTime / 0.085);
       ctx.translate((Math.random() - 0.5) * amp * 2, (Math.random() - 0.5) * amp * 2);
     }
 
-    // Фон ПО-2
     const bgImg = assets.bg || assets.bgProc;
-    if (bgImg) {
-      ctx.drawImage(bgImg, bgRect.dx, bgRect.dy, bgRect.dw, bgRect.dh);
-    } else {
-      ctx.fillStyle = '#1b1f1b';
-      ctx.fillRect(0, 0, viewW, VIRTUAL_H);
+    if (bgImg) ctx.drawImage(bgImg, bgRect.dx, bgRect.dy, bgRect.dw, bgRect.dh);
+    else { ctx.fillStyle = '#1b1f1b'; ctx.fillRect(0, 0, viewW, VIRTUAL_H); }
+
+    // Persistent bottle impact marks & drips on the concrete fence across ALL modes
+    for (const m of fenceMarks) {
+      ctx.save(); ctx.translate(m.x, m.y);
+      const sg = ctx.createRadialGradient(0, 0, 4, 0, 0, 52);
+      sg.addColorStop(0, 'rgba(18,26,16,0.44)'); sg.addColorStop(1, 'rgba(18,26,16,0)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.fill();
+      for (const d of m.drips) {
+        if (d.len < d.maxLen) d.len = Math.min(d.maxLen, d.len + d.speed * dt);
+        ctx.strokeStyle = 'rgba(20,28,18,0.3)'; ctx.lineWidth = d.w; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(d.ox, d.oy); ctx.lineTo(d.ox, d.oy + d.len); ctx.stroke();
+      }
+      const cr = assets.cracks[m.crackIdx] || assets.cracks[0];
+      if (cr) {
+        const sz = 118 * m.scale, asp = cr.w / Math.max(1, cr.h);
+        const dw = asp >= 1 ? sz : sz * asp, dh = asp >= 1 ? sz / asp : sz;
+        ctx.rotate(m.rot); ctx.scale(m.flip, 1); ctx.globalAlpha = 0.88;
+        ctx.drawImage(cr.canvas, -dw * 0.5, -dh * 0.5, dw, dh);
+      }
+      ctx.restore();
     }
 
     if (currentMode === 'nettle') {
-      updateGrassRustleAudio(0);
-      for (let i = 0; i < plants.length; i++) {
-        plants[i].update(dt);
-        plants[i].draw(ctx, t);
-      }
-
+      updateGrassAudio(0);
+      for (const pl of plants) { pl.update(dt); pl.draw(ctx, t); }
       for (let i = cutPieces.length - 1; i >= 0; i--) {
         const p = cutPieces[i];
-        p.age += dt; p.life -= dt;
-        p.x += p.vx * dt; p.y += p.vy * dt;
-        p.vy += 1260 * dt; p.vx *= 0.992; p.angle += p.vAngle * dt;
-        if (p.life <= 0 || p.y > VIRTUAL_H + 180) { cutPieces.splice(i, 1); continue; }
-        ctx.save();
-        ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-        ctx.globalAlpha = p.life < 0.35 ? Math.max(0, p.life / 0.35) : 1;
+        p.age += dt; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 1260 * dt; p.angle += p.vAngle * dt;
+        if (p.life <= 0 || p.y > VIRTUAL_H + 160) { cutPieces.splice(i, 1); continue; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
+        ctx.globalAlpha = Math.min(1, p.life / 0.35);
         ctx.beginPath(); ctx.moveTo(p.poly[0].x, p.poly[0].y);
         for (let k = 1; k < p.poly.length; k++) ctx.lineTo(p.poly[k].x, p.poly[k].y);
-        ctx.closePath(); ctx.clip();
-        ctx.scale(p.flip, 1);
+        ctx.closePath(); ctx.clip(); ctx.scale(p.flip, 1);
         ctx.drawImage(p.img, -p.cxImg * p.drawW, -p.cyImg * p.drawH, p.drawW, p.drawH);
         ctx.restore();
       }
-
       for (let i = leafParticles.length - 1; i >= 0; i--) {
-        const p = leafParticles[i];
-        p.life -= dt;
+        const p = leafParticles[i]; p.life -= dt;
         if (p.life <= 0) { leafParticles.splice(i, 1); continue; }
-        p.x += p.vx * dt; p.y += p.vy * dt;
-        p.vy += p.gravity * dt; p.angle += p.vAngle * dt;
-        ctx.save();
-        ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-        ctx.globalAlpha = Math.min(1, p.life / 0.28);
-        ctx.fillStyle = p.color;
-        if (p.isDrop) {
-          ctx.beginPath(); ctx.arc(0, 0, p.h * 0.45, 0, Math.PI * 2); ctx.fill();
-        } else {
-          ctx.beginPath();
-          ctx.moveTo(-p.w * 0.6, 0); ctx.lineTo(0, -p.h * 0.55);
-          ctx.lineTo(p.w * 0.6, 0); ctx.lineTo(0, p.h * 0.45);
-          ctx.closePath(); ctx.fill();
-        }
-        ctx.restore();
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.angle += p.vAngle * dt;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
+        ctx.globalAlpha = Math.min(1, p.life / 0.25); ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size * 0.5, -p.size * 0.25, p.size, p.size * 0.5); ctx.restore();
       }
-
       for (let i = swingTrail.length - 1; i >= 0; i--) {
-        const tr = swingTrail[i];
-        tr.life -= dt;
+        const tr = swingTrail[i]; tr.life -= dt;
         if (tr.life <= 0) { swingTrail.splice(i, 1); continue; }
-        ctx.save();
-        ctx.strokeStyle = `rgba(240, 248, 235, ${(tr.life / tr.maxLife) * 0.19})`;
-        ctx.lineWidth = tr.w * (tr.life / tr.maxLife);
-        ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(tr.x1, tr.y1); ctx.lineTo(tr.x2, tr.y2); ctx.stroke();
-        ctx.restore();
+        ctx.save(); ctx.strokeStyle = `rgba(240,248,235,${(tr.life / tr.maxLife) * 0.2})`;
+        ctx.lineWidth = tr.w * (tr.life / tr.maxLife); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(tr.x1, tr.y1); ctx.lineTo(tr.x2, tr.y2); ctx.stroke(); ctx.restore();
       }
-
       if (assets.stick && stick.visible) {
         if (!stick.down) stick.idleFade = Math.max(0.28, stick.idleFade - dt * 0.9);
-        const sA = assets.stick, sH = stick.length, sW = sH * (sA.w / Math.max(1, sA.h));
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, stick.idleFade);
-        ctx.translate(stick.x, stick.y);
-        ctx.rotate(FIXED_STICK_ANGLE);
+        const sH = stick.length, sW = sH * (assets.stick.w / Math.max(1, assets.stick.h));
+        ctx.save(); ctx.globalAlpha = Math.min(1, stick.idleFade);
+        ctx.translate(stick.x, stick.y); ctx.rotate(FIXED_STICK_ANGLE);
         ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 8;
-        ctx.drawImage(sA.canvas, -sW * 0.5, -sH * 0.36, sW, sH);
-        ctx.restore();
+        ctx.drawImage(assets.stick.canvas, -sW * 0.5, -sH * 0.36, sW, sH); ctx.restore();
       }
     } else if (currentMode === 'grass') {
-      updateGrassAndHand(dt);
-      drawGrassLayer(ctx, t);
+      hand.x += (hand.tx - hand.x) * Math.min(1, dt * 20);
+      hand.y += (hand.ty - hand.y) * Math.min(1, dt * 20);
+      hand.press += ((hand.down ? 12 : 0) - hand.press) * Math.min(1, dt * 15);
+      hand.tilt += (Math.max(-0.22, Math.min(0.22, hand.vx * 0.00018)) - hand.tilt) * Math.min(1, dt * 12);
+      if (hand.down) interactGrass(hand.x, hand.y, hand.vx, Math.hypot(hand.vx, hand.vy));
+      hand.vx *= Math.exp(-dt * 12); hand.vy *= Math.exp(-dt * 12);
+      grassRustle *= Math.exp(-dt * 6);
+      updateGrassAudio(grassRustle);
+
+      ctx.save(); clipAboveCurb(ctx);
+      for (const cl of grassClumps) { cl.update(dt); cl.draw(ctx, t); }
+      ctx.restore();
+
+      for (let i = grassMotes.length - 1; i >= 0; i--) {
+        const m = grassMotes[i]; m.life -= dt;
+        if (m.life <= 0) { grassMotes.splice(i, 1); continue; }
+        m.x += m.vx * dt; m.y += m.vy * dt;
+        ctx.fillStyle = `rgba(240,248,200,${Math.min(1, m.life)})`;
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+      }
+      if (assets.hand && hand.visible) {
+        if (!hand.down) hand.fade = Math.max(0.28, hand.fade - dt * 0.8);
+        const dH = 340, dW = dH * (assets.hand.w / Math.max(1, assets.hand.h));
+        const sc = 1 - (hand.press / 12) * 0.05;
+        ctx.save(); ctx.globalAlpha = Math.min(1, hand.fade);
+        ctx.translate(hand.x, hand.y + hand.press); ctx.rotate(hand.tilt); ctx.scale(sc, sc);
+        ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 8;
+        ctx.drawImage(assets.hand.canvas, -dW * 0.48, -dH * 0.25, dW, dH); ctx.restore();
+      }
     } else {
-      // В режиме «Бутылки» трава остаётся вдоль низа забора и колышется на ветру
-      updateGrassAndHand(dt);
-      updateBottleScene(dt);
-      drawGrassLayer(ctx, t);
-      drawBottleScene(ctx, t);
+      updateGrassAudio(0);
+      // Grass gently sways at base
+      ctx.save(); clipAboveCurb(ctx);
+      for (const cl of grassClumps) { cl.update(dt); cl.draw(ctx, t); }
+      ctx.restore();
+
+      // Settled & flying shards
+      for (const sh of settledShards) drawShard(ctx, sh, true, t);
+      let shardChanged = false;
+      for (let i = flyingShards.length - 1; i >= 0; i--) {
+        const sh = flyingShards[i];
+        sh.vy += 1500 * dt; sh.vx *= 0.992; sh.x += sh.vx * dt; sh.y += sh.vy * dt;
+        sh.rot += sh.vRot * dt; sh.tumble += sh.vTumble * dt;
+        if (sh.y >= sh.floorY) {
+          sh.y = sh.floorY;
+          const imp = Math.abs(sh.vy);
+          if (imp > 130 && sh.bounces < 2) {
+            sh.vy = -imp * 0.32; sh.vx *= 0.56; sh.bounces++;
+            playGlassClink(imp);
+          } else {
+            settledShards.push(sh);
+            if (settledShards.length > 300) settledShards.shift();
+            flyingShards.splice(i, 1); shardChanged = true; continue;
+          }
+        }
+        drawShard(ctx, sh, false, t);
+      }
+      if (shardChanged) updateScoreHUD();
+
+      // Dust clouds
+      for (let i = dustClouds.length - 1; i >= 0; i--) {
+        const p = dustClouds[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 24; p.life -= dt;
+        if (p.life <= 0) { dustClouds.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(225,222,212,${p.life * 0.65})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Flying bottles
+      for (let i = flyingBottles.length - 1; i >= 0; i--) {
+        const b = flyingBottles[i]; b.t += dt / b.dur; b.rot += b.vRot * dt;
+        if (b.t >= 1) { smashBottleAt(b.tx, b.ty); flyingBottles.splice(i, 1); continue; }
+        const bx = b.sx + (b.tx - b.sx) * b.t, by = b.sy + (b.ty - b.sy) * b.t - Math.sin(b.t * Math.PI) * b.arcH;
+        const bh = 300 * (1 - b.t * 0.55), bw = bh * (assets.bottle.w / Math.max(1, assets.bottle.h));
+        ctx.save(); ctx.translate(bx, by); ctx.rotate(b.rot);
+        ctx.drawImage(assets.bottle.canvas, -bw * 0.5, -bh * 0.5, bw, bh); ctx.restore();
+      }
+
+      // Bottle hand idle / recoil / reload
+      bottleHand.aimX += (bottleHand.targetAimX - bottleHand.aimX) * Math.min(1, dt * 10);
+      let hold = assets.handBottle, yOff = Math.sin(t * 2) * 6;
+      if (bottleHand.state === 'recoil') {
+        bottleHand.timer += dt; hold = assets.hand;
+        const p = Math.min(1, bottleHand.timer / 0.22);
+        yOff = -30 * Math.sin(p * Math.PI) + p * 200;
+        if (bottleHand.timer > 0.22) { bottleHand.state = 'reloading'; bottleHand.timer = 0; }
+      } else if (bottleHand.state === 'reloading') {
+        bottleHand.timer += dt;
+        yOff = (1 - Math.min(1, bottleHand.timer / 0.26)) * 240;
+        if (bottleHand.timer > 0.26) bottleHand.state = 'ready';
+      }
+      if (hold) {
+        const dh = 400, dw = dh * (hold.w / Math.max(1, hold.h));
+        ctx.save(); ctx.translate(viewW * 0.64 + bottleHand.aimX, VIRTUAL_H - 120 + yOff);
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 8;
+        ctx.drawImage(hold.canvas, -dw * 0.5, -dh * 0.52, dw, dh); ctx.restore();
+      }
     }
 
+    updateDrawInsects(ctx, dt, t);
     ctx.restore();
     requestAnimationFrame(render);
   }
 
-  // ==========================================================================
-  // 10. СТАРТ ПРИЛОЖЕНИЯ
-  // ==========================================================================
-  window.onload = function () {
+  // --- 11. STARTUP ---
+  let started = false;
+  function startApp() {
+    if (started) return;
+    started = true;
     initProceduralFallbacks();
     resize();
     setMode('nettle');
 
-    // Автоподгрузка локальных ассетов (при хостинге на GitHub Pages)
-    tryLoadImage('bg', './bg.jpg');
-    tryLoadImage('nettle1', './nettle1.png');
-    tryLoadImage('nettle2', './nettle2.png');
-    tryLoadImage('stick', './stick.png');
-    tryLoadImage('grass1', './grass1.png');
-    tryLoadImage('grass2', './grass2.png');
-    tryLoadImage('hand', './hand.png');
-    tryLoadImage('handBottle', './hand_bottle.png');
-    tryLoadImage('bottle', './bottle.png');
+    loadImg('./bg.jpg', img => { assets.bg = img; updateBgRect(); initGrassClumps(); }, './bg (1).jpg');
+    loadImg('./nettle1.png', img => { assets.nettle1 = processSprite(img, { cropBottom: 0.11 }); initNettlePlants(); });
+    loadImg('./nettle2.png', img => { assets.nettle2 = processSprite(img); initNettlePlants(); });
+    loadImg('./stick.png', img => { assets.stick = processSprite(img); });
+    loadImg('./grass1.png', img => { assets.grass1 = processSprite(img); initGrassClumps(); });
+    loadImg('./grass2.png', img => { assets.grass2 = processSprite(img); initGrassClumps(); });
+    loadImg('./hand.png', img => { assets.hand = processSprite(img, { isSkin: true }); });
+    loadImg('./hand_bottle.png', img => { assets.handBottle = processSprite(img, { isSkin: true }); });
+    loadImg('./bottle.png', img => { assets.bottle = processSprite(img); });
+    for (let i = 0; i < 5; i++) {
+      const idx = i;
+      loadImg(`./crack${idx + 1}.png`, img => { assets.cracks[idx] = processSprite(img, { maxDim: 420 }); });
+      loadImg(`./shard${idx + 1}.png`, img => { assets.shards[idx] = processSprite(img, { maxDim: 260 }); });
+    }
 
     lastFrame = performance.now();
     requestAnimationFrame(render);
-  };
+  }
+
+  window.onload = startApp;
+  if (document.readyState === 'complete' || document.readyState === 'interactive') startApp();
 })();
 </script>
 </body>
