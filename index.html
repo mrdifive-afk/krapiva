@@ -256,8 +256,8 @@
   const DIRT_TOP_FRAC = 0.763;
   const CURB_LEFT_FRAC = 0.944;
   const CURB_RIGHT_FRAC = 0.927;
-  const FENCE_TOP_Y = 165;
-  const FENCE_BOTTOM_Y = 768;
+  const FENCE_TOP_FRAC = 165 / 1080;
+  const FENCE_BOTTOM_FRAC = 768 / 1080;
 
   let viewW = 1920;
   let currentMode = 'nettle';
@@ -266,8 +266,62 @@
   let insectsEnabled = true;
 
   const stats = { hits: 0, chunks: 0, grassTouches: 0, bottles: 0 };
+  const STORAGE_KEY = 'yard_game_state_v1';
+  let saveTimer = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved && typeof saved === 'object') {
+        if (saved.stats) {
+          stats.hits = Number(saved.stats.hits) || 0;
+          stats.chunks = Number(saved.stats.chunks) || 0;
+          stats.grassTouches = Number(saved.stats.grassTouches) || 0;
+          stats.bottles = Number(saved.stats.bottles) || 0;
+        }
+        if (typeof saved.soundEnabled === 'boolean') soundEnabled = saved.soundEnabled;
+        if (typeof saved.yardEnabled === 'boolean') yardEnabled = saved.yardEnabled;
+        if (typeof saved.insectsEnabled === 'boolean') insectsEnabled = saved.insectsEnabled;
+        if (saved.currentMode === 'nettle' || saved.currentMode === 'grass' || saved.currentMode === 'bottle') {
+          currentMode = saved.currentMode;
+        }
+      }
+    } catch (_) {}
+  }
+
+  function saveStateNow() {
+    saveTimer = null;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        stats, soundEnabled, yardEnabled, insectsEnabled, currentMode
+      }));
+    } catch (_) {}
+  }
+
+  function scheduleSaveState() {
+    if (saveTimer) return;
+    saveTimer = setTimeout(saveStateNow, 400);
+  }
+
+  function syncToggleButtons() {
+    insectsBtn.textContent = insectsEnabled ? 'Насекомые: вкл' : 'Насекомые: выкл';
+    insectsBtn.classList.toggle('btn-muted', !insectsEnabled);
+    yardBtn.textContent = yardEnabled ? 'Двор: вкл' : 'Двор: выкл';
+    yardBtn.classList.toggle('btn-muted', !yardEnabled);
+    soundBtn.textContent = soundEnabled ? 'Звук: вкл' : 'Звук: выкл';
+    soundBtn.classList.toggle('btn-muted', !soundEnabled);
+  }
+
   const bgRect = { dx: 0, dy: 0, dw: 1920, dh: 1080 };
-  let shakeTime = 0, shakeAmp = 0;
+  let shakeTime = 0, shakeDur = 0.085, shakeAmp = 0;
+
+  function triggerShake(dur, amp) {
+    shakeTime = dur;
+    shakeDur = dur;
+    shakeAmp = amp;
+  }
 
   function updateBgRect() {
     const img = assets.bg || assets.bgProc;
@@ -289,6 +343,8 @@
     }
   }
 
+  function getFenceTopY() { return bgRect.dy + bgRect.dh * FENCE_TOP_FRAC; }
+  function getFenceBottomY() { return bgRect.dy + bgRect.dh * FENCE_BOTTOM_FRAC; }
   function getDirtTopY() { return bgRect.dy + bgRect.dh * DIRT_TOP_FRAC; }
   function getCurbBackY(x) {
     const u = Math.max(0, Math.min(1, (x - bgRect.dx) / Math.max(1, bgRect.dw)));
@@ -320,12 +376,12 @@
     }
   }
 
-  // --- 3. WEB AUDIO API (SYNTHESIS + OPTIONAL MP3) ---
+  // --- 3. WEB AUDIO API (NATURAL SYNTHESIS + OPTIONAL MP3) ---
   let audioCtx = null, sfxGain = null, yardGain = null, yardSynthGain = null, yardFileGain = null;
-  let grassLayerGain = null, grassSynthGain = null, grassFileGain = null, grassLp = null;
+  let grassLayerGain = null, grassSynthGain = null, grassFileGain = null, grassLp = null, grassTipGain = null;
   let whiteBuf = null, pinkBuf = null, brownBuf = null;
-  let smashFileBuf = null, yardStarted = false, audioFilesChecked = false, usingYardMp3 = false;
-  let lastWhooshAt = 0, lastTearAt = 0, lastClinkAt = 0;
+  let smashFileBuf = null, yardStarted = false, usingYardMp3 = false;
+  let lastWhooshAt = 0, lastTearAt = 0, lastClinkAt = 0, lastGrassFlickAt = 0;
 
   function makeNoiseBuffer(ac, seconds, type) {
     const len = Math.floor(ac.sampleRate * seconds);
@@ -378,7 +434,7 @@
         pinkBuf = makeNoiseBuffer(audioCtx, 4, 'pink');
         brownBuf = makeNoiseBuffer(audioCtx, 4, 'brown');
 
-        // Grass continuous rustle layer
+        // Grass continuous rustle layer (warm body + crisp dry-tip shimmer)
         grassLayerGain = audioCtx.createGain();
         grassLayerGain.gain.value = 0.0001;
         grassLayerGain.connect(sfxGain);
@@ -392,22 +448,25 @@
         const gSrc = audioCtx.createBufferSource();
         gSrc.buffer = pinkBuf; gSrc.loop = true;
         const gBp = audioCtx.createBiquadFilter();
-        gBp.type = 'bandpass'; gBp.frequency.value = 1100; gBp.Q.value = 0.7;
+        gBp.type = 'bandpass'; gBp.frequency.value = 820; gBp.Q.value = 0.8;
         grassLp = audioCtx.createBiquadFilter();
-        grassLp.type = 'lowpass'; grassLp.frequency.value = 1600;
+        grassLp.type = 'lowpass'; grassLp.frequency.value = 1400;
         gSrc.connect(gBp); gBp.connect(grassLp); grassLp.connect(grassSynthGain);
         gSrc.start(0);
+
+        const gTipSrc = audioCtx.createBufferSource();
+        gTipSrc.buffer = whiteBuf; gTipSrc.loop = true;
+        const gTipBp = audioCtx.createBiquadFilter();
+        gTipBp.type = 'bandpass'; gTipBp.frequency.value = 3400; gTipBp.Q.value = 1.15;
+        grassTipGain = audioCtx.createGain();
+        grassTipGain.gain.value = 0.0001;
+        gTipSrc.connect(gTipBp); gTipBp.connect(grassTipGain); grassTipGain.connect(grassSynthGain);
+        gTipSrc.start(0);
       }
       if (audioCtx.state === 'suspended' && soundEnabled && !document.hidden) {
         audioCtx.resume().catch(() => {});
       }
       if (!yardStarted) startYardAmbience();
-      if (!audioFilesChecked) {
-        audioFilesChecked = true;
-        tryLoadAudio('yard', './yard.mp3');
-        tryLoadAudio('grass', './grass.mp3');
-        tryLoadAudio('smash', './smash.mp3');
-      }
       return audioCtx;
     } catch (_) { return null; }
   }
@@ -493,49 +552,148 @@
   function playWhoosh(power) {
     if (!soundEnabled) return;
     const now = performance.now();
-    if (now - lastWhooshAt < 210) return;
+    if (now - lastWhooshAt < 185) return;
     lastWhooshAt = now;
     const ac = ensureAudio(); if (!ac) return;
-    const t0 = ac.currentTime, dur = 0.28 + power * 0.18;
+    const t0 = ac.currentTime, dur = 0.22 + power * 0.16;
+
+    // 1. Air rush body
     const src = ac.createBufferSource(); src.buffer = pinkBuf;
-    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.85;
-    bp.frequency.setValueAtTime(160, t0);
-    bp.frequency.exponentialRampToValueAtTime(480 + power * 320, t0 + dur * 0.35);
-    bp.frequency.exponentialRampToValueAtTime(110, t0 + dur);
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+    bp.frequency.setValueAtTime(175, t0);
+    bp.frequency.exponentialRampToValueAtTime(500 + power * 380, t0 + dur * 0.34);
+    bp.frequency.exponentialRampToValueAtTime(115, t0 + dur);
     const g = ac.createGain();
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.45 * power, t0 + dur * 0.3);
+    g.gain.linearRampToValueAtTime(0.36 * power, t0 + dur * 0.28);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     src.connect(bp); bp.connect(g); g.connect(sfxGain);
     src.start(t0, Math.random() * 2.5); src.stop(t0 + dur + 0.02);
+
+    // 2. Thin wooden stick whistle overtone
+    const wSrc = ac.createBufferSource(); wSrc.buffer = pinkBuf;
+    const wBp = ac.createBiquadFilter(); wBp.type = 'bandpass'; wBp.Q.value = 4.2;
+    wBp.frequency.setValueAtTime(680, t0);
+    wBp.frequency.exponentialRampToValueAtTime(1250 + power * 520, t0 + dur * 0.32);
+    wBp.frequency.exponentialRampToValueAtTime(340, t0 + dur);
+    const wG = ac.createGain();
+    wG.gain.setValueAtTime(0.0001, t0);
+    wG.gain.linearRampToValueAtTime(0.11 * power, t0 + dur * 0.26);
+    wG.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    wSrc.connect(wBp); wBp.connect(wG); wG.connect(sfxGain);
+    wSrc.start(t0, Math.random() * 2.5); wSrc.stop(t0 + dur + 0.02);
   }
 
   function playLeafTear(mass) {
     if (!soundEnabled) return;
     const now = performance.now();
-    if (now - lastTearAt < 140) return;
+    if (now - lastTearAt < 110) return;
     lastTearAt = now;
     const ac = ensureAudio(); if (!ac) return;
-    const t0 = ac.currentTime, dur = 0.2 + mass * 0.16;
+    const t0 = ac.currentTime;
+    const m = Math.max(0.15, Math.min(1, mass));
+
+    // 1. Woody stick thwack against hollow green stems
+    const thOsc = ac.createOscillator(); thOsc.type = 'triangle';
+    thOsc.frequency.setValueAtTime(260 + Math.random() * 70, t0);
+    thOsc.frequency.exponentialRampToValueAtTime(88, t0 + 0.042);
+    const thG = ac.createGain();
+    thG.gain.setValueAtTime(0.16 + m * 0.14, t0);
+    thG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.048);
+    thOsc.connect(thG); thG.connect(sfxGain);
+    thOsc.start(t0); thOsc.stop(t0 + 0.055);
+
+    // 2. Staggered fibrous stem snaps (juicy stalks breaking)
+    const snaps = 2 + Math.floor(m * 3);
+    for (let i = 0; i < snaps; i++) {
+      const d = i * (0.011 + Math.random() * 0.014);
+      const sSrc = ac.createBufferSource(); sSrc.buffer = whiteBuf;
+      const sBp = ac.createBiquadFilter(); sBp.type = 'bandpass';
+      sBp.frequency.setValueAtTime(1900 + Math.random() * 1900, t0 + d);
+      sBp.Q.value = 2.3 + Math.random() * 1.4;
+      const sG = ac.createGain();
+      sG.gain.setValueAtTime(0.0001, t0 + d);
+      sG.gain.linearRampToValueAtTime((0.22 + m * 0.12) * (1 - i * 0.14), t0 + d + 0.003);
+      sG.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.026 + Math.random() * 0.016);
+      sSrc.connect(sBp); sBp.connect(sG); sG.connect(sfxGain);
+      sSrc.start(t0 + d, Math.random() * 2); sSrc.stop(t0 + d + 0.05);
+    }
+
+    // 3. Shredded leaves whipping & rustling through the air
+    const dur = 0.14 + m * 0.14;
+    const lSrc = ac.createBufferSource(); lSrc.buffer = pinkBuf;
+    const lBp = ac.createBiquadFilter(); lBp.type = 'bandpass'; lBp.Q.value = 0.85;
+    lBp.frequency.setValueAtTime(2400 - m * 400, t0 + 0.008);
+    lBp.frequency.exponentialRampToValueAtTime(720, t0 + dur);
+    const lG = ac.createGain();
+    lG.gain.setValueAtTime(0.0001, t0 + 0.008);
+    lG.gain.linearRampToValueAtTime(0.24 + m * 0.14, t0 + 0.028);
+    lG.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    lSrc.connect(lBp); lBp.connect(lG); lG.connect(sfxGain);
+    lSrc.start(t0 + 0.008, Math.random() * 2.5); lSrc.stop(t0 + dur + 0.02);
+  }
+
+  function playGrassFlick(speed) {
+    if (!soundEnabled || currentMode !== 'grass') return;
+    const now = performance.now();
+    const minGap = Math.max(38, 95 - speed * 0.035);
+    if (now - lastGrassFlickAt < minGap) return;
+    lastGrassFlickAt = now;
+    const ac = ensureAudio(); if (!ac) return;
+    const t0 = ac.currentTime;
+    const intensity = Math.min(1, Math.max(0.18, speed / 1200));
+
+    // Individual grass blade brushing/flicking past fingers
     const src = ac.createBufferSource(); src.buffer = whiteBuf;
     const bp = ac.createBiquadFilter(); bp.type = 'bandpass';
-    bp.frequency.setValueAtTime(1400 - mass * 600, t0);
-    bp.Q.value = 0.9;
+    bp.frequency.setValueAtTime(2100 + Math.random() * 2700, t0);
+    bp.Q.value = 2.6 + Math.random() * 1.8;
     const g = ac.createGain();
+    const dur = 0.024 + Math.random() * 0.026;
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(0.24 + mass * 0.14, t0 + 0.015);
+    g.gain.linearRampToValueAtTime(0.055 * intensity, t0 + 0.005);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     src.connect(bp); bp.connect(g); g.connect(sfxGain);
-    src.start(t0, Math.random() * 2); src.stop(t0 + dur + 0.02);
+    src.start(t0, Math.random() * 2.5); src.stop(t0 + dur + 0.01);
   }
 
   function updateGrassAudio(energy) {
     if (!audioCtx || !grassLayerGain) return;
     const t = audioCtx.currentTime;
     const e = Math.max(0, Math.min(1, energy));
-    const vol = (soundEnabled && currentMode === 'grass') ? e * 0.4 : 0.0001;
-    grassLayerGain.gain.setTargetAtTime(Math.max(0.0001, vol), t, 0.07);
-    grassLp.frequency.setTargetAtTime(1000 + e * 1600, t, 0.08);
+    const vol = (soundEnabled && currentMode === 'grass') ? e * 0.34 : 0.0001;
+    grassLayerGain.gain.setTargetAtTime(Math.max(0.0001, vol), t, 0.065);
+    grassLp.frequency.setTargetAtTime(850 + e * 1450, t, 0.07);
+    if (grassTipGain) {
+      grassTipGain.gain.setTargetAtTime(Math.max(0.0001, e * e * 0.22), t, 0.05);
+    }
+  }
+
+  function scheduleGlassShardPing(ac, tStart, baseFreq, gainAmp, dur) {
+    // Inharmonic dual-partial glass resonance (sounds like real glass, not sine bells)
+    const ratio = 1.44 + Math.random() * 0.32;
+    [baseFreq, baseFreq * ratio].forEach((freq, idx) => {
+      if (freq > 14500) return;
+      const osc = ac.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, tStart);
+      osc.frequency.exponentialRampToValueAtTime(freq * (0.985 + Math.random() * 0.01), tStart + dur);
+      const g = ac.createGain();
+      const amp = idx === 0 ? gainAmp : gainAmp * 0.55;
+      g.gain.setValueAtTime(0.0001, tStart);
+      g.gain.linearRampToValueAtTime(amp, tStart + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, tStart + (idx === 0 ? dur : dur * 0.62));
+      osc.connect(g); g.connect(sfxGain);
+      osc.start(tStart); osc.stop(tStart + dur + 0.015);
+    });
+    // Tiny concrete-grit contact click
+    const tap = ac.createBufferSource(); tap.buffer = whiteBuf;
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5200;
+    const tg = ac.createGain();
+    tg.gain.setValueAtTime(gainAmp * 1.6, tStart);
+    tg.gain.exponentialRampToValueAtTime(0.0001, tStart + 0.011);
+    tap.connect(hp); hp.connect(tg); tg.connect(sfxGain);
+    tap.start(tStart, Math.random() * 2.5); tap.stop(tStart + 0.015);
   }
 
   function playBottleSmash() {
@@ -549,56 +707,99 @@
       s.connect(g); g.connect(sfxGain); s.start(t0);
       return;
     }
-    // Concrete thud
-    const osc = ac.createOscillator(); osc.type = 'triangle';
-    osc.frequency.setValueAtTime(190, t0);
-    osc.frequency.exponentialRampToValueAtTime(48, t0 + 0.08);
-    const og = ac.createGain();
-    og.gain.setValueAtTime(0.32, t0);
-    og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
-    osc.connect(og); og.connect(sfxGain); osc.start(t0); osc.stop(t0 + 0.1);
 
-    // High-frequency glass burst
-    const n = ac.createBufferSource(); n.buffer = whiteBuf;
-    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2800;
-    const ng = ac.createGain();
-    ng.gain.setValueAtTime(0.45, t0);
-    ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
-    n.connect(hp); hp.connect(ng); ng.connect(sfxGain);
-    n.start(t0, Math.random() * 2); n.stop(t0 + 0.28);
+    // 1. Concrete wall impact thump + gritty slap
+    const thump = ac.createOscillator(); thump.type = 'sine';
+    thump.frequency.setValueAtTime(165, t0);
+    thump.frequency.exponentialRampToValueAtTime(44, t0 + 0.075);
+    const thG = ac.createGain();
+    thG.gain.setValueAtTime(0.36, t0);
+    thG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.085);
+    thump.connect(thG); thG.connect(sfxGain); thump.start(t0); thump.stop(t0 + 0.095);
 
-    // Sparkling glass tinkles
-    for (let i = 0; i < 16; i++) {
-      const d = 0.02 + Math.random() * 0.45;
-      const tOsc = ac.createOscillator();
-      tOsc.type = 'sine';
-      const f = 3200 + Math.random() * 5800;
-      tOsc.frequency.setValueAtTime(f, t0 + d);
-      tOsc.frequency.exponentialRampToValueAtTime(f * 0.96, t0 + d + 0.08);
-      const tg = ac.createGain();
-      tg.gain.setValueAtTime(0.0001, t0 + d);
-      tg.gain.linearRampToValueAtTime(0.032, t0 + d + 0.004);
-      tg.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.09);
-      tOsc.connect(tg); tg.connect(sfxGain);
-      tOsc.start(t0 + d); tOsc.stop(t0 + d + 0.1);
+    const slap = ac.createBufferSource(); slap.buffer = brownBuf;
+    const slapBp = ac.createBiquadFilter(); slapBp.type = 'bandpass'; slapBp.frequency.value = 540; slapBp.Q.value = 0.7;
+    const slapG = ac.createGain();
+    slapG.gain.setValueAtTime(0.45, t0);
+    slapG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.045);
+    slap.connect(slapBp); slapBp.connect(slapG); slapG.connect(sfxGain);
+    slap.start(t0, Math.random() * 2); slap.stop(t0 + 0.055);
+
+    // 2. Brittle glass fracture crack & explosive shatter spray
+    const crack = ac.createBufferSource(); crack.buffer = whiteBuf;
+    const crackBp = ac.createBiquadFilter(); crackBp.type = 'bandpass'; crackBp.frequency.value = 3100; crackBp.Q.value = 0.85;
+    const crackG = ac.createGain();
+    crackG.gain.setValueAtTime(0.62, t0);
+    crackG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.042);
+    crack.connect(crackBp); crackBp.connect(crackG); crackG.connect(sfxGain);
+    crack.start(t0, Math.random() * 2); crack.stop(t0 + 0.05);
+
+    const spray = ac.createBufferSource(); spray.buffer = whiteBuf;
+    const sprayHp = ac.createBiquadFilter(); sprayHp.type = 'highpass'; sprayHp.frequency.value = 4200;
+    const sprayG = ac.createGain();
+    sprayG.gain.setValueAtTime(0.34, t0 + 0.008);
+    sprayG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+    spray.connect(sprayHp); sprayHp.connect(sprayG); sprayG.connect(sfxGain);
+    spray.start(t0 + 0.008, Math.random() * 2); spray.stop(t0 + 0.18);
+
+    // 3. Subtle wet residue splash on concrete
+    const splash = ac.createBufferSource(); splash.buffer = pinkBuf;
+    const spBp = ac.createBiquadFilter(); spBp.type = 'bandpass'; spBp.Q.value = 1.4;
+    spBp.frequency.setValueAtTime(950, t0 + 0.015);
+    spBp.frequency.exponentialRampToValueAtTime(2200, t0 + 0.06);
+    spBp.frequency.exponentialRampToValueAtTime(1050, t0 + 0.17);
+    const spG = ac.createGain();
+    spG.gain.setValueAtTime(0.0001, t0 + 0.012);
+    spG.gain.linearRampToValueAtTime(0.14, t0 + 0.032);
+    spG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+    splash.connect(spBp); spBp.connect(spG); spG.connect(sfxGain);
+    splash.start(t0 + 0.012, Math.random() * 2.5); splash.stop(t0 + 0.2);
+
+    // 4. Cascading glass shard rain (dense initial burst + natural stragglers)
+    for (let i = 0; i < 24; i++) {
+      const isStraggler = i >= 18;
+      const d = isStraggler
+        ? 0.24 + Math.pow(Math.random(), 1.3) * 0.56
+        : 0.014 + Math.pow(Math.random(), 1.6) * 0.22;
+      const baseF = 2400 + Math.random() * 4800;
+      const amp = (isStraggler ? 0.016 : 0.032) * (0.65 + Math.random() * 0.5);
+      const dur = 0.032 + Math.random() * 0.055;
+      scheduleGlassShardPing(ac, t0 + d, baseF, amp, dur);
     }
   }
 
-  function playGlassClink(speed) {
+  function playGlassClink(speed, shardSize) {
     if (!soundEnabled) return;
     const now = performance.now();
-    if (now - lastClinkAt < 35) return;
+    if (now - lastClinkAt < 28) return;
     lastClinkAt = now;
     const ac = ensureAudio(); if (!ac) return;
     const t0 = ac.currentTime;
-    const osc = ac.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(3800 + Math.random() * 4800, t0);
+    const sz = Math.max(16, Math.min(44, shardSize || 28));
+    // Smaller shards ring higher and shorter; larger shards ring slightly lower
+    const sizeNorm = (44 - sz) / 28;
+    const baseF = 2400 + sizeNorm * 3200 + Math.random() * 1400;
+    const amp = Math.min(0.042, Math.max(0.009, speed * 0.000065));
+    const dur = 0.035 + (1 - sizeNorm) * 0.045;
+    scheduleGlassShardPing(ac, t0, baseF, amp, dur);
+  }
+
+  function playButterflyHit() {
+    if (!soundEnabled) return;
+    const ac = ensureAudio(); if (!ac) return;
+    const t0 = ac.currentTime;
+    // Soft papery swat / puff
+    const src = ac.createBufferSource(); src.buffer = pinkBuf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(1100, t0);
+    bp.frequency.exponentialRampToValueAtTime(380, t0 + 0.085);
+    bp.Q.value = 1.2;
     const g = ac.createGain();
-    g.gain.setValueAtTime(Math.min(0.05, Math.max(0.01, speed * 0.00008)), t0);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.075);
-    osc.connect(g); g.connect(sfxGain);
-    osc.start(t0); osc.stop(t0 + 0.085);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.24, t0 + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.095);
+    src.connect(bp); bp.connect(g); g.connect(sfxGain);
+    src.start(t0, Math.random() * 2); src.stop(t0 + 0.11);
   }
 
   document.addEventListener('visibilitychange', () => {
@@ -613,7 +814,9 @@
     nettle1: null, nettle2: null, stick: null,
     grass1: null, grass2: null, hand: null,
     bottle: null, handBottle: null,
-    cracks: [], shards: []
+    cracks: [], shards: [],
+    butterflies: {},
+    nettleLeaves: []
   };
 
   function processSprite(img, opts = {}) {
@@ -703,7 +906,7 @@
     }
 
     // PO-2 Fence
-    const fTop = FENCE_TOP_Y, fBot = FENCE_BOTTOM_Y, fH = fBot - fTop;
+    const fTop = 165, fBot = 768, fH = fBot - fTop;
     const fg = g.createLinearGradient(0, fTop, 0, fBot);
     fg.addColorStop(0, '#b7b6ae'); fg.addColorStop(0.6, '#9c9c95'); fg.addColorStop(1, '#7c7e76');
     g.fillStyle = fg; g.fillRect(0, fTop, bw, fH);
@@ -957,30 +1160,113 @@
   }
 
   // --- 5. MODE 1: NETTLE & STICK ---
-  let plants = [], cutPieces = [], leafParticles = [], swingTrail = [];
-  const stick = { x: 960, y: 620, prevX: 960, prevY: 620, length: 450, down: false, visible: false, idleFade: 0 };
+  let plants = [], cutPieces = [], settledCutPieces = [], leafParticles = [], sapMotes = [], stickGhosts = [];
+  const stick = {
+    x: 960, y: 620, prevX: 960, prevY: 620,
+    angle: FIXED_STICK_ANGLE, targetAngle: FIXED_STICK_ANGLE, angVel: 0,
+    length: 450, down: false, visible: false, idleFade: 0
+  };
+  const nettleLeafSprites = [];
+
+  function initNettleLeafSprites() {
+    nettleLeafSprites.length = 0;
+    // 4 photorealistic-style serrated nettle leaves + 2 snapped green stem segments
+    const palettes = [
+      { base: '#2c5b24', tip: '#447d34', vein: '#78ad58', edge: '#1b3b16' },
+      { base: '#234a1d', tip: '#376a2b', vein: '#639647', edge: '#163012' },
+      { base: '#35692b', tip: '#528e3d', vein: '#89bd66', edge: '#22451b' },
+      { base: '#295222', tip: '#3e7330', vein: '#6ea350', edge: '#183614' }
+    ];
+    for (let v = 0; v < 4; v++) {
+      const w = 72, h = 44, c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      const pal = palettes[v];
+      const cy = h * 0.5;
+      // Serrated stinging-nettle leaf silhouette
+      g.beginPath();
+      g.moveTo(6, cy);
+      const teeth = 6;
+      for (let i = 1; i <= teeth; i++) {
+        const t = i / (teeth + 0.5);
+        const lx = 8 + t * (w - 16);
+        const env = Math.sin(t * Math.PI) * (1 - t * 0.22);
+        const ly = cy - env * (h * 0.44);
+        g.lineTo(lx - 4, ly + 2.5);
+        g.lineTo(lx, ly - 2.5);
+      }
+      g.lineTo(w - 4, cy);
+      for (let i = teeth; i >= 1; i--) {
+        const t = i / (teeth + 0.5);
+        const lx = 8 + t * (w - 16);
+        const env = Math.sin(t * Math.PI) * (1 - t * 0.22);
+        const ly = cy + env * (h * 0.44);
+        g.lineTo(lx, ly + 2.5);
+        g.lineTo(lx - 4, ly - 2.5);
+      }
+      g.closePath();
+      const grad = g.createLinearGradient(6, 0, w - 4, h);
+      grad.addColorStop(0, pal.base);
+      grad.addColorStop(0.65, pal.tip);
+      grad.addColorStop(1, pal.base);
+      g.fillStyle = grad; g.fill();
+      g.strokeStyle = pal.edge; g.lineWidth = 1; g.stroke();
+      // Midrib & lateral veins
+      g.strokeStyle = pal.vein; g.globalAlpha = 0.65; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(5, cy); g.lineTo(w - 9, cy); g.stroke();
+      g.lineWidth = 0.85;
+      for (let i = 1; i <= 5; i++) {
+        const vx = 14 + i * 9;
+        const spread = Math.sin((i / 6) * Math.PI) * 12;
+        g.beginPath();
+        g.moveTo(vx, cy); g.lineTo(vx + 5, cy - spread);
+        g.moveTo(vx, cy); g.lineTo(vx + 5, cy + spread);
+        g.stroke();
+      }
+      nettleLeafSprites.push({ canvas: c, w, h, isStem: false });
+    }
+    // 2 snapped fibrous stem bits with pale pith ends
+    for (let s = 0; s < 2; s++) {
+      const w = 48, h = 14, c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      const grad = g.createLinearGradient(0, 2, 0, h - 2);
+      grad.addColorStop(0, '#2a5220'); grad.addColorStop(0.5, '#4b7e38'); grad.addColorStop(1, '#1d3b16');
+      g.fillStyle = grad;
+      g.beginPath();
+      g.moveTo(5, 4); g.lineTo(w - 6, 3); g.lineTo(w - 3, 10); g.lineTo(4, 11);
+      g.closePath(); g.fill();
+      // Pale snapped inner pith at both ends
+      g.fillStyle = '#c8dfb0';
+      g.fillRect(3, 5, 3, 5);
+      g.fillRect(w - 6, 4, 3, 5);
+      nettleLeafSprites.push({ canvas: c, w, h, isStem: true });
+    }
+  }
 
   class NettlePlant {
     constructor(x, y, fullHeight, isBush) {
       this.x = x; this.y = y;
+      this.isBush = isBush;
       this.asset = isBush ? assets.nettle1 : assets.nettle2;
       this.fullHeight = fullHeight;
       this.drawW = fullHeight * (this.asset.w / Math.max(1, this.asset.h));
       this.flip = Math.random() > 0.5 ? 1 : -1;
-      this.numCols = isBush ? 6 : 3;
+      this.numCols = isBush ? 7 : 4;
       this.cols = Array.from({ length: this.numCols }, () => ({
-        h: fullHeight, minH: 30 + Math.random() * 20, delay: 0,
-        rate: 310 + Math.random() * 200, cooldown: 0,
-        teeth: [Math.random() * 26 - 13, Math.random() * 26 - 13, Math.random() * 26 - 13]
+        h: fullHeight, minH: 38 + Math.random() * 34, delay: 0,
+        rate: 465 + Math.random() * 300, cooldown: 0, freshCut: 0,
+        teeth: [Math.random() * 20 - 10, Math.random() * 22 - 11, Math.random() * 20 - 10]
       }));
       this.phase = Math.random() * Math.PI * 2;
       this.bend = 0; this.bendVel = 0;
     }
     update(dt) {
-      this.bendVel += (-110 * this.bend - 8 * this.bendVel) * dt;
+      this.bendVel += (-92 * this.bend - 7.2 * this.bendVel) * dt;
       this.bend += this.bendVel * dt;
       for (const col of this.cols) {
         if (col.cooldown > 0) col.cooldown -= dt;
+        if (col.freshCut > 0) col.freshCut = Math.max(0, col.freshCut - dt * 0.45);
         if (col.h < this.fullHeight) {
           if (col.delay > 0) col.delay -= dt;
           else col.h = Math.min(this.fullHeight, col.h + col.rate * dt);
@@ -988,7 +1274,7 @@
       }
     }
     draw(c, time) {
-      const ang = Math.sin(time * 1.2 + this.phase) * 0.025 + this.bend;
+      const ang = Math.sin(time * 1.15 + this.phase) * 0.022 + this.bend;
       const hw = this.drawW * 0.5, colW = this.drawW / this.numCols;
       c.save();
       c.translate(this.x, this.y);
@@ -1003,9 +1289,9 @@
           if (col.h >= this.fullHeight - 6) {
             c.lineTo(x0 + colW, -this.fullHeight - 12);
           } else {
-            c.lineTo(x0 + colW * 0.2, -col.h + col.teeth[0]);
-            c.lineTo(x0 + colW * 0.55, -col.h + col.teeth[1]);
-            c.lineTo(x0 + colW * 0.9, -col.h + col.teeth[2]);
+            c.lineTo(x0 + colW * 0.18, -col.h + col.teeth[0]);
+            c.lineTo(x0 + colW * 0.52, -col.h + col.teeth[1]);
+            c.lineTo(x0 + colW * 0.88, -col.h + col.teeth[2]);
           }
         }
         c.lineTo(hw + 8, 12);
@@ -1015,6 +1301,26 @@
       c.scale(this.flip, 1);
       c.drawImage(this.asset.canvas, -hw, -this.fullHeight, this.drawW, this.fullHeight);
       c.restore();
+
+      // Subtle pale green-white snapped pith tips on freshly cut stalks
+      if (anyCut) {
+        c.save();
+        c.translate(this.x, this.y);
+        c.rotate(ang);
+        for (let i = 0; i < this.numCols; i++) {
+          const col = this.cols[i];
+          if (col.freshCut > 0.04 && col.h < this.fullHeight - 14) {
+            const cx = -hw + (i + 0.5) * colW;
+            const cy = -col.h + col.teeth[1];
+            c.globalAlpha = col.freshCut * 0.72;
+            c.fillStyle = '#c4dd9e';
+            c.beginPath();
+            c.ellipse(cx, cy + 2, 3.5, 1.8, (i % 2 ? 0.25 : -0.25), 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+        c.restore();
+      }
     }
     sliceAt(x1, y1, x2, y2, vx, vy, speed) {
       const hw = this.drawW * 0.5, colW = this.drawW / this.numCols;
@@ -1022,6 +1328,7 @@
       if (this.x + hw < minX || this.x - hw > maxX) return 0;
       const dx = x2 - x1, dy = y2 - y1;
       let hits = 0;
+      let hitSumX = 0, hitSumY = 0;
       for (let i = 0; i < this.numCols; i++) {
         const col = this.cols[i];
         if (col.cooldown > 0 || col.h <= col.minH + 10) continue;
@@ -1030,20 +1337,24 @@
         const iy = Math.abs(dx) < 1 ? (y1 + y2) * 0.5 : y1 + Math.max(0, Math.min(1, (cx - x1) / dx)) * dy;
         const topY = this.y - col.h, lowY = this.y - col.minH;
         if (iy < topY - 24 || iy > lowY + 14) continue;
-        const cutY = Math.max(topY + 24, Math.min(lowY, iy + (Math.random() - 0.5) * 26));
+        const cutY = Math.max(topY + 24, Math.min(lowY, iy + (Math.random() - 0.5) * 24));
         const newH = this.y - cutY, removed = col.h - newH;
         if (removed < 20) continue;
         const cyImg = 1 - (newH + removed * 0.5) / this.fullHeight;
-        col.h = newH; col.cooldown = 0.09; col.delay = 0.35 + Math.random() * 0.4;
+        col.h = newH; col.cooldown = 0.07; col.delay = 0.24 + Math.random() * 0.26; col.freshCut = 1.0;
         spawnCutPiece(this.asset.canvas, cx, cutY - removed * 0.5, this.drawW, this.fullHeight, this.flip,
-          (i + 0.5) / this.numCols, cyImg, colW * 1.25, Math.min(200, removed * 1.15), vx, vy, true);
+          (i + 0.5) / this.numCols, cyImg, colW * 1.28, Math.min(210, removed * 1.12), vx, vy, true);
+        hitSumX += cx; hitSumY += cutY;
         hits++;
       }
       if (hits > 0) {
-        this.bendVel += Math.sign(vx || 1) * (4 + Math.min(5, speed * 0.002));
-        spawnLeafBurst(this.x, this.y - this.fullHeight * 0.5, vx, vy, 7 + hits * 3);
+        const avgX = hitSumX / hits, avgY = hitSumY / hits;
+        this.bendVel += Math.sign(vx || 1) * (4.2 + Math.min(5.5, speed * 0.0022));
+        spawnLeafBurst(avgX, avgY, vx, vy, Math.max(2, Math.round((5 + hits * 2) * 0.7)));
+        spawnSapMist(avgX, avgY, vx, vy, 4 + hits * 2);
         stats.hits++;
         updateScoreHUD();
+        scheduleSaveState();
       }
       return hits;
     }
@@ -1051,41 +1362,82 @@
 
   function spawnCutPiece(img, x, y, drawW, drawH, flip, fx, cyImg, pw, ph, svx, svy, canSplit) {
     const hw = pw * 0.5, hh = ph * 0.5;
-    const poly = [
-      { x: -hw, y: -hh + Math.random() * 12 }, { x: 0, y: -hh - Math.random() * 10 },
-      { x: hw, y: -hh + Math.random() * 12 }, { x: hw + Math.random() * 10, y: 0 },
-      { x: hw, y: hh - Math.random() * 12 }, { x: 0, y: hh + Math.random() * 10 },
-      { x: -hw, y: hh - Math.random() * 12 }, { x: -hw - Math.random() * 10, y: 0 }
-    ];
+    // Irregular organic torn-foliage clip polygon (12 jagged vertices)
+    const poly = [];
+    const pts = 12;
+    for (let k = 0; k < pts; k++) {
+      const a = (k / pts) * Math.PI * 2;
+      const jitter = 0.78 + Math.random() * 0.36;
+      poly.push({ x: Math.cos(a) * hw * jitter, y: Math.sin(a) * hh * jitter });
+    }
+    const curbY = getCurbBackY(x);
+    const floorY = Math.min(VIRTUAL_H - 12, Math.max(curbY - 35, curbY + Math.random() * (VIRTUAL_H - curbY - 18)));
+    // Drop straight down fast without following the stick
     cutPieces.push({
       img, x, y, drawW, drawH, flip, cxImg: flip === 1 ? fx : 1 - fx, cyImg, pw, ph, poly,
-      vx: svx * 0.28 + (Math.random() - 0.5) * 420,
-      vy: svy * 0.14 - 160 - Math.random() * 240,
-      angle: (Math.random() - 0.5) * 0.5, vAngle: (Math.random() > 0.5 ? 1 : -1) * (4 + Math.random() * 6),
-      age: 0, life: 1.1 + Math.random() * 0.6, canSplit: canSplit && Math.max(pw, ph) > 65
+      vx: 0, vy: 120 + Math.random() * 110,
+      angle: (Math.random() - 0.5) * 0.35,
+      vAngle: (Math.random() > 0.5 ? 1 : -1) * (1.5 + Math.random() * 2.2),
+      tumble: Math.random() * Math.PI * 2,
+      vTumble: 3.2 + Math.random() * 3.2,
+      floorY, age: 0, life: 12,
+      canSplit: canSplit && Math.max(pw, ph) > 68
     });
     stats.chunks++;
     updateScoreHUD();
-    if (cutPieces.length > 90) cutPieces.shift();
+    scheduleSaveState();
+    if (cutPieces.length > 100) cutPieces.shift();
   }
 
   function spawnLeafBurst(x, y, svx, svy, count) {
-    const pal = ['#21451f', '#2f612b', '#417f37', '#599b44', '#7ab355'];
+    const pool = assets.nettleLeaves.length > 0 ? assets.nettleLeaves : nettleLeafSprites;
+    if (pool.length === 0) initNettleLeafSprites();
+    const activePool = assets.nettleLeaves.length > 0 ? assets.nettleLeaves : nettleLeafSprites;
     for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2, spd = 100 + Math.random() * 380;
+      const sp = activePool[Math.floor(Math.random() * activePool.length)];
+      const curbY = getCurbBackY(x);
+      const isPhoto = !!sp.isPhoto;
+      const sc = isPhoto
+        ? (sp.isSprig ? (0.36 + Math.random() * 0.26) : (0.32 + Math.random() * 0.30))
+        : ((sp.isStem ? 0.55 : 0.42) + Math.random() * 0.45);
       leafParticles.push({
-        x: x + (Math.random() - 0.5) * 50, y: y + (Math.random() - 0.5) * 40,
-        vx: svx * 0.2 + Math.cos(a) * spd, vy: svy * 0.1 + Math.sin(a) * spd - 120,
-        size: 5 + Math.random() * 10, color: pal[Math.floor(Math.random() * pal.length)],
-        angle: Math.random() * Math.PI * 2, vAngle: (Math.random() - 0.5) * 12,
-        life: 0.55 + Math.random() * 0.5
+        sprite: sp,
+        flip: Math.random() > 0.5 ? 1 : -1,
+        x: x + (Math.random() - 0.5) * 30,
+        y: y + (Math.random() - 0.5) * 18,
+        vx: 0,
+        vy: 180 + Math.random() * 150,
+        scale: sc,
+        angle: Math.random() * Math.PI * 2,
+        vAngle: (Math.random() - 0.5) * 3.5,
+        tumble: Math.random() * Math.PI * 2,
+        vTumble: 4 + Math.random() * 4,
+        floorY: Math.min(VIRTUAL_H - 10, curbY + Math.random() * (VIRTUAL_H - curbY - 12)),
+        settled: false,
+        life: 12
       });
     }
-    if (leafParticles.length > 180) leafParticles.splice(0, leafParticles.length - 180);
+    if (leafParticles.length > 360) leafParticles.splice(0, leafParticles.length - 360);
+  }
+
+  function spawnSapMist(x, y, svx, svy, count) {
+    for (let i = 0; i < count; i++) {
+      sapMotes.push({
+        x: x + (Math.random() - 0.5) * 18,
+        y: y + (Math.random() - 0.5) * 14,
+        vx: (Math.random() - 0.5) * 45,
+        vy: 60 + Math.random() * 140,
+        r: 1.4 + Math.random() * 2.2,
+        color: Math.random() > 0.35 ? 'rgba(134,186,88,0.68)' : 'rgba(195,222,150,0.55)',
+        life: 0.26 + Math.random() * 0.22,
+        maxLife: 0.48
+      });
+    }
+    if (sapMotes.length > 90) sapMotes.splice(0, sapMotes.length - 90);
   }
 
   function initNettlePlants() {
-    plants = []; cutPieces = []; leafParticles = [];
+    plants = []; cutPieces = []; settledCutPieces = []; leafParticles = []; sapMotes = []; stickGhosts = [];
     const d = Math.max(0.55, viewW / 1920);
     const layers = [
       { n: Math.round(18 * d), y: 970, hMin: 460, hMax: 630, bush: 0.3 },
@@ -1104,7 +1456,12 @@
   function processStickSwing(x1, y1, x2, y2, dt) {
     const vx = (x2 - x1) / Math.max(dt, 0.008), vy = (y2 - y1) / Math.max(dt, 0.008);
     const speed = Math.hypot(vx, vy);
-    if (speed > 720) swingTrail.push({ x1, y1, x2, y2, life: 0.14, maxLife: 0.14, w: Math.min(18, 5 + speed * 0.003) });
+    // Natural stick whip angle driven by swing direction
+    stick.targetAngle = FIXED_STICK_ANGLE + Math.max(-0.55, Math.min(0.65, vx * 0.00024));
+    if (speed > 760) {
+      stickGhosts.push({ x: x2, y: y2, angle: stick.angle, life: 0.09, maxLife: 0.09 });
+      if (stickGhosts.length > 6) stickGhosts.shift();
+    }
     if (speed > 640) playWhoosh(Math.min(1, speed / 2600));
     if (speed < 200) return;
 
@@ -1119,14 +1476,17 @@
         cutPieces.splice(i, 1);
         spawnCutPiece(p.img, p.x - 16, p.y, p.drawW, p.drawH, p.flip, p.cxImg, p.cyImg, p.pw * 0.65, p.ph * 0.65, vx - 140, vy - 120, false);
         spawnCutPiece(p.img, p.x + 16, p.y, p.drawW, p.drawH, p.flip, p.cxImg, p.cyImg, p.pw * 0.65, p.ph * 0.65, vx + 140, vy - 140, false);
+        spawnLeafBurst(p.x, p.y, vx, vy, 3);
         totalHits++;
       }
     }
     if (totalHits > 0) {
       playLeafTear(Math.min(1, totalHits / 6));
-      shakeTime = 0.04; shakeAmp = 1.6;
+      triggerShake(0.055, Math.min(4.2, 1.8 + totalHits * 0.45));
       hapticImpact(totalHits > 3 ? 'medium' : 'light');
     }
+    if (speed > 550) hitButterfliesBySegment(x1, y1, x2, y2, vx, vy, 0.45);
+    if (speed > 420) startleButterflies(x2, y2, 240);
   }
 
   // --- 6. MODE 2: GRASS & HAND ---
@@ -1134,8 +1494,8 @@
   const hand = { x: 960, y: 840, tx: 960, ty: 840, vx: 0, vy: 0, tilt: 0, press: 0, down: false, visible: false, fade: 0 };
 
   class GrassClump {
-    constructor(x, y, h, asset) {
-      this.x = x; this.y = y; this.h = h; this.asset = asset;
+    constructor(x, y, h, asset, isTall) {
+      this.x = x; this.y = y; this.h = h; this.asset = asset; this.isTall = !!isTall;
       this.w = h * (asset.w / Math.max(1, asset.h));
       this.flip = Math.random() > 0.5 ? 1 : -1;
       this.shear = 0; this.shearVel = 0;
@@ -1173,8 +1533,9 @@
         const x = (i + 0.5) * (viewW / L.n) + (Math.random() - 0.5) * 45;
         const curbY = getCurbBackY(x);
         const y = Math.min(curbY - 3, Math.max(dirtTop + 4, dirtTop + (curbY - dirtTop) * (L.frac + (Math.random() - 0.5) * 0.12)));
-        const a = Math.random() < L.tall ? assets.grass2 : assets.grass1;
-        grassClumps.push(new GrassClump(x, y, L.hMin + Math.random() * (L.hMax - L.hMin), a));
+        const isTall = Math.random() < L.tall;
+        const a = isTall ? assets.grass2 : assets.grass1;
+        grassClumps.push(new GrassClump(x, y, L.hMin + Math.random() * (L.hMax - L.hMin), a, isTall));
       }
     }
     grassClumps.sort((a, b) => a.y - b.y);
@@ -1202,9 +1563,12 @@
         lastGrassTouchAt = now;
         stats.grassTouches++;
         updateScoreHUD();
+        scheduleSaveState();
       }
       grassRustle = Math.min(1, Math.max(grassRustle, 0.25 + Math.min(0.75, speed / 1500)));
+      if (speed > 95) playGrassFlick(speed);
       if (speed > 180) hapticSelect();
+      startleButterflies(x, y, 190);
       if (speed > 140 && Math.random() < 0.45) {
         grassMotes.push({
           x: x + (Math.random() - 0.5) * 80, y: y + (Math.random() - 0.5) * 40,
@@ -1222,8 +1586,9 @@
   let bottleSwipeStart = null;
 
   function launchBottle(tx, ty) {
+    const fTop = getFenceTopY(), fBot = getFenceBottomY();
     const cx = Math.max(40, Math.min(viewW - 40, tx));
-    const cy = Math.max(FENCE_TOP_Y + 24, Math.min(FENCE_BOTTOM_Y - 16, ty));
+    const cy = Math.max(fTop + 24, Math.min(fBot - 16, ty));
     flyingBottles.push({
       sx: viewW * 0.64 + bottleHand.aimX, sy: VIRTUAL_H - 120, tx: cx, ty: cy,
       t: 0, dur: 0.34 + Math.random() * 0.06, rot: -0.2, vRot: (Math.random() > 0.5 ? 1 : -1) * 15, arcH: 150
@@ -1235,15 +1600,18 @@
 
   function smashBottleAt(x, y) {
     stats.bottles++;
+    scheduleSaveState();
     playBottleSmash();
     hapticImpact('heavy');
-    shakeTime = 0.085; shakeAmp = 3.5;
+    triggerShake(0.085, 3.5);
+    startleButterflies(x, y, 420);
 
     // Impact mark mixing from 5 crack variants + wet splash + 2-4 slow drips
-    const iy = Math.max(FENCE_TOP_Y + 18, Math.min(FENCE_BOTTOM_Y - 12, y));
+    const fTop = getFenceTopY(), fBot = getFenceBottomY();
+    const iy = Math.max(fTop + 18, Math.min(fBot - 12, y));
     const drips = Array.from({ length: 2 + Math.floor(Math.random() * 3) }, () => ({
       ox: (Math.random() - 0.5) * 28, oy: 6 + Math.random() * 10, len: 4,
-      maxLen: Math.min(FENCE_BOTTOM_Y - iy - 8, 55 + Math.random() * 135),
+      maxLen: Math.min(fBot - iy - 8, 55 + Math.random() * 135),
       speed: 18 + Math.random() * 24, w: 2 + Math.random() * 2
     }));
     fenceMarks.push({
@@ -1307,43 +1675,513 @@
     c.restore();
   }
 
-  // --- 8. AMBIENT INSECTS ---
+  // --- 8. REALISTIC BUTTERFLIES & AMBIENT INSECTS ---
+  const butterflySprites = {};
+  const BUTTERFLY_SPECIES = ['urticae', 'cabbage', 'peacock', 'brimstone'];
+
+  function makeButterflyHalfWing(species) {
+    // High-detail right-side forewing + hindwing (64x104), mirrored for left side
+    const w = 68, h = 104;
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+
+    // Forewing path (origin on body axis x=2, y=46)
+    function forewingPath() {
+      g.beginPath();
+      g.moveTo(2, 42);
+      if (species === 'brimstone') {
+        g.bezierCurveTo(22, 10, 50, 4, 63, 18);
+        g.bezierCurveTo(60, 34, 52, 48, 38, 54);
+        g.bezierCurveTo(22, 58, 10, 54, 2, 49);
+      } else {
+        g.bezierCurveTo(18, 14, 44, 6, 60, 16);
+        g.bezierCurveTo(65, 25, 60, 44, 46, 53);
+        g.bezierCurveTo(30, 59, 14, 55, 2, 49);
+      }
+      g.closePath();
+    }
+
+    // Hindwing path
+    function hindwingPath() {
+      g.beginPath();
+      g.moveTo(2, 49);
+      if (species === 'brimstone') {
+        g.bezierCurveTo(24, 51, 46, 59, 44, 78);
+        g.bezierCurveTo(36, 94, 16, 96, 5, 84);
+        g.bezierCurveTo(2, 74, 2, 60, 2, 49);
+      } else {
+        g.bezierCurveTo(22, 50, 44, 58, 45, 76);
+        g.bezierCurveTo(44, 92, 24, 98, 9, 88);
+        g.bezierCurveTo(3, 78, 2, 62, 2, 49);
+      }
+      g.closePath();
+    }
+
+    if (species === 'urticae') {
+      // Крапивница (Small Tortoiseshell): burnt orange, black/cream patches, blue crescents
+      [hindwingPath, forewingPath].forEach((p, idx) => {
+        p();
+        const gr = g.createRadialGradient(14, idx ? 36 : 68, 4, 34, idx ? 34 : 72, 52);
+        gr.addColorStop(0, '#c84b18');
+        gr.addColorStop(0.55, '#eb6f24');
+        gr.addColorStop(0.84, '#2a1d17');
+        gr.addColorStop(1, '#1c1410');
+        g.fillStyle = gr; g.fill();
+        g.save(); g.clip();
+        if (idx === 1) {
+          // Forewing costal black & yellow-cream bars
+          g.fillStyle = '#1b1411';
+          g.fillRect(14, 10, 11, 16);
+          g.fillRect(30, 12, 11, 15);
+          g.fillRect(45, 16, 12, 14);
+          g.fillStyle = '#f6dc7a';
+          g.fillRect(25, 11, 5, 12);
+          g.fillRect(41, 14, 5, 11);
+          g.fillStyle = '#f5f2e6';
+          g.beginPath(); g.ellipse(54, 22, 4, 3, -0.3, 0, Math.PI * 2); g.fill();
+          // Two central black spots
+          g.fillStyle = '#1b1411';
+          g.beginPath(); g.arc(26, 39, 3.6, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(36, 44, 2.8, 0, Math.PI * 2); g.fill();
+          // Blue marginal crescents
+          g.fillStyle = '#5fa4e6';
+          for (let k = 0; k < 4; k++) {
+            g.beginPath(); g.arc(57 - k * 3.2, 26 + k * 7, 1.8, 0, Math.PI * 2); g.fill();
+          }
+        } else {
+          // Dark base on hindwing + blue crescents
+          g.fillStyle = 'rgba(28,18,12,0.85)';
+          g.beginPath(); g.arc(6, 62, 16, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#5fa4e6';
+          for (let k = 0; k < 4; k++) {
+            g.beginPath(); g.arc(40 - k * 6.5, 74 + k * 5.2, 2.1, 0, Math.PI * 2); g.fill();
+          }
+        }
+        g.restore();
+      });
+    } else if (species === 'cabbage') {
+      // Капустница (Cabbage White): creamy ivory with charcoal tips & spots
+      [hindwingPath, forewingPath].forEach((p, idx) => {
+        p();
+        const gr = g.createRadialGradient(10, idx ? 40 : 66, 3, 30, idx ? 36 : 70, 55);
+        gr.addColorStop(0, '#d8ddc8');
+        gr.addColorStop(0.28, '#f6f6ec');
+        gr.addColorStop(1, '#ececd8');
+        g.fillStyle = gr; g.fill();
+        g.save(); g.clip();
+        if (idx === 1) {
+          // Charcoal apical tip
+          g.fillStyle = '#2b2c2a';
+          g.beginPath(); g.moveTo(38, 6); g.lineTo(66, 10); g.lineTo(62, 34);
+          g.quadraticCurveTo(46, 26, 38, 6); g.fill();
+          // Characteristic black dots
+          g.fillStyle = '#2d2f2b';
+          g.beginPath(); g.arc(38, 34, 4.2, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(32, 46, 3.2, 0, Math.PI * 2); g.fill();
+        } else {
+          g.fillStyle = 'rgba(45,47,43,0.45)';
+          g.beginPath(); g.arc(28, 56, 2.5, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      });
+    } else if (species === 'peacock') {
+      // Павлиний глаз (Peacock): deep velvety crimson with iridescent eyespots
+      [hindwingPath, forewingPath].forEach((p, idx) => {
+        p();
+        const gr = g.createRadialGradient(14, idx ? 38 : 68, 4, 34, idx ? 36 : 72, 54);
+        gr.addColorStop(0, '#5a1618');
+        gr.addColorStop(0.62, '#9e2624');
+        gr.addColorStop(0.86, '#3b2e2a');
+        gr.addColorStop(1, '#261d1b');
+        g.fillStyle = gr; g.fill();
+        g.save(); g.clip();
+        // Eyespot
+        const ex = idx ? 44 : 26, ey = idx ? 26 : 74, er = idx ? 9.5 : 8;
+        g.fillStyle = '#e7d78a'; g.beginPath(); g.arc(ex, ey, er, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#1b1a24'; g.beginPath(); g.arc(ex, ey, er * 0.72, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#4c79d6'; g.beginPath(); g.arc(ex - 1, ey - 1, er * 0.45, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#e6f0ff'; g.beginPath(); g.arc(ex + 2, ey - 2, er * 0.18, 0, Math.PI * 2); g.fill();
+        if (idx === 1) {
+          g.fillStyle = '#1b1514'; g.fillRect(18, 12, 9, 12);
+          g.fillStyle = '#e7d78a'; g.fillRect(27, 13, 6, 10);
+        }
+        g.restore();
+      });
+    } else {
+      // Лимонница (Brimstone): pale leaf-shaped lemon yellow with orange center dots
+      [hindwingPath, forewingPath].forEach((p, idx) => {
+        p();
+        const gr = g.createLinearGradient(4, 20, 58, 86);
+        gr.addColorStop(0, '#eef07c');
+        gr.addColorStop(0.6, '#dce85c');
+        gr.addColorStop(1, '#c9d94a');
+        g.fillStyle = gr; g.fill();
+        g.fillStyle = '#e37b1e';
+        g.beginPath(); g.arc(idx ? 30 : 21, idx ? 36 : 70, 2.6, 0, Math.PI * 2); g.fill();
+      });
+    }
+
+    // Subtle wing veins & soft outline
+    g.strokeStyle = species === 'cabbage' ? 'rgba(60,65,55,0.22)' : 'rgba(20,14,10,0.28)';
+    g.lineWidth = 1.1;
+    forewingPath(); g.stroke();
+    hindwingPath(); g.stroke();
+    g.beginPath();
+    g.moveTo(4, 44); g.quadraticCurveTo(28, 32, 54, 20);
+    g.moveTo(4, 46); g.quadraticCurveTo(28, 42, 52, 42);
+    g.moveTo(4, 52); g.quadraticCurveTo(22, 64, 38, 76);
+    g.moveTo(4, 54); g.quadraticCurveTo(16, 72, 22, 88);
+    g.stroke();
+
+    return c;
+  }
+
+  function initButterflySprites() {
+    for (const sp of BUTTERFLY_SPECIES) {
+      butterflySprites[sp] = makeButterflyHalfWing(sp);
+    }
+  }
+
   const insects = [];
+  const butterflyMotes = [];
+  const SPECIES_DUST = {
+    urticae: ['#eb6f24', '#f6dc7a', '#2a1d17', '#5fa4e6'],
+    cabbage: ['#f6f6ec', '#dce0cc', '#3a3c38'],
+    peacock: ['#9e2624', '#e7d78a', '#4c79d6'],
+    brimstone: ['#eef07c', '#dce85c', '#e37b1e']
+  };
+
+  function makeButterflyObj(sp, depth, fromEdge) {
+    const enterLeft = Math.random() > 0.5;
+    const x = fromEdge ? (enterLeft ? -45 : viewW + 45) : (80 + Math.random() * Math.max(200, viewW - 160));
+    const y = 210 + Math.random() * 480;
+    const speedScale = 0.55 + depth * 0.65;
+    return {
+      butterfly: true,
+      species: sp,
+      depth, // 0.25 (far near fence) .. 1.0 (close to camera)
+      x, y,
+      vx: fromEdge ? (enterLeft ? 1 : -1) * (65 + Math.random() * 45) * speedScale : (Math.random() - 0.5) * 90 * speedScale,
+      vy: (Math.random() - 0.5) * 40 * speedScale,
+      heading: (Math.random() - 0.5) * 1.2,
+      vRot: 0,
+      wingPhase: Math.random() * Math.PI * 2,
+      flapSpeed: (10.2 + Math.random() * 3.4) * (1.12 - depth * 0.16),
+      sizeJitter: 0.92 + Math.random() * 0.18,
+      state: 'fly', // 'fly' | 'perch' | 'knocked' | 'respawn'
+      stateTimer: 3 + Math.random() * 7,
+      panic: 0,
+      dodgeCooldown: 0,
+      wanderAngle: Math.random() * Math.PI * 2
+    };
+  }
+
   function initInsects() {
     insects.length = 0;
-    for (let i = 0; i < 6; i++) {
+    butterflyMotes.length = 0;
+    // 6 butterflies across distinct depth layers (far, mid, near) + 4 tiny midges
+    const configs = [
+      { sp: 'cabbage',   depth: 0.28 }, // far
+      { sp: 'brimstone', depth: 0.38 }, // far-mid
+      { sp: 'urticae',   depth: 0.56 }, // mid
+      { sp: 'peacock',   depth: 0.68 }, // mid-near
+      { sp: 'urticae',   depth: 0.86 }, // near
+      { sp: 'cabbage',   depth: 0.98 }  // very close
+    ];
+    for (const cfg of configs) {
+      insects.push(makeButterflyObj(cfg.sp, cfg.depth, false));
+    }
+    for (let i = 0; i < 4; i++) {
       insects.push({
-        butterfly: i < 2, x: Math.random() * viewW, y: 260 + Math.random() * 540,
-        vx: (Math.random() - 0.5) * 80, vy: (Math.random() - 0.5) * 40,
-        phase: Math.random() * Math.PI * 2, color: i === 0 ? '#f6e7a8' : '#e8c47a',
-        size: i < 2 ? 10 : 2.5
+        butterfly: false,
+        depth: 0.3 + Math.random() * 0.5,
+        x: Math.random() * viewW,
+        y: 260 + Math.random() * 540,
+        vx: (Math.random() - 0.5) * 80,
+        vy: (Math.random() - 0.5) * 40,
+        phase: Math.random() * Math.PI * 2,
+        size: 1.7 + Math.random() * 1.2
       });
     }
   }
 
-  function updateDrawInsects(c, dt, time) {
+  function spawnButterflyDust(x, y, species, svx, svy) {
+    const pal = SPECIES_DUST[species] || SPECIES_DUST.urticae;
+    for (let i = 0; i < 12; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 50 + Math.random() * 190;
+      butterflyMotes.push({
+        x: x + (Math.random() - 0.5) * 20,
+        y: y + (Math.random() - 0.5) * 20,
+        vx: svx * 0.18 + Math.cos(a) * sp,
+        vy: svy * 0.12 + Math.sin(a) * sp - 40,
+        r: 2.2 + Math.random() * 3.4,
+        color: pal[Math.floor(Math.random() * pal.length)],
+        life: 0.55 + Math.random() * 0.5
+      });
+    }
+    if (butterflyMotes.length > 80) butterflyMotes.splice(0, butterflyMotes.length - 80);
+  }
+
+  function knockDownButterfly(ins, svx, svy) {
+    ins.state = 'knocked';
+    ins.vx = svx * 0.25 + (Math.random() - 0.5) * 240;
+    ins.vy = svy * 0.15 - 110 - Math.random() * 90;
+    ins.vRot = (Math.random() > 0.5 ? 1 : -1) * (9 + Math.random() * 8);
+    ins.stateTimer = 0;
+    spawnButterflyDust(ins.x, ins.y, ins.species, svx, svy);
+    playButterflyHit();
+    hapticImpact('light');
+  }
+
+  function distPointToSeg(px, py, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const l2 = dx * dx + dy * dy;
+    if (l2 < 1) return Math.hypot(px - x1, py - y1);
+    const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l2));
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  }
+
+  function hitButterfliesBySegment(x1, y1, x2, y2, vx, vy, hitChance) {
     if (!insectsEnabled) return;
     for (const ins of insects) {
-      ins.vx += (Math.random() - 0.5) * (ins.butterfly ? 140 : 300) * dt;
-      ins.vy += (Math.random() - 0.5) * (ins.butterfly ? 100 : 220) * dt;
-      const spd = Math.hypot(ins.vx, ins.vy), maxS = ins.butterfly ? 85 : 140;
-      if (spd > maxS) { ins.vx = (ins.vx / spd) * maxS; ins.vy = (ins.vy / spd) * maxS; }
-      ins.x += ins.vx * dt; ins.y += ins.vy * dt + Math.sin(time * 5 + ins.phase) * 0.5;
-      if (ins.x < -25) ins.x = viewW + 20; if (ins.x > viewW + 25) ins.x = -20;
-      if (ins.y < 140) { ins.y = 140; ins.vy = Math.abs(ins.vy); }
-      if (ins.y > VIRTUAL_H - 130) { ins.y = VIRTUAL_H - 130; ins.vy = -Math.abs(ins.vy); }
-      c.save(); c.translate(ins.x, ins.y);
-      if (ins.butterfly) {
-        const flap = Math.abs(Math.sin(time * 13 + ins.phase));
-        c.fillStyle = ins.color; c.globalAlpha = 0.88;
-        c.beginPath(); c.ellipse(-ins.size * 0.45, -2, ins.size * 0.65 * flap, ins.size * 0.52, -0.35, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.ellipse(ins.size * 0.45, -2, ins.size * 0.65 * flap, ins.size * 0.52, 0.35, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#3b3228'; c.fillRect(-1, -ins.size * 0.45, 2, ins.size * 0.9);
-      } else {
-        c.fillStyle = 'rgba(28,30,24,0.62)';
-        c.beginPath(); c.arc(0, 0, ins.size, 0, Math.PI * 2); c.fill();
+      if (!ins.butterfly || ins.state === 'knocked' || ins.state === 'respawn' || ins.dodgeCooldown > 0) continue;
+      // Closer butterflies are larger targets
+      const hitRad = 26 + ins.depth * 34;
+      if (distPointToSeg(ins.x, ins.y, x1, y1, x2, y2) < hitRad) {
+        ins.dodgeCooldown = 0.35;
+        if (Math.random() < hitChance) {
+          knockDownButterfly(ins, vx, vy);
+        } else {
+          // Agile dodge!
+          ins.state = 'fly';
+          ins.panic = 1.3;
+          ins.vx = (vx > 0 ? 1 : -1) * 140 + (Math.random() - 0.5) * 160;
+          ins.vy = -170 - Math.random() * 90;
+        }
       }
+    }
+  }
+
+  function hitButterfliesByBottle(bx, by, bDepth, bvx, bvy) {
+    if (!insectsEnabled) return;
+    for (const ins of insects) {
+      if (!ins.butterfly || ins.state === 'knocked' || ins.state === 'respawn' || ins.dodgeCooldown > 0) continue;
+      if (Math.abs(bDepth - ins.depth) > 0.36) continue;
+      const hitRad = 36 + ins.depth * 42;
+      if (Math.hypot(ins.x - bx, ins.y - by) < hitRad) {
+        ins.dodgeCooldown = 0.4;
+        if (Math.random() < 0.65) {
+          knockDownButterfly(ins, bvx, bvy);
+        } else {
+          ins.state = 'fly';
+          ins.panic = 1.4;
+          ins.vy = -190;
+        }
+      }
+    }
+  }
+
+  function startleButterflies(x, y, radius) {
+    if (!insectsEnabled) return;
+    for (const ins of insects) {
+      if (!ins.butterfly || ins.state === 'knocked' || ins.state === 'respawn') continue;
+      const dx = ins.x - x, dy = ins.y - y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < radius) {
+        const f = 1 - dist / radius;
+        const ang = Math.atan2(dy || -1, dx || (Math.random() - 0.5));
+        ins.state = 'fly';
+        ins.stateTimer = 3.5 + Math.random() * 4;
+        ins.panic = Math.min(1.4, ins.panic + 0.7 + f * 0.8);
+        ins.vx += Math.cos(ang) * (150 + f * 180);
+        ins.vy += Math.sin(ang) * (110 + f * 130) - 90;
+      }
+    }
+  }
+
+  function drawRealisticButterfly(c, ins, time) {
+    const photo = assets.butterflies[ins.species];
+    const fallbackWing = butterflySprites[ins.species];
+    if (!photo && !fallbackWing) return;
+
+    const flapRaw = ins.state === 'perch'
+      ? 0.20 + 0.76 * (0.5 + 0.5 * Math.sin(time * 1.7 + ins.wingPhase))
+      : (ins.state === 'knocked'
+        ? 0.30 + 0.55 * Math.abs(Math.sin(ins.wingPhase))
+        : 0.14 + 0.86 * Math.abs(Math.sin(ins.wingPhase)));
+
+    // Depth-based size: far (~38px wide) -> near (~108px wide)
+    const targetW = (38 + ins.depth * 70) * ins.sizeJitter;
+    const alpha = Math.min(1, 0.84 + ins.depth * 0.16);
+
+    c.save();
+    c.globalAlpha = alpha;
+    c.translate(ins.x, ins.y);
+    c.rotate(ins.heading);
+
+    if (photo) {
+      const iw = photo.w, ih = photo.h;
+      const drawH = targetW * (ih / Math.max(1, iw));
+
+      // Soft depth-aware shadow when flying low or perched
+      if (ins.y > 520 || ins.state === 'perch') {
+        c.save();
+        c.translate(4 + ins.depth * 5, 7 + ins.depth * 6);
+        c.globalAlpha = (ins.state === 'perch' ? 0.22 : 0.11) * alpha;
+        c.fillStyle = '#0e120d';
+        c.beginPath();
+        c.ellipse(0, 0, targetW * 0.42 * flapRaw, drawH * 0.36, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+
+      // Split photorealistic sprite into left wing (0..45%), body (45..55%), right wing (55..100%)
+      // so the body & antennae stay crisp while both wings fold realistically in 3D!
+      const bodyFrac = 0.09;
+      const leftSrcW = iw * (0.5 - bodyFrac * 0.5);
+      const bodySrcX = leftSrcW;
+      const bodySrcW = iw * bodyFrac;
+      const rightSrcX = bodySrcX + bodySrcW;
+      const rightSrcW = iw - rightSrcX;
+
+      const bodyDrawW = targetW * bodyFrac;
+      const wingDrawW = targetW * (0.5 - bodyFrac * 0.5) * flapRaw;
+
+      // Left wing
+      c.drawImage(photo.canvas, 0, 0, leftSrcW, ih, -bodyDrawW * 0.5 - wingDrawW, -drawH * 0.5, wingDrawW, drawH);
+      // Right wing
+      c.drawImage(photo.canvas, rightSrcX, 0, rightSrcW, ih, bodyDrawW * 0.5, -drawH * 0.5, wingDrawW, drawH);
+      // Center body & antennae
+      c.drawImage(photo.canvas, bodySrcX, 0, bodySrcW, ih, -bodyDrawW * 0.5, -drawH * 0.5, bodyDrawW, drawH);
+    } else {
+      const sc = targetW / 128;
+      const hw = fallbackWing.width * sc, hh = fallbackWing.height * sc;
+      const bodyX = 2 * sc, bodyY = 48 * sc;
+      c.save(); c.scale(flapRaw, 1); c.drawImage(fallbackWing, -bodyX, -bodyY, hw, hh); c.restore();
+      c.save(); c.scale(-flapRaw, 1); c.drawImage(fallbackWing, -bodyX, -bodyY, hw, hh); c.restore();
+    }
+
+    c.restore();
+  }
+
+  function updateDrawInsects(c, dt, time) {
+    if (!insectsEnabled) return;
+    const fTop = getFenceTopY(), dirtTop = getDirtTopY();
+
+    // Update & draw wing-dust motes from knocked butterflies
+    for (let i = butterflyMotes.length - 1; i >= 0; i--) {
+      const m = butterflyMotes[i];
+      m.life -= dt;
+      if (m.life <= 0) { butterflyMotes.splice(i, 1); continue; }
+      m.x += m.vx * dt; m.y += m.vy * dt; m.vy += 120 * dt;
+      m.vx *= Math.exp(-dt * 2.5);
+      c.save();
+      c.globalAlpha = Math.min(1, m.life * 1.4);
+      c.fillStyle = m.color;
+      c.beginPath(); c.arc(m.x, m.y, m.r, 0, Math.PI * 2); c.fill();
       c.restore();
+    }
+
+    // Sort by depth so near butterflies render in front of distant ones
+    insects.sort((a, b) => (a.depth || 0.5) - (b.depth || 0.5));
+
+    for (const ins of insects) {
+      if (ins.butterfly) {
+        if (ins.dodgeCooldown > 0) ins.dodgeCooldown -= dt;
+
+        if (ins.state === 'respawn') {
+          ins.stateTimer -= dt;
+          if (ins.stateTimer <= 0) {
+            const fresh = makeButterflyObj(ins.species, ins.depth, true);
+            Object.assign(ins, fresh);
+          }
+          continue;
+        }
+
+        if (ins.state === 'knocked') {
+          ins.vy += 580 * dt;
+          ins.vx *= Math.exp(-dt * 1.2);
+          ins.x += ins.vx * dt;
+          ins.y += ins.vy * dt;
+          ins.heading += ins.vRot * dt;
+          ins.wingPhase += dt * 7;
+          if (ins.y > VIRTUAL_H + 80 || ins.x < -100 || ins.x > viewW + 100) {
+            ins.state = 'respawn';
+            ins.stateTimer = 2.6 + Math.random() * 3.0;
+            continue;
+          }
+          drawRealisticButterfly(c, ins, time);
+          continue;
+        }
+
+        ins.stateTimer -= dt;
+        ins.panic = Math.max(0, ins.panic - dt * 0.7);
+        const speedScale = 0.55 + ins.depth * 0.65;
+
+        if (ins.state === 'perch') {
+          ins.vx *= Math.exp(-dt * 8);
+          ins.vy *= Math.exp(-dt * 8);
+          if (ins.stateTimer <= 0) {
+            ins.state = 'fly';
+            ins.stateTimer = 4.5 + Math.random() * 6.5;
+            ins.vy = (-65 - Math.random() * 45) * speedScale;
+            ins.vx = (Math.random() - 0.5) * 90 * speedScale;
+          }
+        } else {
+          const freq = ins.flapSpeed * (1 + ins.panic * 0.75);
+          ins.wingPhase += dt * freq;
+          const downstroke = Math.max(0, Math.cos(ins.wingPhase));
+
+          ins.wanderAngle += (Math.random() - 0.5) * 4.2 * dt;
+          ins.vx += Math.cos(ins.wanderAngle) * (85 + ins.panic * 120) * speedScale * dt;
+          ins.vy += (Math.sin(ins.wanderAngle) * 55 - downstroke * 38 + 18) * speedScale * dt;
+
+          if (ins.y < fTop + 30) ins.vy += 120 * dt;
+          if (ins.y > VIRTUAL_H - 180) ins.vy -= 140 * dt;
+
+          const spd = Math.hypot(ins.vx, ins.vy);
+          const maxS = (95 + ins.panic * 145) * speedScale;
+          if (spd > maxS) { ins.vx = (ins.vx / spd) * maxS; ins.vy = (ins.vy / spd) * maxS; }
+
+          ins.x += ins.vx * dt;
+          ins.y += ins.vy * dt;
+
+          if (spd > 10) {
+            const targetH = Math.atan2(ins.vy, ins.vx) + Math.PI * 0.5;
+            let diff = targetH - ins.heading;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            ins.heading += diff * Math.min(1, dt * 6);
+          }
+
+          if (ins.x < -75) ins.x = viewW + 65;
+          if (ins.x > viewW + 75) ins.x = -65;
+
+          if (ins.stateTimer <= 0 && ins.panic < 0.05 && ins.y > dirtTop - 220 && ins.y < VIRTUAL_H - 220 && ins.x > 80 && ins.x < viewW - 80) {
+            ins.state = 'perch';
+            ins.stateTimer = 2.6 + Math.random() * 4.2;
+            ins.heading = (Math.random() - 0.5) * 1.1;
+          } else if (ins.stateTimer <= 0) {
+            ins.stateTimer = 2.5 + Math.random() * 4;
+          }
+        }
+        drawRealisticButterfly(c, ins, time);
+      } else {
+        // Tiny summer midge
+        ins.vx += (Math.random() - 0.5) * 320 * dt;
+        ins.vy += (Math.random() - 0.5) * 240 * dt;
+        const spd = Math.hypot(ins.vx, ins.vy);
+        if (spd > 135) { ins.vx = (ins.vx / spd) * 135; ins.vy = (ins.vy / spd) * 135; }
+        ins.x += ins.vx * dt; ins.y += ins.vy * dt + Math.sin(time * 6 + ins.phase) * 0.5;
+        if (ins.x < -25) ins.x = viewW + 20; if (ins.x > viewW + 25) ins.x = -20;
+        if (ins.y < 140) { ins.y = 140; ins.vy = Math.abs(ins.vy); }
+        if (ins.y > VIRTUAL_H - 130) { ins.y = VIRTUAL_H - 130; ins.vy = -Math.abs(ins.vy); }
+        c.save(); c.translate(ins.x, ins.y);
+        c.fillStyle = 'rgba(28,30,24,0.58)';
+        c.beginPath(); c.arc(0, 0, ins.size, 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
     }
   }
 
@@ -1364,6 +2202,7 @@
       hintText.textContent = 'Тапни по забору или свайпни вверх';
     }
     updateScoreHUD();
+    scheduleSaveState();
     hapticSelect();
   }
 
@@ -1371,28 +2210,28 @@
   actionBtn.addEventListener('click', e => {
     e.stopPropagation(); ensureAudio();
     if (currentMode === 'nettle') initNettlePlants();
-    else if (currentMode === 'grass') { stats.grassTouches = 0; grassMotes = []; initGrassClumps(); updateScoreHUD(); }
+    else if (currentMode === 'grass') { stats.grassTouches = 0; grassMotes = []; initGrassClumps(); updateScoreHUD(); scheduleSaveState(); }
     else { fenceMarks = []; flyingBottles = []; flyingShards = []; settledShards = []; dustClouds = []; updateScoreHUD(); }
     hapticNotify('success');
   });
   insectsBtn.addEventListener('click', e => {
     e.stopPropagation(); insectsEnabled = !insectsEnabled;
-    insectsBtn.textContent = insectsEnabled ? 'Насекомые: вкл' : 'Насекомые: выкл';
-    insectsBtn.classList.toggle('btn-muted', !insectsEnabled);
+    syncToggleButtons();
+    scheduleSaveState();
   });
   yardBtn.addEventListener('click', e => {
     e.stopPropagation(); yardEnabled = !yardEnabled;
-    yardBtn.textContent = yardEnabled ? 'Двор: вкл' : 'Двор: выкл';
-    yardBtn.classList.toggle('btn-muted', !yardEnabled);
+    syncToggleButtons();
     if (yardEnabled) ensureAudio();
     updateMixGains();
+    scheduleSaveState();
   });
   soundBtn.addEventListener('click', e => {
     e.stopPropagation(); soundEnabled = !soundEnabled;
-    soundBtn.textContent = soundEnabled ? 'Звук: вкл' : 'Звук: выкл';
-    soundBtn.classList.toggle('btn-muted', !soundEnabled);
+    syncToggleButtons();
     if (soundEnabled) ensureAudio();
     updateMixGains();
+    scheduleSaveState();
   });
 
   function clientToVirtual(cx, cy) {
@@ -1450,7 +2289,8 @@
       const pt = clientToVirtual(e.clientX, e.clientY);
       const dx = pt.x - bottleSwipeStart.x, dy = pt.y - bottleSwipeStart.y;
       if (Math.hypot(dx, dy) > 45 && dy < -20) {
-        launchBottle(pt.x + dx * 0.45, Math.max(FENCE_TOP_Y + 35, Math.min(FENCE_BOTTOM_Y - 25, pt.y + dy * 0.55)));
+        const fTop = getFenceTopY(), fBot = getFenceBottomY();
+        launchBottle(pt.x + dx * 0.45, Math.max(fTop + 35, Math.min(fBot - 25, pt.y + dy * 0.55)));
       } else {
         launchBottle(pt.x, pt.y);
       }
@@ -1491,7 +2331,7 @@
 
     if (shakeTime > 0) {
       shakeTime = Math.max(0, shakeTime - dt);
-      const amp = shakeAmp * (shakeTime / 0.085);
+      const amp = shakeAmp * (shakeTime / Math.max(0.001, shakeDur));
       ctx.translate((Math.random() - 0.5) * amp * 2, (Math.random() - 0.5) * amp * 2);
     }
 
@@ -1523,38 +2363,108 @@
     if (currentMode === 'nettle') {
       updateGrassAudio(0);
       for (const pl of plants) { pl.update(dt); pl.draw(ctx, t); }
-      for (let i = cutPieces.length - 1; i >= 0; i--) {
-        const p = cutPieces[i];
-        p.age += dt; p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 1260 * dt; p.angle += p.vAngle * dt;
-        if (p.life <= 0 || p.y > VIRTUAL_H + 160) { cutPieces.splice(i, 1); continue; }
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-        ctx.globalAlpha = Math.min(1, p.life / 0.35);
+
+      // Settled chopped nettle foliage resting on the ground for 5s, then slowly fading over 3.5s
+      for (let i = settledCutPieces.length - 1; i >= 0; i--) {
+        const p = settledCutPieces[i];
+        p.life -= dt;
+        if (p.life <= 0) { settledCutPieces.splice(i, 1); continue; }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.scale(1, 0.46);
+        ctx.globalAlpha = Math.min(0.88, (p.life / 3.5) * 0.88);
         ctx.beginPath(); ctx.moveTo(p.poly[0].x, p.poly[0].y);
         for (let k = 1; k < p.poly.length; k++) ctx.lineTo(p.poly[k].x, p.poly[k].y);
         ctx.closePath(); ctx.clip(); ctx.scale(p.flip, 1);
         ctx.drawImage(p.img, -p.cxImg * p.drawW, -p.cyImg * p.drawH, p.drawW, p.drawH);
         ctx.restore();
       }
+
+      // Falling chopped nettle tops dropping fast straight down
+      for (let i = cutPieces.length - 1; i >= 0; i--) {
+        const p = cutPieces[i];
+        p.age += dt;
+        p.vy += 2100 * dt;
+        p.y += p.vy * dt;
+        p.angle += p.vAngle * dt;
+        p.tumble += p.vTumble * dt;
+        if (p.y >= p.floorY && p.vy > 0) {
+          p.y = p.floorY;
+          p.life = 8.5; // 5s solid on ground + 3.5s slow fade
+          settledCutPieces.push(p);
+          if (settledCutPieces.length > 120) settledCutPieces.shift();
+          cutPieces.splice(i, 1);
+          continue;
+        }
+        if (p.y > VIRTUAL_H + 160) { cutPieces.splice(i, 1); continue; }
+        const sy = 0.34 + 0.66 * Math.abs(Math.cos(p.tumble));
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.scale(1, sy);
+        ctx.globalAlpha = 0.96;
+        ctx.beginPath(); ctx.moveTo(p.poly[0].x, p.poly[0].y);
+        for (let k = 1; k < p.poly.length; k++) ctx.lineTo(p.poly[k].x, p.poly[k].y);
+        ctx.closePath(); ctx.clip(); ctx.scale(p.flip, 1);
+        ctx.drawImage(p.img, -p.cxImg * p.drawW, -p.cyImg * p.drawH, p.drawW, p.drawH);
+        ctx.restore();
+      }
+
+      // Photorealistic nettle leaves falling fast straight down, lying 5s on ground, then fading slowly over 3.5s
       for (let i = leafParticles.length - 1; i >= 0; i--) {
-        const p = leafParticles[i]; p.life -= dt;
-        if (p.life <= 0) { leafParticles.splice(i, 1); continue; }
-        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.angle += p.vAngle * dt;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-        ctx.globalAlpha = Math.min(1, p.life / 0.25); ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size * 0.5, -p.size * 0.25, p.size, p.size * 0.5); ctx.restore();
+        const p = leafParticles[i];
+        if (!p.settled) {
+          p.vy += 2200 * dt;
+          p.y += p.vy * dt;
+          p.angle += p.vAngle * dt;
+          p.tumble += p.vTumble * dt;
+          if (p.y >= p.floorY && p.vy > 0) {
+            p.y = p.floorY;
+            p.settled = true;
+            p.life = 8.5; // 5s full visibility + 3.5s slow fade
+          }
+        } else {
+          p.life -= dt;
+          if (p.life <= 0) { leafParticles.splice(i, 1); continue; }
+        }
+        const sy = p.settled ? 0.45 : (0.28 + 0.72 * Math.abs(Math.cos(p.tumble)));
+        const dw = p.sprite.w * p.scale, dh = p.sprite.h * p.scale;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.scale(p.flip || 1, sy);
+        ctx.globalAlpha = p.settled ? Math.min(0.95, (p.life / 3.5) * 0.95) : 0.96;
+        ctx.drawImage(p.sprite.canvas, -dw * 0.5, -dh * 0.5, dw, dh);
+        ctx.restore();
       }
-      for (let i = swingTrail.length - 1; i >= 0; i--) {
-        const tr = swingTrail[i]; tr.life -= dt;
-        if (tr.life <= 0) { swingTrail.splice(i, 1); continue; }
-        ctx.save(); ctx.strokeStyle = `rgba(240,248,235,${(tr.life / tr.maxLife) * 0.2})`;
-        ctx.lineWidth = tr.w * (tr.life / tr.maxLife); ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(tr.x1, tr.y1); ctx.lineTo(tr.x2, tr.y2); ctx.stroke(); ctx.restore();
+
+      // Subtle fresh green sap mist at impact point
+      for (let i = sapMotes.length - 1; i >= 0; i--) {
+        const m = sapMotes[i]; m.life -= dt;
+        if (m.life <= 0) { sapMotes.splice(i, 1); continue; }
+        m.vx *= Math.exp(-dt * 4); m.vy += 420 * dt;
+        m.x += m.vx * dt; m.y += m.vy * dt;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, m.life / m.maxLife);
+        ctx.fillStyle = m.color;
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
       }
+
+      // Smooth spring angle for the wooden stick + subtle real motion-blur ghosts
+      stick.targetAngle += (FIXED_STICK_ANGLE - stick.targetAngle) * Math.min(1, dt * 8);
+      stick.angVel += ((stick.targetAngle - stick.angle) * 140 - stick.angVel * 14) * dt;
+      stick.angle += stick.angVel * dt;
+
       if (assets.stick && stick.visible) {
         if (!stick.down) stick.idleFade = Math.max(0.28, stick.idleFade - dt * 0.9);
         const sH = stick.length, sW = sH * (assets.stick.w / Math.max(1, assets.stick.h));
+        for (let i = stickGhosts.length - 1; i >= 0; i--) {
+          const g = stickGhosts[i]; g.life -= dt;
+          if (g.life <= 0) { stickGhosts.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = (g.life / g.maxLife) * 0.16 * Math.min(1, stick.idleFade);
+          ctx.translate(g.x, g.y); ctx.rotate(g.angle);
+          ctx.drawImage(assets.stick.canvas, -sW * 0.5, -sH * 0.36, sW, sH);
+          ctx.restore();
+        }
         ctx.save(); ctx.globalAlpha = Math.min(1, stick.idleFade);
-        ctx.translate(stick.x, stick.y); ctx.rotate(FIXED_STICK_ANGLE);
+        ctx.translate(stick.x, stick.y); ctx.rotate(stick.angle);
         ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 8;
         ctx.drawImage(assets.stick.canvas, -sW * 0.5, -sH * 0.36, sW, sH); ctx.restore();
       }
@@ -1607,7 +2517,7 @@
           const imp = Math.abs(sh.vy);
           if (imp > 130 && sh.bounces < 2) {
             sh.vy = -imp * 0.32; sh.vx *= 0.56; sh.bounces++;
-            playGlassClink(imp);
+            playGlassClink(imp, sh.size);
           } else {
             settledShards.push(sh);
             if (settledShards.length > 300) settledShards.shift();
@@ -1631,6 +2541,8 @@
         const b = flyingBottles[i]; b.t += dt / b.dur; b.rot += b.vRot * dt;
         if (b.t >= 1) { smashBottleAt(b.tx, b.ty); flyingBottles.splice(i, 1); continue; }
         const bx = b.sx + (b.tx - b.sx) * b.t, by = b.sy + (b.ty - b.sy) * b.t - Math.sin(b.t * Math.PI) * b.arcH;
+        const bDepth = 1.0 - b.t * 0.75;
+        hitButterfliesByBottle(bx, by, bDepth, (b.tx - b.sx) / b.dur, (b.ty - b.sy) / b.dur);
         const bh = 300 * (1 - b.t * 0.55), bw = bh * (assets.bottle.w / Math.max(1, assets.bottle.h));
         ctx.save(); ctx.translate(bx, by); ctx.rotate(b.rot);
         ctx.drawImage(assets.bottle.canvas, -bw * 0.5, -bh * 0.5, bw, bh); ctx.restore();
@@ -1663,28 +2575,72 @@
   }
 
   // --- 11. STARTUP ---
+  function wrapReadySprite(img) {
+    return { canvas: img, w: img.naturalWidth || img.width || 1, h: img.naturalHeight || img.height || 1 };
+  }
+
+  function loadSprite(name, onReady, fallbackOpts) {
+    loadImg(
+      `./assets/${name}.webp`,
+      img => onReady(wrapReadySprite(img)),
+      `./compressed/${name}.png`
+    );
+  }
+
+  function refreshNettleAssets() {
+    for (const pl of plants) {
+      pl.asset = pl.isBush ? assets.nettle1 : assets.nettle2;
+      pl.drawW = pl.fullHeight * (pl.asset.w / Math.max(1, pl.asset.h));
+    }
+  }
+
+  function refreshGrassAssets() {
+    for (const cl of grassClumps) {
+      cl.asset = cl.isTall ? assets.grass2 : assets.grass1;
+      cl.w = cl.h * (cl.asset.w / Math.max(1, cl.asset.h));
+    }
+  }
+
   let started = false;
   function startApp() {
     if (started) return;
     started = true;
+    loadState();
+    syncToggleButtons();
+    initButterflySprites();
+    initNettleLeafSprites();
     initProceduralFallbacks();
     resize();
-    setMode('nettle');
+    setMode(currentMode);
 
-    loadImg('./bg.jpg', img => { assets.bg = img; updateBgRect(); initGrassClumps(); }, './bg (1).jpg');
-    loadImg('./nettle1.png', img => { assets.nettle1 = processSprite(img, { cropBottom: 0.11 }); initNettlePlants(); });
-    loadImg('./nettle2.png', img => { assets.nettle2 = processSprite(img); initNettlePlants(); });
-    loadImg('./stick.png', img => { assets.stick = processSprite(img); });
-    loadImg('./grass1.png', img => { assets.grass1 = processSprite(img); initGrassClumps(); });
-    loadImg('./grass2.png', img => { assets.grass2 = processSprite(img); initGrassClumps(); });
-    loadImg('./hand.png', img => { assets.hand = processSprite(img, { isSkin: true }); });
-    loadImg('./hand_bottle.png', img => { assets.handBottle = processSprite(img, { isSkin: true }); });
-    loadImg('./bottle.png', img => { assets.bottle = processSprite(img); });
+    loadImg('./assets/bg.webp', img => { assets.bg = img; updateBgRect(); }, './compressed/bg.jpg');
+    loadSprite('nettle1', sp => { assets.nettle1 = sp; refreshNettleAssets(); });
+    loadSprite('nettle2', sp => { assets.nettle2 = sp; refreshNettleAssets(); });
+    loadSprite('stick', sp => { assets.stick = sp; });
+    loadSprite('grass1', sp => { assets.grass1 = sp; refreshGrassAssets(); });
+    loadSprite('grass2', sp => { assets.grass2 = sp; refreshGrassAssets(); });
+    loadSprite('hand', sp => { assets.hand = sp; });
+    loadSprite('hand_bottle', sp => { assets.handBottle = sp; });
+    loadSprite('bottle', sp => { assets.bottle = sp; });
     for (let i = 0; i < 5; i++) {
       const idx = i;
-      loadImg(`./crack${idx + 1}.png`, img => { assets.cracks[idx] = processSprite(img, { maxDim: 420 }); });
-      loadImg(`./shard${idx + 1}.png`, img => { assets.shards[idx] = processSprite(img, { maxDim: 260 }); });
+      loadSprite(`crack${idx + 1}`, sp => { assets.cracks[idx] = sp; });
+      loadSprite(`shard${idx + 1}`, sp => { assets.shards[idx] = sp; });
     }
+    for (const spName of BUTTERFLY_SPECIES) {
+      loadImg(`./assets/butterfly_${spName}.webp`, img => {
+        assets.butterflies[spName] = wrapReadySprite(img);
+      });
+    }
+    ['nettle_leaf1', 'nettle_leaf2', 'nettle_sprig'].forEach(name => {
+      loadImg(`./assets/${name}.webp`, img => {
+        const sp = wrapReadySprite(img);
+        sp.isPhoto = true;
+        sp.isSprig = name === 'nettle_sprig';
+        sp.isStem = false;
+        assets.nettleLeaves.push(sp);
+      });
+    });
 
     lastFrame = performance.now();
     requestAnimationFrame(render);
