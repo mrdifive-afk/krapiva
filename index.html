@@ -155,8 +155,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
+      flex-wrap: wrap;
+    }
+    .hud-bottom-left,
+    .hud-bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .hint {
       color: rgba(255, 255, 255, 0.78);
@@ -168,11 +176,157 @@
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
+    .btn-share {
+      border-color: rgba(253, 224, 71, 0.36);
+    }
+
+    /* Мягкая одноразовая плашка автора после выпуска пара */
+    #author-toast {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: calc(max(12px, env(safe-area-inset-bottom)) + 52px);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      background: rgba(12, 16, 12, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      color: #f4f4f5;
+      font-size: 12.5px;
+      line-height: 1.35;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #author-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .toast-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .toast-open-btn {
+      border: 1px solid rgba(134, 239, 172, 0.48);
+      background: rgba(74, 222, 128, 0.2);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .toast-close-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: rgba(244, 244, 245, 0.72);
+      border-radius: 10px;
+      width: 28px;
+      height: 28px;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Карточка автора (шторка поверх игры, без перехвата канвасом) */
+    #author-sheet {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      background: rgba(8, 10, 8, 0.68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      touch-action: manipulation;
+    }
+    #author-sheet.is-open {
+      display: flex;
+    }
+    .author-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(16, 20, 16, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 18px;
+      color: #f4f4f5;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      touch-action: manipulation;
+    }
+    .author-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .author-card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .author-card-text {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(244, 244, 245, 0.84);
+    }
+    .author-card-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sheet-btn {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+    }
+    .sheet-btn:active { transform: scale(0.98); }
+    .sheet-btn-primary {
+      background: rgba(74, 222, 128, 0.22);
+      border-color: rgba(134, 239, 172, 0.48);
+    }
+    .sheet-btn-share {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: rgba(253, 224, 71, 0.45);
+    }
+    .sheet-btn-close {
+      background: transparent;
+      color: rgba(244, 244, 245, 0.72);
+    }
+
     @media (max-width: 560px) {
       .mode-btn { padding: 5px 9px; font-size: 12px; }
       .score-badge { padding: 6px 10px; font-size: 12px; gap: 8px; min-height: 36px; }
       .btn { padding: 6px 9px; font-size: 11.5px; min-height: 34px; }
-      .hint { font-size: 11px; }
+      .hint { font-size: 11px; display: none; }
     }
   </style>
 </head>
@@ -200,8 +354,43 @@
     </div>
 
     <div class="hud-bottom">
-      <button class="btn" id="action-btn" type="button">Отрастить всё</button>
-      <span class="hint" id="hint-text">Зажми и води палкой</span>
+      <div class="hud-bottom-left">
+        <button class="btn" id="action-btn" type="button">Отрастить всё</button>
+        <span class="hint" id="hint-text">Зажми и води палкой</span>
+      </div>
+      <div class="hud-bottom-right">
+        <button class="btn btn-share" id="share-btn" type="button">Поделиться</button>
+        <button class="btn" id="author-btn" type="button">Кто сделал</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Мягкая одноразовая подсказка после первого выпуска пара -->
+  <div id="author-toast" role="status" aria-live="polite">
+    <span>Пар чуть вышел? Двор сделал психолог Михаил Цибульский.</span>
+    <div class="toast-actions">
+      <button type="button" class="toast-open-btn" id="toast-open-btn">Кто сделал</button>
+      <button type="button" class="toast-close-btn" id="toast-close-btn" aria-label="Закрыть">×</button>
+    </div>
+  </div>
+
+  <!-- Шторка «Кто сделал этот двор» -->
+  <div id="author-sheet" role="dialog" aria-modal="true" aria-labelledby="author-sheet-title">
+    <div class="author-card" id="author-card">
+      <div class="author-card-head">
+        <h2 class="author-card-title" id="author-sheet-title">Кто сделал этот двор</h2>
+        <button type="button" class="toast-close-btn" id="sheet-x-btn" aria-label="Закрыть">×</button>
+      </div>
+      <p class="author-card-text">
+        Я Михаил Цибульский, психолог. Злость и выгорание часто сидят прямо в теле - иногда проще сначала выпустить пар здесь, а потом уже разбираться с головой. Если усталость все равно держит даже после выходных, загляни в канал или пройди 2-минутный анонимный тест в чате этого бота.
+      </p>
+      <div class="author-card-links">
+        <button type="button" class="sheet-btn sheet-btn-primary" id="sheet-channel-btn">Канал @cibulskiy_psy</button>
+        <button type="button" class="sheet-btn sheet-btn-share" id="sheet-share-btn">Отправить двор другу</button>
+        <button type="button" class="sheet-btn" id="sheet-site-btn">Сайт, цены и подход (cibulskiy.com)</button>
+        <button type="button" class="sheet-btn" id="sheet-dm-btn">Написать в ЛС (@difive)</button>
+        <button type="button" class="sheet-btn sheet-btn-close" id="sheet-close-btn">Вернуться во двор</button>
+      </div>
     </div>
   </div>
 </div>
@@ -238,6 +427,94 @@
   }
   function hapticNotify(type) {
     try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(type || 'success'); } catch (_) {}
+  }
+
+  // --- 1B. ВОРОНКА: КНОПКА «ПОДЕЛИТЬСЯ» И ОДНОРАЗОВАЯ КАРТОЧКА АВТОРА ---
+  const FUNNEL_CFG = {
+    botUsername: 'krapiva_i_palka_bot',
+    channelUrl: 'https://t.me/cibulskiy_psy',
+    siteUrl: 'https://cibulskiy.com/',
+    dmUrl: 'https://t.me/difive',
+    shareText: 'Если неделя доконала - держи бесплатный двор: порубить крапиву палкой, потрогать траву и разбить бутылку об забор ПО-2',
+    toastStorageKey: 'yard_author_toast_seen_v1',
+    steamThreshold: 12
+  };
+
+  let sessionSteamScore = 0;
+  let toastHideTimer = null;
+
+  function openTgLink(url) {
+    try {
+      if (tg && typeof tg.openTelegramLink === 'function') {
+        tg.openTelegramLink(url);
+        return;
+      }
+    } catch (_) {}
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function openExternalLink(url) {
+    try {
+      if (tg && typeof tg.openLink === 'function') {
+        tg.openLink(url);
+        return;
+      }
+    } catch (_) {}
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function shareYard() {
+    const botUrl = `https://t.me/${FUNNEL_CFG.botUsername}?start=share`;
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(botUrl)}&text=${encodeURIComponent(FUNNEL_CFG.shareText)}`;
+    hapticSelect();
+    openTgLink(shareUrl);
+  }
+
+  function hasSeenAuthorToast() {
+    try { return localStorage.getItem(FUNNEL_CFG.toastStorageKey) === '1'; } catch (_) { return false; }
+  }
+
+  function markAuthorToastSeen() {
+    try { localStorage.setItem(FUNNEL_CFG.toastStorageKey, '1'); } catch (_) {}
+  }
+
+  function hideAuthorToast() {
+    const toast = document.getElementById('author-toast');
+    if (toast) toast.classList.remove('is-visible');
+    if (toastHideTimer) { clearTimeout(toastHideTimer); toastHideTimer = null; }
+  }
+
+  function showAuthorToastOnce() {
+    if (hasSeenAuthorToast()) return;
+    const sheet = document.getElementById('author-sheet');
+    if (sheet && sheet.classList.contains('is-open')) return;
+    markAuthorToastSeen();
+    const toast = document.getElementById('author-toast');
+    if (!toast) return;
+    toast.classList.add('is-visible');
+    if (toastHideTimer) clearTimeout(toastHideTimer);
+    toastHideTimer = setTimeout(hideAuthorToast, 14000);
+  }
+
+  function recordFunnelAction(weight) {
+    if (hasSeenAuthorToast()) return;
+    sessionSteamScore += weight;
+    if (sessionSteamScore >= FUNNEL_CFG.steamThreshold) {
+      showAuthorToastOnce();
+    }
+  }
+
+  function openAuthorSheet() {
+    hideAuthorToast();
+    markAuthorToastSeen();
+    const sheet = document.getElementById('author-sheet');
+    if (sheet) sheet.classList.add('is-open');
+    hapticSelect();
+  }
+
+  function closeAuthorSheet() {
+    const sheet = document.getElementById('author-sheet');
+    if (sheet) sheet.classList.remove('is-open');
   }
 
   // --- 2. DOM, CONSTANTS & LAYOUT ---
@@ -1353,6 +1630,7 @@
         spawnLeafBurst(avgX, avgY, vx, vy, Math.max(2, Math.round((5 + hits * 2) * 0.7)));
         spawnSapMist(avgX, avgY, vx, vy, 4 + hits * 2);
         stats.hits++;
+        recordFunnelAction(1);
         updateScoreHUD();
         scheduleSaveState();
       }
@@ -1562,6 +1840,7 @@
       if (now - lastGrassTouchAt > 260) {
         lastGrassTouchAt = now;
         stats.grassTouches++;
+        recordFunnelAction(1);
         updateScoreHUD();
         scheduleSaveState();
       }
@@ -1600,6 +1879,7 @@
 
   function smashBottleAt(x, y) {
     stats.bottles++;
+    recordFunnelAction(4);
     scheduleSaveState();
     playBottleSmash();
     hapticImpact('heavy');
@@ -2233,6 +2513,42 @@
     updateMixGains();
     scheduleSaveState();
   });
+
+  // События кнопок воронки («Поделиться» и «Кто сделал»)
+  const shareBtn = document.getElementById('share-btn');
+  const authorBtn = document.getElementById('author-btn');
+  const toastOpenBtn = document.getElementById('toast-open-btn');
+  const toastCloseBtn = document.getElementById('toast-close-btn');
+  const authorSheet = document.getElementById('author-sheet');
+  const authorCard = document.getElementById('author-card');
+  const sheetXBtn = document.getElementById('sheet-x-btn');
+  const sheetCloseBtn = document.getElementById('sheet-close-btn');
+  const sheetChannelBtn = document.getElementById('sheet-channel-btn');
+  const sheetShareBtn = document.getElementById('sheet-share-btn');
+  const sheetSiteBtn = document.getElementById('sheet-site-btn');
+  const sheetDmBtn = document.getElementById('sheet-dm-btn');
+
+  if (shareBtn) shareBtn.addEventListener('click', e => { e.stopPropagation(); shareYard(); });
+  if (authorBtn) authorBtn.addEventListener('click', e => { e.stopPropagation(); openAuthorSheet(); });
+  if (toastOpenBtn) toastOpenBtn.addEventListener('click', e => { e.stopPropagation(); openAuthorSheet(); });
+  if (toastCloseBtn) toastCloseBtn.addEventListener('click', e => { e.stopPropagation(); hideAuthorToast(); });
+  if (sheetXBtn) sheetXBtn.addEventListener('click', e => { e.stopPropagation(); closeAuthorSheet(); });
+  if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', e => { e.stopPropagation(); closeAuthorSheet(); });
+  if (authorSheet) {
+    authorSheet.addEventListener('pointerdown', e => e.stopPropagation());
+    authorSheet.addEventListener('click', e => {
+      e.stopPropagation();
+      if (e.target === authorSheet) closeAuthorSheet();
+    });
+  }
+  if (authorCard) {
+    authorCard.addEventListener('pointerdown', e => e.stopPropagation());
+    authorCard.addEventListener('click', e => e.stopPropagation());
+  }
+  if (sheetChannelBtn) sheetChannelBtn.addEventListener('click', e => { e.stopPropagation(); openTgLink(FUNNEL_CFG.channelUrl); });
+  if (sheetShareBtn) sheetShareBtn.addEventListener('click', e => { e.stopPropagation(); shareYard(); });
+  if (sheetSiteBtn) sheetSiteBtn.addEventListener('click', e => { e.stopPropagation(); openExternalLink(FUNNEL_CFG.siteUrl); });
+  if (sheetDmBtn) sheetDmBtn.addEventListener('click', e => { e.stopPropagation(); openTgLink(FUNNEL_CFG.dmUrl); });
 
   function clientToVirtual(cx, cy) {
     const r = canvas.getBoundingClientRect();
